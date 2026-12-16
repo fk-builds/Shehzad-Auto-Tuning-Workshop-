@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "redirects": [
     { "source": "/packages", "destination": "/pricing/", "permanent": true },
     { "source": "/packages/", "destination": "/pricing/", "permanent": true },

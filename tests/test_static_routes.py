@@ -40,6 +40,20 @@ class GeneratedWebsiteTests(unittest.TestCase):
         redirects = json.loads((ROOT / "vercel.json").read_text())["redirects"]
         self.assertTrue(any(item["source"] == "/packages/" and item["destination"] == "/pricing/" for item in redirects))
 
+    def test_workshop_media_glass_gallery_bundle(self):
+        component = (ROOT / "components/ui/hanging-glass-gallery.tsx").read_text()
+        self.assertIn("export function shatter", component)
+        self.assertIn("RoomEnvironment", component)
+        self.assertIn("prefers-reduced-motion", component)
+        self.assertIn("hgg-fallback", component)
+        self.assertNotIn("kedhar-components.pages.dev", component)
+        work = (ROOT / "work/index.html").read_text()
+        self.assertIn('data-hanging-glass-gallery', work)
+        self.assertIn('/site/generated/hanging-glass-gallery.js', work)
+        self.assertTrue((ROOT / "site/generated/hanging-glass-gallery.js").is_file())
+        self.assertTrue((ROOT / "dist/work/index.html").is_file())
+        self.assertTrue((ROOT / "dist/site/generated/hanging-glass-gallery.js").is_file())
+
     def test_confirmed_services_and_engine_disclaimer(self):
         common = (ROOT / "site/common.js").read_text()
         for service in ["Computerized Vehicle Diagnostics", "Engine Tune-Up", "Fuel Injector Cleaning", "Spark Plug Cleaning/Inspection", "Throttle Body Cleaning", "Silencer Cleaning"]:

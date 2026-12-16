@@ -205,7 +205,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     canonical = 'https://shehzad-auto-tuning-workshop.vercel.app' + route
     schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
-    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n' + ('<script src="/site/vendor/gsap.min.js"></script>\n<script src="/site/vendor/ScrollTrigger.min.js"></script>\n' if route == '/' else '') + '<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + '\n<script type="module" src="/site/experience.js"></script>'
+    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n' + ('<script src="/site/vendor/gsap.min.js"></script>\n<script src="/site/vendor/ScrollTrigger.min.js"></script>\n' if route == '/' else '') + '<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/hanging-glass-gallery.js"></script>' if 'data-hanging-glass-gallery' in body else '') + '\n<script type="module" src="/site/experience.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -215,6 +215,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 {robots}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/site/style.css">
+{'<link rel="stylesheet" href="/site/generated/style.css">' if 'data-hanging-glass-gallery' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -466,7 +467,7 @@ technology_body = technology_body.replace('</main>', home_body[engine_start:engi
 
 projects_body = chrome('projects', f'''
 {page_hero('<span>Workshop</span>', 'h_gallery_red', 'h_gallery_red', 'Images currently managed in the workshop media library. No individual customer-job claims are made.')}
-<main class="inner-experience-page container"><section class="section-heading"><div><span class="section-number">MEDIA LIBRARY</span><h2>Workshop <em>gallery.</em></h2></div></section><p class="disclaimer-note">Images are presented as workshop media, not verified customer case studies. Select an image to enlarge it.</p><div class="experience-gallery" data-grid="gallery"></div></main>
+<main class="inner-experience-page"><section class="work-media-wrap"><div class="container"><div class="section-heading"><div><span class="section-number">MEDIA LIBRARY</span><h1>Workshop <em>gallery.</em></h1></div></div><p class="disclaimer-note">Workshop imagery only. The gallery does not identify customers or claim verified repair outcomes.</p></div><div data-hanging-glass-gallery></div><noscript><div class="container"><p>Enable JavaScript to use the interactive gallery.</p><div class="experience-gallery"><figure><img src="/imgs/car.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/hero.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech1.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech2.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure></div></div></noscript></section></main>
 ''')
 
 def project_detail_body(index):

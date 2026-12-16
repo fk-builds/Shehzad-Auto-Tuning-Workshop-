@@ -20,9 +20,15 @@
 - [x] Added safe-area-aware install affordance, visible keyboard focus, touch-sized form controls, overflow-safe layouts, and a mobile override for inline two-column location layouts.
 - [x] Added Vercel redirects from retired legacy URLs to their current routes to prevent stale pages/links from breaking.
 
+## Our Work interactive gallery and frontend build
+- [x] Added the supplied glass-gallery interaction as a reusable React + TypeScript component under `components/ui/hanging-glass-gallery.tsx`, with deterministic shard helpers, responsive canvas sizing, reduced-motion handling, WebGL fallback and cleanup.
+- [x] Connected Our Work to the existing workshop media library. No stock portrait URLs are loaded, and captions avoid claiming customer case studies.
+- [x] Added root Vite/React/Three, TypeScript, Tailwind/PostCSS and shadcn-compatible aliases/config; added a static-site assembly step for Vercel.
+- [x] Added `WORKSHOP_WEBAPP_SETUP.md` with component/style paths and repeatable build instructions.
+
 ## Verification state
-- [x] Fresh route/navigation, PWA/offline contract, and generated-output tests pass (`python -m unittest discover -s tests -v`, 4 tests). `python build.py`, Python compilation, Node syntax checks, JSON validation, PNG dimension checks and `git diff --check` also pass.
+- [x] `npm run build` type-checks and bundles the gallery, regenerates site routes and assembles `dist/`.
+- [x] Five static/PWA/gallery checks pass (`npm test`); Node bundle syntax, JSON validation and `git diff --check` pass.
 - [ ] Actual browser installability, offline behavior, visual/responsive checks across physical devices: not verified here (Chromium/shared libraries unavailable).
-- [ ] Browser responsive/accessibility/visual review: not verified (Chromium shared libraries unavailable in the prior environment).
 - [ ] Live Supabase request: not tested (no test write performed).
 - [ ] Public production deployment: not claimed or performed for this architecture change.

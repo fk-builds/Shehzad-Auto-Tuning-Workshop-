@@ -4,6 +4,9 @@ __pycache__/
 .env.*
 !.env.example
 .vercel/
+node_modules/
+dist/
+
 .DS_Store
 
 # Separate pinned reference checkout; do not include it in the workshop deployment.
