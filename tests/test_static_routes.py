@@ -59,6 +59,21 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertTrue((ROOT / "dist/work/index.html").is_file())
         self.assertTrue((ROOT / "dist/site/generated/hanging-glass-gallery.js").is_file())
 
+    def test_admin_dashboard_workflows_and_responsive_controls(self):
+        admin = (ROOT / "admin.html").read_text()
+        script = (ROOT / "site/admin.js").read_text()
+        css = (ROOT / "site/style.css").read_text()
+        self.assertIn('data-go-tab="book"', admin)
+        self.assertIn('data-export="bookings"', admin)
+        self.assertIn('id="book-search"', admin)
+        self.assertIn('id="msg-search"', admin)
+        self.assertIn('data-status-book', script)
+        self.assertIn('data-status-msg', script)
+        self.assertIn('function exportCsv', script)
+        self.assertIn('Advanced content fields', script)
+        self.assertIn('.admin-shortcuts', css)
+        self.assertIn('@media(max-width:600px)', css)
+
     def test_confirmed_services_and_engine_disclaimer(self):
         common = (ROOT / "site/common.js").read_text()
         for service in ["Computerized Vehicle Diagnostics", "Engine Tune-Up", "Fuel Injector Cleaning", "Spark Plug Cleaning/Inspection", "Throttle Body Cleaning", "Silencer Cleaning"]:

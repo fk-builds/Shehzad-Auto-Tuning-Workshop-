@@ -391,15 +391,16 @@ ADMIN_BODY = f'''<div id="login-view" style="display:none">
     </div>
     <div class="a-main">
       <div class="a-pane" id="pane-dash" style="display:none">
-        <h2>Dashboard</h2><p class="desc">Live overview of your store — updates as customers use the website.</p>
+        <div class="admin-page-head"><div><span class="admin-eyebrow">WORKSHOP OVERVIEW</span><h2>Dashboard</h2><p class="desc">A live snapshot of appointment requests, enquiries, and website content.</p></div><button class="btn btn-ghost" type="button" data-refresh-dashboard>Refresh data</button></div>
         <div class="kpis">
-          <div class="kpi"><div class="k">Total Bookings</div><div class="v" id="kpi-book">0</div><div class="s">from booking form</div></div>
-          <div class="kpi"><div class="k">Messages</div><div class="v" id="kpi-msg">0</div><div class="s">from contact form</div></div>
+          <div class="kpi"><div class="k">Total Bookings</div><div class="v" id="kpi-book">0</div><div class="s">all appointment requests</div></div>
+          <div class="kpi"><div class="k">Needs Follow-up</div><div class="v" id="kpi-msg">0</div><div class="s">new bookings and enquiries</div></div>
           <div class="kpi"><div class="k">Bookings · 7 Days</div><div class="v" id="kpi-week">0</div><div class="s">recent activity</div></div>
-          <div class="kpi"><div class="k">Team Access</div><div class="v" id="kpi-users">1</div><div class="s">can open this panel</div></div>
+          <div class="kpi"><div class="k">New Enquiries</div><div class="v" id="kpi-users">0</div><div class="s">waiting for a response</div></div>
         </div>
-        <div class="a-card"><h3>Recent Bookings</h3><div class="cd">Latest requests from the booking form.</div>
-          <table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Received</th></tr></thead><tbody id="recent-table"></tbody></table>
+        <div class="admin-shortcuts"><button type="button" data-go-tab="book">Review bookings <span>→</span></button><button type="button" data-go-tab="msg">Open customer messages <span>→</span></button><button type="button" data-go-tab="content">Edit site content <span>→</span></button><button type="button" data-go-tab="images">Manage workshop photos <span>→</span></button></div>
+        <div class="a-card table-card"><h3>Recent Bookings</h3><div class="cd">Latest appointment requests from the website.</div>
+          <table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Received</th></tr></thead><tbody id="recent-table"></tbody></table>
         </div>
       </div>
       <div class="a-pane" id="pane-content" style="display:none">
@@ -415,12 +416,14 @@ ADMIN_BODY = f'''<div id="login-view" style="display:none">
         <div id="gal-mgr"></div>
       </div>
       <div class="a-pane" id="pane-book" style="display:none">
-        <h2>Bookings</h2><p class="desc">All appointment requests from the website.</p>
-        <div class="a-card"><table class="tbl"><thead><tr><th>Customer</th><th>Phone</th><th>Package</th><th>Date</th><th>Notes</th><th></th></tr></thead><tbody id="book-table"></tbody></table></div>
+        <div class="admin-page-head"><div><span class="admin-eyebrow">CUSTOMER REQUESTS</span><h2>Bookings</h2><p class="desc">Review requests, update appointment status, or export a CSV copy.</p></div><button class="btn btn-ghost" type="button" data-export="bookings">Export CSV</button></div>
+        <div class="admin-toolbar"><input id="book-search" type="search" placeholder="Search name, phone, service, notes…" aria-label="Search bookings"><button class="btn btn-ghost" type="button" data-refresh="bookings">Refresh</button></div>
+        <div class="a-card table-card"><table class="tbl"><thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>Preferred time</th><th>Notes</th><th>Status</th><th>Received</th><th></th></tr></thead><tbody id="book-table"></tbody></table></div>
       </div>
       <div class="a-pane" id="pane-msg" style="display:none">
-        <h2>Messages</h2><p class="desc">All messages from the contact form.</p>
-        <div class="a-card"><table class="tbl"><thead><tr><th>From</th><th>Phone</th><th>Email</th><th>Message</th><th></th></tr></thead><tbody id="msg-table"></tbody></table></div>
+        <div class="admin-page-head"><div><span class="admin-eyebrow">CUSTOMER ENQUIRIES</span><h2>Messages</h2><p class="desc">Track follow-ups and keep incoming enquiries organised.</p></div><button class="btn btn-ghost" type="button" data-export="messages">Export CSV</button></div>
+        <div class="admin-toolbar"><input id="msg-search" type="search" placeholder="Search name, phone, email, message…" aria-label="Search messages"><button class="btn btn-ghost" type="button" data-refresh="messages">Refresh</button></div>
+        <div class="a-card table-card"><table class="tbl"><thead><tr><th>From</th><th>Phone</th><th>Email</th><th>Subject / message</th><th>Status</th><th>Received</th><th></th></tr></thead><tbody id="msg-table"></tbody></table></div>
       </div>
       <div class="a-pane" id="pane-users" style="display:none">
         <h2>Access &amp; Settings</h2><p class="desc">Admin access is verified by Supabase Auth and database roles. Passwords are never stored in this website.</p>

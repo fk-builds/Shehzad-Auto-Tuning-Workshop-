@@ -52,6 +52,7 @@ function renderApp(){
   document.getElementById('app-view').style.display = 'flex';
   document.getElementById('a-who').textContent = who();
   document.querySelectorAll('.a-tab').forEach(function(t){ t.addEventListener('click', function(){ setTab(t.getAttribute('data-tab')); }); });
+  bindAdminTools();
   renderSvcMgr(); renderStepMgr(); renderGalMgr(); renderReviewMgr();
   setTab('dash');
 }
@@ -69,28 +70,31 @@ async function renderDash(){
   var db=initSupabaseClient();
   var b=[],m=[];
   if(db){
-    var results=await Promise.all([db.from('site_bookings').select('*').order('created_at',{ascending:false}),db.from('site_messages').select('id').order('created_at',{ascending:false})]);
+    var results=await Promise.all([db.from('site_bookings').select('*').order('created_at',{ascending:false}),db.from('site_messages').select('id,status').order('created_at',{ascending:false})]);
     if(!results[0].error) b=results[0].data||[];
     if(!results[1].error) m=results[1].data||[];
   }
   var week=b.filter(function(x){return Date.now()-new Date(x.created_at).getTime()<7*864e5;}).length;
   document.getElementById('kpi-book').textContent=b.length;
-  document.getElementById('kpi-msg').textContent=m.length;
+  var needs=b.filter(function(x){return x.status==='new';}).length+m.filter(function(x){return x.status==='new';}).length;
+  document.getElementById('kpi-msg').textContent=needs;
   document.getElementById('kpi-week').textContent=week;
-  document.getElementById('kpi-users').textContent='Secure';
+  document.getElementById('kpi-users').textContent=m.filter(function(x){return x.status==='new';}).length;
   var t=document.getElementById('recent-table');
-  if(!b.length){t.innerHTML='<tr><td class="empty">No bookings yet — new requests will appear here.</td></tr>';return;}
-  t.innerHTML=b.slice(0,6).map(function(x){return '<tr><td><b>'+esc(x.customer_name)+'</b></td><td>'+esc(x.phone)+'</td><td>'+esc(x.package_name||'—')+'</td><td>'+(x.preferred_date?esc(x.preferred_date):'—')+'</td><td style="color:var(--faint)">'+new Date(x.created_at).toLocaleDateString()+'</td></tr>';}).join('');
+  if(!b.length){t.innerHTML='<tr><td class="empty" colspan="6">No bookings yet — new requests will appear here.</td></tr>';return;}
+  t.innerHTML=b.slice(0,6).map(function(x){return '<tr><td><b>'+esc(x.customer_name)+'</b></td><td>'+esc(x.phone)+'</td><td>'+esc(x.package_name||'—')+'</td><td>'+(x.preferred_date?esc(x.preferred_date):'—')+'</td><td>'+statusSelect('booking',x)+'</td><td style="color:var(--faint)">'+new Date(x.created_at).toLocaleDateString()+'</td></tr>';}).join('');
+  wireStatusUpdates(t,'site_bookings','data-status-book');
 }
 
 /* static content editor */
 function buildContentEditor(){
   var host = document.getElementById('content-editor');
   var html = '';
+  var configured={};
   FIELD_GROUPS.forEach(function(g){
-    html += '<div class="a-card"><h3>'+esc(g.name)+'</h3><div class="cd">Save happens automatically when you change a field.</div><div class="form-grid">';
+    html += '<div class="a-card"><h3>'+esc(g.name)+'</h3><div class="cd">Edit text that appears around the website. Changes sync to the live content store.</div><div class="form-grid">';
     g.fields.forEach(function(f){
-      var k = f[0], lab = f[1], type = f[2];
+      var k = f[0], lab = f[1], type = f[2]; configured[k]=true;
       html += '<div class="field '+(type==='ta'?'full':'')+'"><label>'+lab+'</label>';
       if (type === 'ta') html += '<textarea data-key="'+k+'" rows="3">'+esc(val(k))+'</textarea>';
       else html += '<input type="'+(k==='map_link'?'url':k==='c_email'?'email':'text')+'" data-key="'+k+'" value="'+esc(val(k))+'">';
@@ -98,6 +102,14 @@ function buildContentEditor(){
     });
     html += '</div></div>';
   });
+  var advanced=Object.keys(C||{}).filter(function(key){return !configured[key]&&typeof C[key]==='string';});
+  if(advanced.length){
+    html += '<details class="a-card advanced-fields"><summary><b>Advanced content fields</b><span>All remaining published text, labels, and links ('+advanced.length+')</span></summary><div class="form-grid">';
+    advanced.forEach(function(key){var label=key.replace(/_/g,' ').replace(/\b[a-z]/g,function(letter){return letter.toUpperCase();}),value=String(C[key]||''),long=value.length>100||value.indexOf('\n')!==-1;
+      html+='<div class="field '+(long?'full':'')+'"><label>'+esc(label)+' <code>'+esc(key)+'</code></label>'+(long?'<textarea data-key="'+esc(key)+'" rows="3">'+esc(value)+'</textarea>':'<input type="text" data-key="'+esc(key)+'" value="'+esc(value)+'">')+'</div>';
+    });
+    html+='</div></details>';
+  }
   host.innerHTML = html;
   host.querySelectorAll('[data-key]').forEach(function(el){
     el.addEventListener('change', function(){
@@ -281,27 +293,72 @@ function renderGalMgr(){
 }
 
 /* bookings / messages */
+var adminBookings=[], adminMessages=[];
+function statusSelect(kind,item){
+  var key=kind==='booking'?'data-status-book':'data-status-msg';
+  var statuses=kind==='booking'?['new','confirmed','completed','cancelled']:['new','read','replied','archived'];
+  return '<select class="status-select" '+key+'="'+esc(item.id)+'" aria-label="Update status">'+statuses.map(function(status){return '<option value="'+status+'"'+(item.status===status?' selected':'')+'>'+status.charAt(0).toUpperCase()+status.slice(1)+'</option>';}).join('')+'</select>';
+}
+function wireStatusUpdates(host,table,key){
+  host.querySelectorAll('['+key+']').forEach(function(sel){sel.addEventListener('change',async function(){
+    var db=initSupabaseClient(),id=sel.getAttribute(key),status=sel.value;
+    var result=await db.from(table).update({status:status}).eq('id',id);
+    if(result.error){toast('Could not update status — check access');console.error(result.error);return;}
+    toast('Status updated');renderDash();
+  });});
+}
+function filterRows(rows,query,fields){
+  query=String(query||'').trim().toLowerCase();
+  if(!query)return rows;
+  return rows.filter(function(row){return fields.some(function(key){return String(row[key]||'').toLowerCase().includes(query);});});
+}
 async function renderBookings(){
-  var db=initSupabaseClient(), t=document.getElementById('book-table');
-  t.innerHTML='<tr><td class="empty">Loading bookings…</td></tr>';
-  if(!db){t.innerHTML='<tr><td class="empty">Database unavailable.</td></tr>';return;}
+  var db=initSupabaseClient(),t=document.getElementById('book-table');
+  t.innerHTML='<tr><td class="empty" colspan="8">Loading appointment requests…</td></tr>';
+  if(!db){t.innerHTML='<tr><td class="empty" colspan="8">Database unavailable.</td></tr>';return;}
   var r=await db.from('site_bookings').select('*').order('created_at',{ascending:false});
-  if(r.error){t.innerHTML='<tr><td class="empty">Could not load bookings.</td></tr>';return;}
-  var b=r.data||[];
-  if(!b.length){t.innerHTML='<tr><td class="empty">No bookings yet.</td></tr>';return;}
-  t.innerHTML=b.map(function(x){return '<tr><td><b>'+esc(x.customer_name)+'</b><div style="color:var(--faint);font-size:11px">'+new Date(x.created_at).toLocaleString()+'</div></td><td>'+esc(x.phone)+'</td><td>'+esc(x.package_name||'—')+'</td><td>'+esc(x.preferred_date||'—')+'</td><td>'+esc(x.notes||'')+'</td><td><button class="rm" data-rm-book="'+x.id+'">Delete</button></td></tr>';}).join('');
-  t.querySelectorAll('[data-rm-book]').forEach(function(btn){btn.addEventListener('click',async function(){var del=await db.from('site_bookings').delete().eq('id',btn.getAttribute('data-rm-book'));if(del.error){toast('Delete failed');return;}renderBookings();renderDash();toast('Booking deleted');});});
+  if(r.error){t.innerHTML='<tr><td class="empty" colspan="8">Could not load bookings. Check database permissions.</td></tr>';console.error(r.error);return;}
+  adminBookings=r.data||[];drawBookings();
+}
+function drawBookings(){
+  var t=document.getElementById('book-table'),q=document.getElementById('book-search');
+  var rows=filterRows(adminBookings,q&&q.value,['customer_name','phone','package_name','preferred_date','preferred_time','notes','status']);
+  if(!rows.length){t.innerHTML='<tr><td class="empty" colspan="8">'+(adminBookings.length?'No bookings match this search.':'No booking requests yet.')+'</td></tr>';return;}
+  t.innerHTML=rows.map(function(x){return '<tr><td><b>'+esc(x.customer_name)+'</b></td><td>'+esc(x.phone)+'</td><td>'+esc(x.package_name||'—')+'</td><td>'+esc(x.preferred_date||'—')+'<small class="table-sub">'+esc(x.preferred_time||'Time not specified')+'</small></td><td class="message-cell">'+esc(x.notes||'—')+'</td><td>'+statusSelect('booking',x)+'</td><td>'+esc(new Date(x.created_at).toLocaleString())+'</td><td><button class="rm" data-rm-book="'+esc(x.id)+'">Delete</button></td></tr>';}).join('');
+  wireStatusUpdates(t,'site_bookings','data-status-book');
+  t.querySelectorAll('[data-rm-book]').forEach(function(btn){btn.addEventListener('click',async function(){if(!confirm('Permanently delete this booking?'))return;var result=await initSupabaseClient().from('site_bookings').delete().eq('id',btn.getAttribute('data-rm-book'));if(result.error){toast('Delete failed');return;}await renderBookings();renderDash();toast('Booking deleted');});});
 }
 async function renderMessages(){
-  var db=initSupabaseClient(), t=document.getElementById('msg-table');
-  t.innerHTML='<tr><td class="empty">Loading messages…</td></tr>';
-  if(!db){t.innerHTML='<tr><td class="empty">Database unavailable.</td></tr>';return;}
+  var db=initSupabaseClient(),t=document.getElementById('msg-table');
+  t.innerHTML='<tr><td class="empty" colspan="7">Loading enquiries…</td></tr>';
+  if(!db){t.innerHTML='<tr><td class="empty" colspan="7">Database unavailable.</td></tr>';return;}
   var r=await db.from('site_messages').select('*').order('created_at',{ascending:false});
-  if(r.error){t.innerHTML='<tr><td class="empty">Could not load messages.</td></tr>';return;}
-  var m=r.data||[];
-  if(!m.length){t.innerHTML='<tr><td class="empty">No messages yet.</td></tr>';return;}
-  t.innerHTML=m.map(function(x){return '<tr><td><b>'+esc(x.customer_name)+'</b><div style="color:var(--faint);font-size:11px">'+new Date(x.created_at).toLocaleString()+'</div></td><td>'+esc(x.phone||'—')+'</td><td>'+esc(x.email||'—')+'</td><td>'+esc(x.message||'')+'</td><td><button class="rm" data-rm-msg="'+x.id+'">Delete</button></td></tr>';}).join('');
-  t.querySelectorAll('[data-rm-msg]').forEach(function(btn){btn.addEventListener('click',async function(){var del=await db.from('site_messages').delete().eq('id',btn.getAttribute('data-rm-msg'));if(del.error){toast('Delete failed');return;}renderMessages();renderDash();toast('Message deleted');});});
+  if(r.error){t.innerHTML='<tr><td class="empty" colspan="7">Could not load messages. Check database permissions.</td></tr>';console.error(r.error);return;}
+  adminMessages=r.data||[];drawMessages();
+}
+function drawMessages(){
+  var t=document.getElementById('msg-table'),q=document.getElementById('msg-search');
+  var rows=filterRows(adminMessages,q&&q.value,['customer_name','phone','email','subject','message','status']);
+  if(!rows.length){t.innerHTML='<tr><td class="empty" colspan="7">'+(adminMessages.length?'No messages match this search.':'No customer enquiries yet.')+'</td></tr>';return;}
+  t.innerHTML=rows.map(function(x){return '<tr><td><b>'+esc(x.customer_name)+'</b></td><td>'+esc(x.phone||'—')+'</td><td>'+esc(x.email||'—')+'</td><td class="message-cell"><b>'+esc(x.subject||'Enquiry')+'</b><small class="table-sub">'+esc(x.message||'')+'</small></td><td>'+statusSelect('message',x)+'</td><td>'+esc(new Date(x.created_at).toLocaleString())+'</td><td><button class="rm" data-rm-msg="'+esc(x.id)+'">Delete</button></td></tr>';}).join('');
+  wireStatusUpdates(t,'site_messages','data-status-msg');
+  t.querySelectorAll('[data-rm-msg]').forEach(function(btn){btn.addEventListener('click',async function(){if(!confirm('Permanently delete this message?'))return;var result=await initSupabaseClient().from('site_messages').delete().eq('id',btn.getAttribute('data-rm-msg'));if(result.error){toast('Delete failed');return;}await renderMessages();renderDash();toast('Message deleted');});});
+}
+function exportCsv(kind){
+  var rows=kind==='bookings'?adminBookings:adminMessages;
+  if(!rows.length){toast('No records to export');return;}
+  var fields=kind==='bookings'?['customer_name','phone','package_name','preferred_date','preferred_time','notes','status','created_at']:['customer_name','phone','email','subject','message','status','created_at'];
+  function cell(v){var text=String(v==null?'':v);if(/^[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+  var csv=[fields.map(cell).join(',')].concat(rows.map(function(row){return fields.map(function(key){return cell(row[key]);}).join(',');})).join('\r\n');
+  var link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.download='workshop-'+kind+'-'+new Date().toISOString().slice(0,10)+'.csv';link.click();setTimeout(function(){URL.revokeObjectURL(link.href);},1000);
+}
+function bindAdminTools(){
+  var bs=document.getElementById('book-search'),ms=document.getElementById('msg-search');
+  if(bs)bs.addEventListener('input',drawBookings);if(ms)ms.addEventListener('input',drawMessages);
+  document.querySelectorAll('[data-refresh]').forEach(function(btn){btn.addEventListener('click',function(){btn.dataset.refresh==='bookings'?renderBookings():renderMessages();});});
+  document.querySelectorAll('[data-export]').forEach(function(btn){btn.addEventListener('click',function(){exportCsv(btn.dataset.export);});});
+  document.querySelectorAll('[data-go-tab]').forEach(function(btn){btn.addEventListener('click',function(){setTab(btn.dataset.goTab);});});
+  var dash=document.querySelector('[data-refresh-dashboard]');if(dash)dash.addEventListener('click',renderDash);
 }
 
 /* access & settings — identity/passwords are managed by Supabase Auth */
