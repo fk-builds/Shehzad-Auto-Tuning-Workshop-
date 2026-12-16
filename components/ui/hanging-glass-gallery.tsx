@@ -108,7 +108,7 @@ function roundedRect(width: number, height: number, radius: number, path: THREE.
 const reduceMotionQuery = "(prefers-reduced-motion: reduce)";
 
 const css = `
-.hgg-root{position:relative;isolation:isolate;display:grid;grid-template:1fr auto/1fr;width:100%;min-width:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 32%,#1d1a17 0%,#0d0c0b 58%,#070606 100%);color:#f2efe9;touch-action:pan-y}
+.hgg-root{position:relative;isolation:isolate;display:grid;grid-template:1fr auto/1fr;width:100%;min-width:0;height:100vh;min-height:480px;overflow:hidden;background:radial-gradient(120% 90% at 50% 32%,#1d1a17 0%,#0d0c0b 58%,#070606 100%);color:#f2efe9;touch-action:pan-y}
 .hgg-canvas{grid-area:1/1/3/2;width:100%;height:100%;min-height:0;display:block;cursor:grab;touch-action:pan-y}
 .hgg-canvas:active{cursor:grabbing}.hgg-copy{grid-area:2/1/3/2;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(20px,4vw,52px);padding-top:90px;pointer-events:none;background:linear-gradient(0deg,rgba(5,9,14,.96),rgba(5,9,14,.68) 52%,transparent)}
 .hgg-text{display:grid;gap:10px;max-width:780px}.hgg-eyebrow{font:500 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,239,233,.6)}
@@ -125,7 +125,7 @@ type Frame = { group: THREE.Group; photo: THREE.Mesh<THREE.PlaneGeometry, THREE.
 export default function HangingGlassGallery({
   images = [], eyebrow = "WORKSHOP MEDIA · OUR WORK", title = "Inside the workshop.",
   caption = "Drag to explore. Select a pane to reveal another workshop image.", autoPlay = true,
-  height = "min(78vh, 820px)", className = "", style,
+  height = "100svh", className = "", style,
 }: HangingGlassGalleryProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

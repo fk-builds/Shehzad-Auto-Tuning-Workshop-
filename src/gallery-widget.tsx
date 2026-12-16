@@ -34,7 +34,7 @@ async function mountWorkshopGallery() {
     title={<>Inside the <em>workshop.</em></>}
     caption="Drag to explore. Select a pane to reveal another photo from the workshop media library. These images are not presented as verified customer case studies."
     autoPlay
-    height="min(78vh, 820px)"
+    height="100svh"
   />);
   host.dataset.mounted = 'true';
 }
