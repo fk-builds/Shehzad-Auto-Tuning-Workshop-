@@ -205,7 +205,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     canonical = 'https://shehzad-auto-tuning-workshop.vercel.app' + route
     schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
-    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n' + ('<script src="/site/vendor/gsap.min.js"></script>\n<script src="/site/vendor/ScrollTrigger.min.js"></script>\n' if route == '/' else '') + '<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/hanging-glass-gallery.js"></script>' if 'data-hanging-glass-gallery' in body else '') + '\n<script type="module" src="/site/experience.js"></script>'
+    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n' + ('<script src="/site/vendor/gsap.min.js"></script>\n<script src="/site/vendor/ScrollTrigger.min.js"></script>\n' if route == '/' else '') + '<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>\n<script src="/site/generated/admin-theme.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/hanging-glass-gallery.js"></script>' if 'data-hanging-glass-gallery' in body else '') + '\n<script type="module" src="/site/experience.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -373,6 +373,7 @@ ADMIN_BODY = f'''<div id="login-view" style="display:none">
     <div><div class="at">Admin Panel</div><div class="as">Shehzad Auto Tuning Workshop — store control</div></div>
     <div class="right">
       <span class="who">Signed in as <b id="a-who"></b></span>
+      <div class="admin-theme-wrap"><span>Appearance</span><div id="admin-theme-control" aria-label="Pull to switch admin theme"></div></div>
       <a class="btn btn-ghost" style="padding:9px 16px" href="index.html" id="open-site">Open Website</a>
       <button class="btn btn-red" style="padding:9px 16px" id="logout-btn">Sign Out</button>
     </div>
