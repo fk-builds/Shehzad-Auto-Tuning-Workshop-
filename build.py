@@ -131,28 +131,25 @@ def drawer(active):
 </aside>'''
 
 def hero_section():
-    return f'''<div class="hero-wrap"><div class="container">
-<div class="hero">
-  <div class="hero-img">
-    <img class="hero-fallback" data-bind-img="hero_image" alt="Car at Shehzad Auto Tuning Workshop">
-    <div class="hero-showcase" aria-label="Featured workshop cars"><div class="hero-showcase-track" data-hero-cards></div></div>
+    return f'''<section class="hero-wrap veyra-scene-wrap"><div class="container">
+  <div class="scene-intro">
+    <h1><span data-bind="hero_l1">Full Computerized</span> <span class="red" data-bind="hero_l2">Tuning</span> <span data-bind="hero_l3">&amp; EFI Specialist</span></h1>
+    <p data-bind="scene_subtitle">Explore our workshop. Select a point to learn more.</p>
   </div>
-  <div class="hero-body">
-    <span class="hero-badge" data-bind="hero_badge">Japanese &amp; Local Cars Specialist</span>
-    <h1><span data-bind="hero_l1">Full Computerized</span><br><span class="red" data-bind="hero_l2">Tuning</span> <span data-bind="hero_l3">&amp; EFI Specialist</span></h1>
-    <ul class="checks">
-      <li><span class="ck">{IC['check']}</span><span data-bind="hero_c1">Computerized Engine Tuning</span></li>
-      <li><span class="ck">{IC['check']}</span><span data-bind="hero_c2">EFI Repair</span></li>
-      <li><span class="ck">{IC['check']}</span><span data-bind="hero_c3">Engine Warning Light &amp; Missing Specialist</span></li>
-    </ul>
-    <div class="hero-cta">
-      <a class="btn btn-red" href="packages.html"><span data-bind="hero_btn1">Book Scan</span>{IC['arrow']}</a>
-      <a class="btn btn-line" href="tel:03059386182">{IC['phone']}<span data-bind="hero_btn2">Call Now</span></a>
-    </div>
+  <div class="scene-frame" aria-label="Explore Shehzad Auto Tuning Workshop">
+    <img class="scene-car" data-bind-img="hero_image" alt="Car at Shehzad Auto Tuning Workshop" draggable="false">
+    <button class="scene-point" type="button" style="--x:25%;--y:48%" data-scene-point="0" aria-label="Explore engine tuning"><span>+</span><small>Engine tuning</small></button>
+    <button class="scene-point" type="button" style="--x:64%;--y:72%" data-scene-point="1" aria-label="Explore EFI repair"><span>+</span><small>EFI repair</small></button>
+    <button class="scene-point" type="button" style="--x:55%;--y:51%" data-scene-point="2" aria-label="Explore diagnostics"><span>+</span><small>Diagnostics</small></button>
+    <button class="scene-point" type="button" style="--x:48%;--y:71%" data-scene-point="3" aria-label="Explore workshop packages"><span>+</span><small>Packages</small></button>
   </div>
-  <div class="hero-script">Better Tuning<br>Better Performance</div>
-</div>
-</div></div>'''
+  <div class="scene-detail" data-scene-detail hidden>
+    <div><span class="scene-eyebrow">WORKSHOP SERVICE</span><h2 data-scene-title></h2><p data-scene-copy></p></div>
+    <a class="scene-link" data-scene-link href="machinery.html">Explore service {IC['arrow']}</a>
+    <button class="scene-close" type="button" data-scene-close aria-label="Close service details">{IC['x']}</button>
+  </div>
+  <div class="scene-notes" data-scene-notes></div>
+</div></section>'''
 
 def services_section():
     return f'''<section class="sec"><div class="container">

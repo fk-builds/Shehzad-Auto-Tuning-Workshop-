@@ -19,6 +19,7 @@ var DEFAULT_CONTENT = {
   nav_btn: "Book Diagnostic",
   hero_image: "__CAR__",
   hero_badge: "Japanese & Local Cars Specialist",
+  scene_subtitle: "Explore our workshop. Select a point to learn more.",
   hero_l1: "Full Computerized",
   hero_l2: "Tuning",
   hero_l3: "& EFI Specialist",
@@ -158,6 +159,60 @@ function applyContent(){
     el.innerHTML = gridHTML(kind, C[kind] || []);
   });
   renderHeroShowcase();
+  renderWorkshopScene();
+}
+function renderWorkshopScene(){
+  var points = Array.prototype.slice.call(document.querySelectorAll('[data-scene-point]'));
+  if (!points.length) return;
+  var detail = document.querySelector('[data-scene-detail]');
+  var title = document.querySelector('[data-scene-title]');
+  var copy = document.querySelector('[data-scene-copy]');
+  var link = document.querySelector('[data-scene-link]');
+  var notes = document.querySelector('[data-scene-notes]');
+  var serviceForPoint = [0, 2, 1, -1];
+  var destinations = ['machinery.html', 'machinery.html', 'machinery.html', 'packages.html'];
+  var leaveTimer;
+  function contentAt(index, pin){
+    var serviceIndex = serviceForPoint[index];
+    var service = serviceIndex >= 0 ? (C.services || [])[serviceIndex] : null;
+    var name = service ? service.t : (C.pkg3_t || 'Workshop Packages');
+    var description = service ? service.p : (C.pkg3_f || C.sub_packages || 'Explore our workshop service packages.');
+    title.textContent = name;
+    copy.textContent = String(description).replace(/\n/g, ' · ');
+    link.setAttribute('href', destinations[index]);
+    detail.hidden = false;
+    points.forEach(function(point, i){
+      point.classList.toggle('active', i === index);
+      point.setAttribute('aria-expanded', i === index ? 'true' : 'false');
+    });
+    detail.dataset.pinned = pin ? 'true' : 'false';
+  }
+  function hide(){
+    if (detail.dataset.pinned === 'true') return;
+    detail.hidden = true;
+    points.forEach(function(point){ point.classList.remove('active'); point.setAttribute('aria-expanded', 'false'); });
+  }
+  points.forEach(function(point, index){
+    point.addEventListener('pointerenter', function(){ clearTimeout(leaveTimer); contentAt(index, false); });
+    point.addEventListener('focus', function(){ clearTimeout(leaveTimer); contentAt(index, false); });
+    point.addEventListener('click', function(){ contentAt(index, true); });
+    point.addEventListener('pointerleave', function(){ leaveTimer = setTimeout(hide, 260); });
+    point.addEventListener('blur', function(){ if (!detail.matches(':hover')) leaveTimer = setTimeout(hide, 260); });
+  });
+  detail.addEventListener('pointerenter', function(){ clearTimeout(leaveTimer); });
+  detail.addEventListener('pointerleave', function(){ leaveTimer = setTimeout(hide, 260); });
+  document.querySelector('[data-scene-close]').addEventListener('click', function(){ detail.dataset.pinned = 'false'; hide(); });
+  document.addEventListener('keydown', function(event){ if (event.key === 'Escape') { detail.dataset.pinned = 'false'; hide(); } });
+  if (notes) {
+    notes.replaceChildren();
+    for (var i = 0; i < 4; i++) {
+      var service = (C.services || [])[i];
+      var item = document.createElement('article'); item.className = 'scene-note';
+      var heading = document.createElement('h3'); heading.textContent = service ? service.t : (i === 3 ? 'Workshop Packages' : 'Workshop Services');
+      var text = document.createElement('p'); text.textContent = service ? String(service.p || '').split('\n').slice(0, 2).join(' · ') : (C.sub_packages || 'Professional care from experienced technicians.');
+      item.append(heading, text); notes.appendChild(item);
+    }
+  }
 }
 function renderHeroShowcase(){
   var track = document.querySelector('[data-hero-cards]');
