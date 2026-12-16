@@ -35,6 +35,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         css = (ROOT / "site/style.css").read_text()
         self.assertIn("@media(max-width:760px)", css)
         self.assertIn("grid-template-columns:minmax(0,1fr)!important", css)
+        self.assertIn('id="site-theme-control"', (ROOT / "index.html").read_text())
+        self.assertIn('data-pull-theme="site"', (ROOT / "work/index.html").read_text())
+        self.assertIn('html[data-site-theme="light"]', css)
         for route in ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html"]:
             self.assertIn('rel="manifest" href="/manifest.webmanifest"', (ROOT / route).read_text())
         redirects = json.loads((ROOT / "vercel.json").read_text())["redirects"]
