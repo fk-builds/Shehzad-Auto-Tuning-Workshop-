@@ -62,6 +62,13 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertTrue((ROOT / "dist/work/index.html").is_file())
         self.assertTrue((ROOT / "dist/site/generated/hanging-glass-gallery.js").is_file())
 
+    def test_simple_brand_palette_is_consistent(self):
+        css = (ROOT / "site/style.css").read_text()
+        self.assertIn("--red:#b99a6b", css)
+        self.assertIn("--txt:#f2efe8", css)
+        self.assertNotIn("#168bff", css)
+        self.assertNotIn("#edff39", css)
+
     def test_admin_dashboard_workflows_and_responsive_controls(self):
         admin = (ROOT / "admin.html").read_text()
         script = (ROOT / "site/admin.js").read_text()
