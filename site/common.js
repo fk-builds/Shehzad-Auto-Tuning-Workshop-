@@ -106,9 +106,12 @@ var DEFAULT_CONTENT = {
   reviews_title: "REAL WORDS.", reviews_emphasis: "NO MADE-UP REVIEWS.", reviews_link: "REVIEWS INFORMATION",
   cta_title: "YOUR VEHICLE.", cta_emphasis: "OUR PRECISION.", cta_copy: "Tell us what your vehicle needs. We’ll help you choose the next step.", cta_button: "BOOK AN APPOINTMENT", cta_contact: "CONTACT WORKSHOP",
   services: [
-    { t: "Engine Tune-Up", p: "Discuss the reported engine concern\nReview findings before work\nConfirm vehicle-specific scope", ic: "piston" },
-    { t: "Computerized Vehicle Diagnostics", p: "Read available fault information\nReview diagnostic data\nDiscuss findings with the workshop", ic: "scan" },
-    { t: "Throttle Body & Injector Cleaning", p: "Ask the workshop to confirm fitment\nCleaning method varies by vehicle\nNo performance outcome guaranteed", ic: "drop" }
+    { t: "Computerized Vehicle Diagnostics", p: "Computerized scan\nReview available fault information\nDiscuss findings", ic: "scan" },
+    { t: "Engine Tune-Up", p: "Discuss reported concern\nConfirm service scope\nVehicle-specific approach", ic: "piston" },
+    { t: "Fuel Injector Cleaning", p: "Confirm vehicle fitment\nDiscuss suitable cleaning method\nAgree scope first", ic: "fuel" },
+    { t: "Spark Plug Cleaning/Inspection", p: "Inspect spark plug condition\nDiscuss findings\nAgree any further work", ic: "wrench" },
+    { t: "Throttle Body Cleaning", p: "Confirm vehicle fitment\nCleaning method varies\nDiscuss relearn needs", ic: "drop" },
+    { t: "Silencer Cleaning", p: "Confirm suitability with workshop\nVehicle-specific assessment\nAgree scope first", ic: "wrench" }
   ],
   steps: [
     { t: "Understand the concern", d: "Share the vehicle details and symptoms. The workshop confirms which computerized diagnostic checks are appropriate before recommending work.", n: "Scope confirmed with workshop" },
@@ -145,7 +148,7 @@ var SERVICE_ICONS = {
   piston: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l3 4H6l3-4z"/><path d="M12 11v6M8 21h8M12 17v4"/></svg>'
 };
 var SERVICE_ROUTES = ['computer-engine-tuning','obd-diagnostics','throttle-injector-cleaning'];
-var SERVICE_TITLE_SLUGS = {'Engine Tune-Up':SERVICE_ROUTES[0],'Computer Engine Tuning':SERVICE_ROUTES[0],'Computerized Vehicle Diagnostics':SERVICE_ROUTES[1],'OBD Diagnostics':SERVICE_ROUTES[1],'Throttle Body & Injector Cleaning':SERVICE_ROUTES[2],'Throttle/Injector Cleaning':SERVICE_ROUTES[2]};
+var SERVICE_TITLE_SLUGS = {"Computerized Vehicle Diagnostics":"computerized-vehicle-diagnostics","Engine Tune-Up":"engine-tune-up","Fuel Injector Cleaning":"fuel-injector-cleaning","Spark Plug Cleaning/Inspection":"spark-plug-cleaning-inspection","Throttle Body Cleaning":"throttle-body-cleaning","Silencer Cleaning":"silencer-cleaning"};
 var APPROVED_SERVICE_TITLES = Object.keys(SERVICE_TITLE_SLUGS);
 function serviceSlug(item,index){var title=String(item&&item.t||'').trim();return item&&item.slug?String(item.slug).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,''):SERVICE_TITLE_SLUGS[title]||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'workshop-service-'+(index+1);}
 function escapeHTML(value){ return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -156,7 +159,7 @@ function gridHTML(kind, arr){
     for (var i = 0; i < arr.length; i++) {
       var name = escapeHTML(arr[i].t || 'Workshop service');
       var slug = serviceSlug(arr[i], i);
-      var detailHref = SERVICE_ROUTES.indexOf(slug) !== -1 ? '/services/' + slug + '/' : '/book/?service=' + encodeURIComponent(String(arr[i].t || ''));
+      var detailHref = '/book-appointment?service=' + encodeURIComponent(String(arr[i].t || ''));
       var pts = String(arr[i].p || '').split('\n').map(function(x){ return '<li>' + escapeHTML(x) + '</li>'; }).join('');
       out += '<article class="svc"><span class="svc-ic">' + (SERVICE_ICONS[arr[i].ic] || SERVICE_ICONS.cpu) + '</span><div class="svc-b"><h3><a class="svc-title-link" href="' + escapeHTML(detailHref) + '">' + name + '</a></h3><ul>' + pts + '</ul></div><a class="svc-go" aria-label="Details: ' + name + '" href="' + escapeHTML(detailHref) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>';
     }
@@ -165,8 +168,7 @@ function gridHTML(kind, arr){
   } else if (kind === 'gallery') {
     for (var g = 0; g < arr.length; g++) {
       var src = escapeHTML(arr[g]);
-      var mediaSlug = 'workshop-media-' + String(g+1).padStart(2,'0');
-      out += '<div class="g-item"><button type="button" data-gallery-open data-src="' + src + '" data-alt="Workshop media image ' + String(g+1).padStart(2,'0') + '" data-caption="Workshop media library · ' + String(g+1).padStart(2,'0') + '" aria-label="Enlarge workshop media image ' + (g+1) + '"><img loading="lazy" src="' + src + '" alt="Workshop media library image ' + (g+1) + '"><span class="gallery-index">MEDIA / ' + String(g+1).padStart(2,'0') + '</span></button><a class="gallery-record-link" href="/projects/' + mediaSlug + '/">OPEN MEDIA PAGE ↗</a></div>';
+      out += '<div class="g-item"><button type="button" data-gallery-open data-src="' + src + '" data-alt="Workshop media image ' + String(g+1).padStart(2,'0') + '" data-caption="Workshop media library · ' + String(g+1).padStart(2,'0') + '" aria-label="Enlarge workshop media image ' + (g+1) + '"><img loading="lazy" src="' + src + '" alt="Workshop media library image ' + (g+1) + '"><span class="gallery-index">MEDIA / ' + String(g+1).padStart(2,'0') + '</span></button></div>';
     }
   }
   return out;
@@ -409,17 +411,20 @@ function bindForms(){
         else toast(message);
       }
       if (!d.name || d.name.length < 2 || !d.phone || d.phone.length < 7) { report('Please enter your name and a valid phone number.', true); return; }
+      if (f.dataset.submitting === 'true') return;
+      if (f.getAttribute('data-form') === 'booking' && (!d.car || (d.year && !/^[0-9]{4}$/.test(d.year)))) { report('Please enter vehicle make/model and a valid four-digit year if provided.', true); return; }
       if (f.getAttribute('data-form') === 'contact' && !d.message) { report('Please enter a message.', true); return; }
       var db = initSupabaseClient();
       if (!db) { report('The request service is unavailable. Please call the workshop.', true); return; }
       var payload, table;
       if (f.getAttribute('data-form') === 'booking') {
         table = 'site_bookings';
-        payload = { customer_name:d.name.slice(0,120), phone:d.phone.slice(0,32), package_name:(d.service || 'Workshop appointment').slice(0,120), preferred_date:d.date || null, preferred_time:d.time || null, notes:[d.car ? 'Vehicle: '+d.car.slice(0,120) : '', d.notes || ''].filter(Boolean).join(' — ').slice(0,2000) || null, status:'new' };
+        payload = { customer_name:d.name.slice(0,120), phone:d.phone.slice(0,32), package_name:(d.service || 'Workshop appointment').slice(0,120), preferred_date:d.date || null, preferred_time:d.time || null, notes:['Vehicle: '+(d.car||'').slice(0,120), d.year ? 'Year: '+d.year : '', d.notes || ''].filter(Boolean).join(' — ').slice(0,2000) || null, status:'new' };
       } else {
         table = 'site_messages';
         payload = { customer_name:d.name.slice(0,120), phone:d.phone ? d.phone.slice(0,32) : null, email:d.email ? d.email.slice(0,254) : null, subject:null, message:(d.message || '').slice(0,5000), status:'new' };
       }
+      f.dataset.submitting = 'true';
       if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; submit.textContent = 'SENDING…'; }
       report('Sending your request…', false);
       try {
@@ -428,7 +433,7 @@ function bindForms(){
         report(f.getAttribute('data-form') === 'booking' ? 'Request received. The workshop will contact you to confirm a time.' : 'Message sent. Thank you for contacting the workshop.', false);
         f.reset();
       } catch(error) { console.error('Form submission failed:', error); report('Connection issue. Please call the workshop instead.', true); }
-      finally { if (submit) { submit.disabled = false; submit.textContent = submit.dataset.originalText || 'Submit'; } }
+      finally { f.dataset.submitting = 'false'; if (submit) { submit.disabled = false; submit.textContent = submit.dataset.originalText || 'Submit'; } }
     });
   });
 }

@@ -33,8 +33,8 @@ NAV_ITEMS = [
  ('/about/', 'About', 'about'),
  ('/services/', 'Services', 'services'),
  ('/technology/', 'Technology', 'technology'),
- ('/projects/', 'Projects', 'projects'),
- ('/reviews/', 'Reviews', 'reviews'),
+ ('/pricing/', 'Pricing', 'pricing'),
+ ('/work/', 'Our Work', 'work'),
  ('/contact/', 'Contact', 'contact'),
 ]
 
@@ -51,10 +51,7 @@ def nav(active):
     l = ''
     for href, t, key in NAV_ITEMS:
         cls = ' on' if key == active else ''
-        if key == 'services':
-            l += f'<div class="nav-group"><a class="{cls}" href="{href}">{t}</a><div class="nav-mega"><a href="/services/">All Services <span>→</span></a><a href="/technology/">Diagnostic Technology <span>→</span></a><a href="/packages/">Workshop Packages <span>→</span></a></div></div>'
-        else:
-            l += f'<a class="{cls}" href="{href}">{t}</a>'
+        l += f'<a class="{cls}" href="{href}">{t}</a>'
     return f'''<nav class="nav"><div class="container">
   <a class="brand" href="/">
     <img src="{LOGO}" alt="Shehzad Auto Tuning Workshop logo">
@@ -62,7 +59,7 @@ def nav(active):
   </a>
   <div class="navlinks">{l}</div>
   <div class="cta">
-    <a class="btn btn-red" href="/book/">{IC['cal']}<span data-bind="nav_btn">Book Diagnostic</span></a>
+    <a class="btn btn-red" href="/book-appointment">{IC['cal']}<span data-bind="nav_btn">Book Diagnostic</span></a>
     <button class="burger" data-open-drawer aria-label="Open site menu" aria-expanded="false" aria-controls="drawer">{IC['burger']}</button>
   </div>
 </div></nav>'''
@@ -86,6 +83,7 @@ def drawer(active):
     <a class="dlink" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener"><span class="t" style="font-size:14px">WhatsApp</span></a>
     <a class="dlink" data-bind-href="c_email" href="mailto:shehzadautotuningworkshop@gmail.com"><span class="t" style="font-size:14px">Email Us</span></a>
   </nav>
+  <a class="btn btn-red" style="margin:18px" href="/book-appointment">Book an Appointment</a>
   <a class="d-admin" href="/admin.html">{IC['lock']}Admin Panel</a>
   <div class="d-foot">Mon – Sat · 09:00 – 21:00<br>Sector 11, North Karachi</div>
 </aside>'''
@@ -137,8 +135,8 @@ def footer():
       <div class="f-ci">{IC['phone']}<span>Shahzad Ustaad: <b data-bind="m1_phone" style="color:#fff">0305-9386182</b></span></div>
       <div class="f-ci">{IC['phone']}<span>Asif Ustaad: <b data-bind="m2_phone" style="color:#fff">0345-9387182</b></span></div>
     </div>
-    <div class="f-col"><h4>Information</h4>
-      <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/reviews/">Reviews</a></li></ul>
+    <div class="f-col"><h4>Information</h4><a class="btn btn-red" style="margin:8px 0" href="/book-appointment">Book an Appointment</a>
+      <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/work/">Reviews</a></li></ul>
       <div class="f-ci"><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener">WhatsApp the workshop ↗</a></div>
     </div>
   </div>
@@ -237,7 +235,7 @@ def chrome(active, main, admin=False):
 home_body = chrome('home', f'''
 <main class="experience-home">
 <section class="experience-hero" id="top">
-  <div class="hero-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PERFORMANCE / DIAGNOSTICS / KARACHI</span></span><h1><span data-bind="hero_l1">Full Computerized</span><br><em data-bind="hero_l2">Tuning</em><br><span data-bind="hero_l3">&amp; EFI Specialist</span></h1><p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p><div class="hero-cta"><a class="btn btn-blue magnetic" href="/services/"><span data-bind-text="hero_cta_services">EXPLORE SERVICES</span> <span>↗</span></a><a class="hero-contact" href="/contact/"><span data-bind-text="hero_cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div>
+  <div class="hero-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PERFORMANCE / DIAGNOSTICS / KARACHI</span></span><h1><span data-bind="hero_l1">Full Computerized</span><br><em data-bind="hero_l2">Tuning</em><br><span data-bind="hero_l3">&amp; EFI Specialist</span></h1><p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p><div class="hero-cta"><a class="btn btn-blue magnetic" href="/book-appointment"><span data-bind-text="hero_cta_services">EXPLORE SERVICES</span> <span>↗</span></a><a class="hero-contact" href="/contact/"><span data-bind-text="hero_cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div>
   <div class="hero-3d-wrap"><div class="hero-3d-label"><span data-bind-text="hero_scene_label">01 / PERFORMANCE SYSTEM</span><span data-bind-text="hero_scene_hint">INTERACTIVE 3D · DRAG TO ROTATE</span></div><canvas class="three-canvas" id="car-scene" aria-label="Interactive three-dimensional generic performance car visualization" tabindex="0"></canvas><div class="hero-3d-foot"><span data-bind-text="hero_scene_foot">DESIGNED FOR PRECISION</span><span class="scroll-cue"><span data-bind-text="hero_scroll_hint">SCROLL TO EXPLORE</span> <b>↓</b></span></div><div class="scene-loading" data-scene-state="car">Loading 3D scene…</div></div>
 </section>
 <section class="marquee-band" aria-label="Workshop capabilities"><div class="marquee-track"><span data-bind-text="marquee_text">PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳</span><span aria-hidden="true" data-bind-text="marquee_text">PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳</span></div></section>
@@ -246,11 +244,11 @@ home_body = chrome('home', f'''
 <section class="interactive-services reveal-section" id="services"><div class="section-heading"><div><div class="section-number">02 — WHAT WE DO</div><h2><span data-bind-text="services_title">ENGINEERED</span><br><em data-bind-text="services_emphasis">AROUND YOUR CAR.</em></h2></div><a class="text-link" href="/services/"><span data-bind-text="services_link">ALL SERVICES</span> <span>↗</span></a></div><div class="service-experience-grid" data-grid="services"></div></section>
 <section class="technology-section reveal-section" id="technology"><div class="section-heading"><div><div class="section-number">04 — DIAGNOSTIC TECHNOLOGY</div><h2><span data-bind-text="technology_title">MEASURE FIRST.</span><br><em data-bind-text="technology_emphasis">THEN MAKE IT RIGHT.</em></h2></div><p data-bind="h_machinery_sub">Launch X431 master computer and diagnostic equipment for evidence-led service.</p></div><div class="technology-feature"><div class="tech-image"><img data-bind-img="m1_image" alt="Technician and workshop diagnostic equipment"><span>WORKSHOP MEDIA / 01</span></div><div class="tech-copy"><span class="eyebrow">DATA-LED WORKFLOW</span><h3><span data-bind-text="technology_feature_title">Clear findings.</span><br><em data-bind-text="technology_feature_emphasis">Confident decisions.</em></h3><p data-bind-text="technology_feature_copy">Computerized diagnostics help identify reported faults and review live vehicle data before repair decisions are made.</p><a class="text-link" href="/technology/"><span data-bind-text="technology_link">EXPLORE TECHNOLOGY</span> <span>↗</span></a></div></div></section>
 <section class="horizontal-story" id="story"><div class="story-head"><span class="section-number" data-bind-text="story_label">05 — HOW WE WORK</span><span><span data-bind-text="story_hint">SCROLL TO MOVE</span> <b>→</b></span></div><div class="story-rail"><article class="story-panel"><span>01 / PRECISION</span><h3><span data-bind-text="story1_title">Start with</span><br><em data-bind-text="story1_emphasis">the evidence.</em></h3><p data-bind-text="story1_copy">Begin with the concern you bring in and a diagnostic check before parts decisions.</p></article><article class="story-panel"><span>02 / DIAGNOSTICS</span><h3><span data-bind-text="story2_title">Read the</span><br><em data-bind-text="story2_emphasis">vehicle data.</em></h3><p data-bind-text="story2_copy">Inspect fault codes and live readings with the available diagnostic setup.</p></article><article class="story-panel"><span>03 / TECHNOLOGY</span><h3><span data-bind-text="story3_title">Use the</span><br><em data-bind-text="story3_emphasis">right tools.</em></h3><p data-bind-text="story3_copy">Computerized testing and workshop equipment support a measured process.</p></article><article class="story-panel"><span>04 / PERFORMANCE</span><h3><span data-bind-text="story4_title">Repair with</span><br><em data-bind-text="story4_emphasis">purpose.</em></h3><p data-bind-text="story4_copy">Discuss findings and service options before moving forward with the work.</p></article><article class="story-panel"><span>05 / EXPERTISE</span><h3><span data-bind-text="story5_title">Verify before</span><br><em data-bind-text="story5_emphasis">handover.</em></h3><p data-bind-text="story5_copy">Recheck the reported concern and explain the work completed.</p></article></div></section>
-<section class="projects-section reveal-section" id="projects"><div class="section-heading"><div><div class="section-number">06 — WORKSHOP GALLERY</div><h2><span data-bind-text="gallery_title">INSIDE THE</span><br><em data-bind-text="gallery_emphasis">WORKSHOP.</em></h2></div><a class="text-link" href="/projects/"><span data-bind-text="gallery_link">VIEW GALLERY</span> <span>↗</span></a></div><p class="disclaimer-note" data-bind-text="gallery_disclaimer">Workshop imagery from the current site media library. Not presented as individually verified customer projects.</p><div class="experience-gallery" data-grid="gallery"></div></section>
+<section class="projects-section reveal-section" id="projects"><div class="section-heading"><div><div class="section-number">06 — WORKSHOP GALLERY</div><h2><span data-bind-text="gallery_title">INSIDE THE</span><br><em data-bind-text="gallery_emphasis">WORKSHOP.</em></h2></div><a class="text-link" href="/work/"><span data-bind-text="gallery_link">VIEW GALLERY</span> <span>↗</span></a></div><p class="disclaimer-note" data-bind-text="gallery_disclaimer">Workshop imagery from the current site media library. Not presented as individually verified customer projects.</p><div class="experience-gallery" data-grid="gallery"></div></section>
 <section class="proof-section reveal-section" id="why-us"><div class="section-number">07 — WHY SHEHZAD AUTO</div><div class="proof-layout"><h2><span data-bind-text="proof_title">LESS GUESSWORK.</span><br><em data-bind-text="proof_emphasis">MORE CLARITY.</em></h2><div><p data-bind-text="proof_copy">Talk directly with the workshop team, review the findings, and understand the options before work begins.</p><a class="text-link" href="/about/"><span data-bind-text="proof_link">MEET THE WORKSHOP</span> <span>↗</span></a></div></div><div class="proof-pillars"><article><span>01</span><h3 data-bind-text="proof1_title">Service list</h3><p data-bind-text="proof1_copy">Review the services currently published by the workshop.</p></article><article><span>02</span><h3 data-bind-text="proof2_title">Evidence-led request</h3><p data-bind-text="proof2_copy">Share vehicle details and symptoms before the workshop follows up.</p></article><article><span>03</span><h3 data-bind-text="proof3_title">Direct contact</h3><p data-bind-text="proof3_copy">Use the published phone and WhatsApp links to speak with the team.</p></article></div></section>
-<section class="reviews-section reveal-section" id="reviews"><div class="section-heading"><div><div class="section-number">08 — CUSTOMER FEEDBACK</div><h2><span data-bind-text="reviews_title">REAL WORDS.</span><br><em data-bind-text="reviews_emphasis">NO MADE-UP REVIEWS.</em></h2></div><a class="text-link" href="/reviews/"><span data-bind-text="reviews_link">REVIEWS INFORMATION</span> <span>↗</span></a></div><div data-reviews></div></section>
+<section class="reviews-section reveal-section" id="reviews"><div class="section-heading"><div><div class="section-number">08 — CUSTOMER FEEDBACK</div><h2><span data-bind-text="reviews_title">REAL WORDS.</span><br><em data-bind-text="reviews_emphasis">NO MADE-UP REVIEWS.</em></h2></div><a class="text-link" href="/work/"><span data-bind-text="reviews_link">REVIEWS INFORMATION</span> <span>↗</span></a></div><div data-reviews></div></section>
 <section class="location-section reveal-section" id="location"><div><div class="section-number">09 — VISIT US</div><h2 data-bind="visit_title">Visit Our Workshop</h2><p data-bind="c_addr">Sector 11, North Karachi</p><div class="location-contacts"><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener">WHATSAPP ↗</a><span data-bind="c_hours">Monday – Saturday · 9:00–21:00</span></div></div><a class="btn btn-outline" data-bind-href="map_link" href="https://maps.app.goo.gl/r11hXGpBVCf7GV2y8" target="_blank" rel="noopener" data-bind="loc_btn">OPEN WORKSHOP MAP PIN</a></section>
-<section class="final-cta reveal-section"><div class="cta-image"><img data-bind-img="hero_image" alt="Workshop environment"></div><div class="final-cta-copy"><span class="section-number">10 — YOUR NEXT STEP</span><h2><span data-bind-text="cta_title">YOUR VEHICLE.</span><br><em data-bind-text="cta_emphasis">OUR PRECISION.</em></h2><p data-bind-text="cta_copy">Tell us what your vehicle needs. We’ll help you choose the next step.</p><div class="hero-cta"><a href="/book/" class="btn btn-blue magnetic"><span data-bind-text="cta_button">BOOK AN APPOINTMENT</span> <span>↗</span></a><a href="/contact/" class="hero-contact"><span data-bind-text="cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div></section>
+<section class="final-cta reveal-section"><div class="cta-image"><img data-bind-img="hero_image" alt="Workshop environment"></div><div class="final-cta-copy"><span class="section-number">10 — YOUR NEXT STEP</span><h2><span data-bind-text="cta_title">YOUR VEHICLE.</span><br><em data-bind-text="cta_emphasis">OUR PRECISION.</em></h2><p data-bind-text="cta_copy">Tell us what your vehicle needs. We’ll help you choose the next step.</p><div class="hero-cta"><a href="/book-appointment" class="btn btn-blue magnetic"><span data-bind-text="cta_button">BOOK AN APPOINTMENT</span> <span>↗</span></a><a href="/contact/" class="hero-contact"><span data-bind-text="cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div></section>
 </main>
 ''')
 
@@ -262,7 +260,7 @@ about_body = chrome('about', f'''
       <h2 style="font-size:clamp(26px,3vw,34px)">A bench, not a shop.</h2>
       <p style="margin-top:18px;font-size:15px;line-height:1.85">Shehzad Auto Tuning Workshop was built around one rule: <b style="color:#fff">no work without data.</b> Every car that enters the bay goes through the Launch X431 before a single bolt is touched — you see the live fault codes, fuel trims, and sensor readings on screen, in your presence.</p>
       <p style="margin-top:14px;font-size:15px;line-height:1.85">Injectors are cleaned in a calibrated ASNU ultrasonic bath and flow-bench tested. Throttle bodies are decoked and relearned. And nothing leaves the workshop without a final road validation and a zero-fault report in your hand. That is the whole philosophy — surgical, honest, repeatable.</p>
-      <div style="margin-top:30px"><a class="btn btn-red" href="packages.html">View Packages {IC['arrow']}</a></div>
+      <div style="margin-top:30px"><a class="btn btn-red" href="/pricing/">View Packages {IC['arrow']}</a></div>
     </div>
     <div class="hero-visual" style="position:relative"><div style="position:relative"><div style="position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid var(--red-line);border-radius:14px"></div><div class="g-item" style="position:relative;aspect-ratio:1/1"><img data-bind-img="m2_image" alt="Inside the workshop" style="width:100%;height:100%;object-fit:cover"></div></div></div>
   </div>
@@ -295,52 +293,8 @@ machinery_body = chrome('machinery', f'''
 </div></section>
 ''')
 
-packages_body = chrome('packages', f'''
-{page_hero('<span data-bind="h_packages">7-Step</span>', 'h_packages_red', 'h_packages_red', '<span data-bind="sub_packages">No unexpected invoices. Every package includes a full pre-inspection report and final computer verification.</span>')}
-<section class="sec" style="padding-top:10px"><div class="container" style="text-align:center">{prices_block()}</div></section>
-<section class="sec" style="padding-top:0"><div class="container">
-  <h2 style="text-align:center">Every package <span class="red">includes</span></h2>
-  <div class="hgrid cols4">
-    <div class="hcell"><div class="num">&#10003;</div><h3>Full Pre-Inspection Scan</h3><p>All control modules scanned before work begins, with a written report.</p></div>
-    <div class="hcell"><div class="num">&#10003;</div><h3>Genuine Parts Only</h3><p>Quoted upfront with part name and source — no unapproved replacement.</p></div>
-    <div class="hcell"><div class="num">&#10003;</div><h3>Live Bench Observation</h3><p>Watch your car's live data on screen while the work is done.</p></div>
-    <div class="hcell"><div class="num">&#10003;</div><h3>Zero-Fault Handover</h3><p>Final road validation and a clean scan report before you drive out.</p></div>
-  </div>
-</div></section>
-<section class="sec" style="padding-top:0" id="book"><div class="container">
-  <div class="loc-grid" style="display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start">
-    <div>
-      <h2>Book your <span class="red">bay slot</span>.</h2>
-      <p style="margin-top:16px;font-size:14.5px;line-height:1.75;max-width:440px">Fill the form and a master technician will call you back to confirm your slot — usually the same day. Prefer to talk? Call <b style="color:#fff" data-bind="m1_phone">0305-9386182</b> or WhatsApp us directly.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:28px">
-        <a class="btn btn-red" data-bind-href="m1_wa" data-wa-message="I want to book a workshop service slot." href="https://wa.me/923059386182" target="_blank" rel="noopener">WhatsApp Booking</a>
-        <a class="btn btn-line" href="tel:03059386182">{IC['phone']}Call Now</a>
-      </div>
-    </div>
-    <div class="form-card">
-      <form data-form="booking">
-        <div class="form-grid">
-          <div class="field"><label>Full Name *</label><input name="name" required placeholder="e.g. Ali Raza"></div>
-          <div class="field"><label>Phone / WhatsApp *</label><input name="phone" required placeholder="03xx-xxxxxxx"></div>
-          <div class="field"><label>Car Model</label><input name="car" placeholder="e.g. Toyota Corolla 1.8"></div>
-          <div class="field"><label>Package</label>
-            <select name="service">
-              <option>Basic Computer Scan — Rs. 1,500</option>
-              <option>Complete EFI &amp; Throttle Service — Rs. 4,500</option>
-              <option>7-Step Signature Master Package — Rs. 7,500</option>
-              <option>Other / Not Sure Yet</option>
-            </select>
-          </div>
-          <div class="field"><label>Preferred Date</label><input type="date" name="date"></div>
-          <div class="field"><label>Preferred Time</label><select name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
-          <div class="field full"><label>Notes (symptoms, issues)</label><textarea name="notes" placeholder="e.g. hesitation at low RPM, check light on…"></textarea></div>
-          <div class="full"><button class="btn btn-red" type="submit" style="width:100%">Request Booking</button></div>
-        </div>
-      </form>
-    </div>
-  </div>
-</div></section>
-''')
+packages_body = chrome('pricing', f'''{page_hero('<span>Clear</span>', 'h_packages_red', 'h_packages_red', 'Service prices are not published. Contact the workshop for a current vehicle-specific quote.')}
+<main class="inner-experience-page container"><section class="price-grid"><article class="price"><div class="tier">SERVICE QUOTE</div><h2>Price not published</h2><p>Ask the workshop to confirm the current price for your vehicle and selected service.</p><a class="btn btn-blue" href="/contact/">ASK FOR A QUOTE</a></article></section></main>''')
 
 gallery_body = chrome('gallery', f'''
 {page_hero('<span data-bind="h_gallery">Workshop</span>', 'h_gallery_red', 'h_gallery_red', 'Inside our workshop — bays, bench, machinery and the cars that come through the door.')}
@@ -352,7 +306,7 @@ gallery_body = chrome('gallery', f'''
 contact_body = chrome('contact', f'''
 {page_hero('<span data-bind="h_contact">Contact</span>', 'h_contact_red', 'h_contact_red', '<span data-bind="sub_contact">One call to a master technician — not a call center. We answer, we explain the data, and we quote before any work begins.</span>')}
 <section class="sec" style="padding-top:0"><div class="container">
-  <div class="loc-items">
+  <a class="btn btn-blue" href="/book-appointment">BOOK AN APPOINTMENT ↗</a><div class="loc-items">
     <div class="loc-it"><div class="l1">Address</div><div class="l2" data-bind="c_addr">Address</div></div>
     <div class="loc-it"><div class="l1">Working Hours</div><div class="l2" data-bind="c_hours">Hours</div></div>
     <div class="loc-it"><div class="l1">Amenities</div><div class="l2" data-bind="c_amen">Amenities</div></div>
@@ -492,13 +446,17 @@ services_body = chrome('services', f'''
 
 def service_detail_body(slug):
     return chrome('services', f'''
-<main class="inner-experience-page"><section class="detail-hero container" data-service-detail="{slug}" data-service-detail-index="{SERVICE_SLUGS.index(slug)}" data-service-slug="{slug}"><span class="section-number">SHEHZAD AUTO / SERVICE</span><h1 data-service-title>Loading service…</h1><p data-service-copy></p><a class="btn btn-blue" href="/book/">REQUEST AN APPOINTMENT ↗</a><a class="text-link" href="/services/">ALL SERVICES</a><img data-bind-img="hero_image" alt="Workshop service environment"></section><section class="sec container"><h2>Discuss the right next step</h2><p>Service availability and the recommended approach depend on the vehicle and its reported concern. Contact the workshop before visiting.</p><a class="btn btn-outline" href="/contact/">CONTACT THE WORKSHOP ↗</a></section></main>
+<main class="inner-experience-page"><section class="detail-hero container" data-service-detail="{slug}" data-service-detail-index="{SERVICE_SLUGS.index(slug)}" data-service-slug="{slug}"><span class="section-number">SHEHZAD AUTO / SERVICE</span><h1 data-service-title>Loading service…</h1><p data-service-copy></p><a class="btn btn-blue" href="/book-appointment">REQUEST AN APPOINTMENT ↗</a><a class="text-link" href="/services/">ALL SERVICES</a><img data-bind-img="hero_image" alt="Workshop service environment"></section><section class="sec container"><h2>Discuss the right next step</h2><p>Service availability and the recommended approach depend on the vehicle and its reported concern. Contact the workshop before visiting.</p><a class="btn btn-outline" href="/contact/">CONTACT THE WORKSHOP ↗</a></section></main>
 ''')
 
 technology_body = chrome('technology', f'''
 {page_hero('<span>Workshop</span>', 'h_machinery_red', 'h_machinery_red', '<span data-bind="h_machinery_sub">Diagnostic tools and workshop equipment currently listed in the site content.</span>')}
 <main class="inner-experience-page"><section class="tech-route container"><div class="section-number">EQUIPMENT / PROCESS</div><h2>Evidence before<br><em>recommendation.</em></h2><p data-bind="h_machinery_sub">Workshop equipment information.</p><div class="technology-panels"><article><span>01 / DIAGNOSTICS</span><h3>Computerized scanning</h3><p>Use the diagnostic process described by the workshop to review stored faults and vehicle data.</p></article><article><span>02 / INJECTOR SERVICE</span><h3>Test, clean, inspect</h3><p>Service details are confirmed with the workshop before booking; vehicle needs can vary.</p></article><article><span>03 / VERIFICATION</span><h3>Explain the findings</h3><p>Ask the technician about the observed readings and proposed work before authorizing repairs.</p></article></div><img data-bind-img="m1_image" alt="Workshop technician and equipment"></section></main>
 ''')
+
+engine_start = home_body.index('<section class="engine-lab')
+engine_end = home_body.index('</section>', engine_start) + len('</section>')
+technology_body = technology_body.replace('</main>', home_body[engine_start:engine_end] + '</main>')
 
 projects_body = chrome('projects', f'''
 {page_hero('<span>Workshop</span>', 'h_gallery_red', 'h_gallery_red', 'Images currently managed in the workshop media library. No individual customer-job claims are made.')}
@@ -508,7 +466,7 @@ projects_body = chrome('projects', f'''
 def project_detail_body(index):
     n = index + 1
     return chrome('projects', f'''
-<main class="inner-experience-page"><section class="project-detail container" data-project-asset="{index}"><div><span class="section-number">WORKSHOP MEDIA / {n:02d}</span><h1>Workshop <em>image.</em></h1><p>This image comes from the current workshop media library. It is not represented as a verified customer project or before/after repair record.</p><a class="text-link" href="/projects/">BACK TO GALLERY ↗</a></div><img data-project-image alt="Workshop media image {n:02d}"></section></main>
+<main class="inner-experience-page"><section class="project-detail container" data-project-asset="{index}"><div><span class="section-number">WORKSHOP MEDIA / {n:02d}</span><h1>Workshop <em>image.</em></h1><p>This image comes from the current workshop media library. It is not represented as a verified customer project or before/after repair record.</p><a class="text-link" href="/work/">BACK TO GALLERY ↗</a></div><img data-project-image alt="Workshop media image {n:02d}"></section></main>
 ''')
 
 reviews_body = chrome('reviews', f'''
@@ -518,7 +476,7 @@ reviews_body = chrome('reviews', f'''
 
 book_body = chrome('packages', f'''
 {page_hero('<span>Book a</span>', 'h_packages_red', 'h_packages_red', '<span data-bind="sub_packages">Request a time. The workshop will contact you to confirm availability.</span>')}
-<main class="inner-experience-page container"><section class="booking-route"><div class="booking-intro"><span class="section-number">APPOINTMENT REQUEST</span><h2>Tell us about<br><em>your vehicle.</em></h2><p>Submitting a request does not confirm an appointment. The workshop will follow up using the phone number you provide.</p><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a></div><div class="form-card"><form data-form="booking"><div class="form-grid"><div class="field"><label for="booking-name">Customer name *</label><input id="booking-name" name="name" required minlength="2" maxlength="120" autocomplete="name"></div><div class="field"><label for="booking-phone">Phone number *</label><input id="booking-phone" name="phone" required minlength="7" maxlength="32" autocomplete="tel" inputmode="tel"></div><div class="field"><label for="booking-car">Vehicle make / model</label><input id="booking-car" name="car" maxlength="120" autocomplete="off"></div><div class="field"><label for="booking-service">Requested service</label><select id="booking-service" name="service" data-service-options><option>Loading workshop services…</option></select></div><div class="field"><label for="booking-date">Preferred date</label><input id="booking-date" type="date" name="date"></div><div class="field"><label for="booking-time">Preferred time</label><select id="booking-time" name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div><div class="field full"><label for="booking-notes">Additional message</label><textarea id="booking-notes" name="notes" maxlength="1800" rows="4" placeholder="Symptoms or anything the technician should know"></textarea></div><div class="full"><button class="btn btn-blue" type="submit">SEND APPOINTMENT REQUEST <span>↗</span></button><p class="form-status" aria-live="polite"></p></div></div></form></div></section></main>
+<main class="inner-experience-page container"><section class="booking-route"><div class="booking-intro"><span class="section-number">APPOINTMENT REQUEST</span><h2>Tell us about<br><em>your vehicle.</em></h2><p>Submitting a request does not confirm an appointment. The workshop will follow up using the phone number you provide.</p><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a></div><div class="form-card"><form data-form="booking"><div class="form-grid"><div class="field"><label for="booking-name">Customer name *</label><input id="booking-name" name="name" required minlength="2" maxlength="120" autocomplete="name"></div><div class="field"><label for="booking-phone">Phone number *</label><input id="booking-phone" name="phone" required minlength="7" maxlength="32" autocomplete="tel" inputmode="tel"></div><div class="field"><label for="booking-car">Vehicle make / model</label><input id="booking-car" name="car" maxlength="120" autocomplete="off"></div><div class="field"><label for="booking-year">Vehicle year (optional)</label><input id="booking-year" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"><label for="booking-service">Requested service</label><select id="booking-service" name="service" data-service-options><option>Loading workshop services…</option></select></div><div class="field"><label for="booking-date">Preferred date</label><input id="booking-date" type="date" name="date"></div><div class="field"><label for="booking-time">Preferred time</label><select id="booking-time" name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div><div class="field full"><label for="booking-notes">Additional message</label><textarea id="booking-notes" name="notes" maxlength="1800" rows="4" placeholder="Symptoms or anything the technician should know"></textarea></div><div class="full"><button class="btn btn-blue" type="submit">SEND APPOINTMENT REQUEST <span>↗</span></button><p class="form-status" aria-live="polite"></p></div></div></form></div></section></main>
 ''')
 
 faq_body = chrome('contact', f'''
@@ -539,18 +497,15 @@ terms_body = chrome('contact', f'''
 pages = {
     'index.html': page('Shehzad Auto Tuning Workshop — Precision Diagnostics & EFI | Karachi', 'home', home_body, route='/', description='Computerized vehicle diagnostics, EFI services and workshop appointment requests for Shehzad Auto Tuning Workshop in Karachi.'),
     'about.html': page('About Shehzad Auto Tuning Workshop', 'about', about_body, route='/about/', description='Learn about Shehzad Auto Tuning Workshop and contact the workshop team in Karachi.'),
-    'machinery.html': page('Workshop Equipment & Technology | Shehzad Auto Tuning', 'technology', machinery_body, route='/machinery/', description='Workshop diagnostic equipment and service process information.'),
-    'packages.html': page('Workshop Packages & Pricing | Shehzad Auto Tuning', 'packages', packages_body, route='/packages/', description='Review current workshop packages and request an appointment.'),
-    'gallery.html': page('Workshop Media Gallery | Shehzad Auto Tuning', 'projects', gallery_body, route='/gallery/', description='Browse workshop media currently managed by Shehzad Auto Tuning Workshop.'),
     'contact.html': page('Contact Shehzad Auto Tuning Workshop | Karachi', 'contact', contact_body, route='/contact/', description='Contact Shehzad Auto Tuning Workshop, request service information or find directions in Karachi.'),
     'admin.html': page('Admin Panel — Shehzad Auto Tuning Workshop', '', ADMIN_BODY, admin=True, route='/admin.html', description='Secure workshop administration.'),
     'about/index.html': page('About Shehzad Auto Tuning Workshop', 'about', about_body, route='/about/', description='Learn about Shehzad Auto Tuning Workshop and contact the workshop team in Karachi.'),
     'services/index.html': page('Vehicle Services | Shehzad Auto Tuning Workshop', 'services', services_body, route='/services/', description='Browse current computerized diagnostics, EFI and tuning services managed by the workshop.'),
     'technology/index.html': page('Diagnostic Technology | Shehzad Auto Tuning Workshop', 'technology', technology_body, route='/technology/', description='Workshop equipment and diagnostic process information.'),
-    'projects/index.html': page('Workshop Projects & Media | Shehzad Auto Tuning Workshop', 'projects', projects_body, route='/projects/', description='Workshop media library. Images are not asserted to be individually verified customer projects.'),
-    'reviews/index.html': page('Customer Reviews | Shehzad Auto Tuning Workshop', 'reviews', reviews_body, route='/reviews/', description='Review information. No unverified customer reviews or ratings are shown.'),
+    'work/index.html': page('Our Work | Shehzad Auto Tuning Workshop', 'work', projects_body, route='/work/', description='Browse workshop media, not asserted as verified customer projects.'),
+    'pricing/index.html': page('Pricing | Shehzad Auto Tuning Workshop', 'pricing', packages_body, route='/pricing/', description='Request current service pricing directly from the workshop.'),
     'contact/index.html': page('Contact Shehzad Auto Tuning Workshop | Karachi', 'contact', contact_body, route='/contact/', description='Contact the workshop by phone or send a message.'),
-    'book/index.html': page('Request an Appointment | Shehzad Auto Tuning Workshop', 'packages', book_body, route='/book/', description='Request an appointment with Shehzad Auto Tuning Workshop. Requests are confirmed directly by the workshop.'),
+    'book-appointment/index.html': page('Book an Appointment | Shehzad Auto Tuning Workshop', 'contact', book_body, route='/book-appointment', description='Request an appointment. The workshop will contact you to confirm availability.'),
     'faq/index.html': page('Frequently Asked Questions | Shehzad Auto Tuning', 'contact', faq_body, route='/faq/', description='Answers about contacting the workshop, appointment requests and service information.'),
     'privacy/index.html': page('Privacy Notice | Shehzad Auto Tuning Workshop', 'contact', privacy_body, route='/privacy/', description='Plain-language privacy notice for website contact and appointment requests.'),
     'terms/index.html': page('Website Terms | Shehzad Auto Tuning Workshop', 'contact', terms_body, route='/terms/', description='Website information and appointment request terms.'),
@@ -559,24 +514,15 @@ pages = {
 SERVICE_SLUGS = [
     'computer-engine-tuning', 'obd-diagnostics', 'throttle-injector-cleaning'
 ]
-for slug in SERVICE_SLUGS:
-    path = f'/services/{slug}/'
-    pages[f'services/{slug}/index.html'] = page('Workshop Service | Shehzad Auto Tuning', 'services', service_detail_body(slug), route=path, description='Service details and appointment request for Shehzad Auto Tuning Workshop. Contact the workshop to confirm fit and availability.')
 # Old generated paths remain as non-promotional directory redirects so outdated offers are not advertised.
 retired_service_slugs = ['efi-repair', 'fuel-average-boost', 'engine-missing-solutions']
 for slug in retired_service_slugs:
     path = f'/services/{slug}/'
     retired = chrome('services', '<main class="inner-experience-page container"><section class="detail-hero"><span class="section-number">SERVICE INFORMATION</span><h1>Service list updated.</h1><p>This legacy page is no longer an active service offer. Please check the current workshop service directory or contact the workshop to confirm scope.</p><a class="btn btn-blue" href="/services/">CURRENT SERVICES ↗</a></section></main>')
     pages[f'services/{slug}/index.html'] = page('Service Directory Updated | Shehzad Auto Tuning', 'services', retired, route=path, description='This legacy service page has been retired. See the current workshop service directory.')
-for idx in range(4):
-    slug = f'workshop-media-{idx+1:02d}'
-    path = f'/projects/{slug}/'
-    pages[f'projects/{slug}/index.html'] = page('Workshop Media | Shehzad Auto Tuning', 'projects', project_detail_body(idx), route=path, description='Workshop media-library image. Not represented as a verified customer job.')
 
 sitemap_routes = sorted(set([
-    '/', '/about/', '/services/', '/technology/', '/projects/', '/reviews/', '/contact/', '/book/', '/faq/', '/privacy/', '/terms/',
-    *[f'/services/{slug}/' for slug in SERVICE_SLUGS],
-    *[f'/projects/workshop-media-{i+1:02d}/' for i in range(4)],
+    '/', '/about/', '/services/', '/technology/', '/pricing/', '/work/', '/contact/', '/book-appointment', '/privacy/', '/terms/',
 ]))
 open(f'{ROOT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://shehzad-auto-tuning-workshop.vercel.app{route}</loc></url>\n' for route in sitemap_routes) + '</urlset>\n')
 open(f'{ROOT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://shehzad-auto-tuning-workshop.vercel.app/sitemap.xml\n')
