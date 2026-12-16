@@ -91,26 +91,34 @@ export function strike(seconds: number) {
   return { crack, burst, reform, done: seconds >= 2.5 };
 }
 
-const PANE_W = 2.5, PANE_H = 3.2, SPAN = 16.2;
+const PANE_W = 2.7, PANE_H = 3.5, PANE_D = .3, RIM = .2, ROUND = .16, SPAN = 18.4;
 const FRAME_POS = [
-  { x: 0, y: .05, z: 0, scale: 1 }, { x: 3.35, y: .55, z: -2.8, scale: .62 },
-  { x: 5.8, y: -.08, z: -.9, scale: .84 }, { x: 8.6, y: .48, z: -3.5, scale: .58 },
-  { x: 11.1, y: -.04, z: -.55, scale: .92 }, { x: 13.8, y: .4, z: -2.5, scale: .64 },
+  { x: 0, y: .1, z: 0, scale: 1 }, { x: 3.7, y: .9, z: -3.2, scale: .55 },
+  { x: 6.4, y: -.2, z: -1.2, scale: .85 }, { x: 9.6, y: .7, z: -4.2, scale: .5 },
+  { x: 12.2, y: 0, z: -.6, scale: .95 }, { x: 15.4, y: .8, z: -2.8, scale: .6 },
 ];
+
+function roundedRect(width: number, height: number, radius: number, path: THREE.Shape | THREE.Path = new THREE.Shape()) {
+  const x = -width / 2, y = -height / 2;
+  path.moveTo(x + radius, y); path.lineTo(x + width - radius, y); path.quadraticCurveTo(x + width, y, x + width, y + radius);
+  path.lineTo(x + width, y + height - radius); path.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  path.lineTo(x + radius, y + height); path.quadraticCurveTo(x, y + height, x, y + height - radius);
+  path.lineTo(x, y + radius); path.quadraticCurveTo(x, y, x + radius, y); return path;
+}
 const reduceMotionQuery = "(prefers-reduced-motion: reduce)";
 
 const css = `
-.hgg-root{position:relative;isolation:isolate;display:grid;grid-template:1fr auto/1fr;width:100%;min-width:0;overflow:hidden;background:radial-gradient(100% 100% at 50% 35%,#1b2633,#090d12 67%,#07090c);color:#f5f7fa;touch-action:pan-y}
+.hgg-root{position:relative;isolation:isolate;display:grid;grid-template:1fr auto/1fr;width:100%;min-width:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 32%,#1d1a17 0%,#0d0c0b 58%,#070606 100%);color:#f2efe9;touch-action:pan-y}
 .hgg-canvas{grid-area:1/1/3/2;width:100%;height:100%;min-height:0;display:block;cursor:grab;touch-action:pan-y}
 .hgg-canvas:active{cursor:grabbing}.hgg-copy{grid-area:2/1/3/2;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(20px,4vw,52px);padding-top:90px;pointer-events:none;background:linear-gradient(0deg,rgba(5,9,14,.96),rgba(5,9,14,.68) 52%,transparent)}
-.hgg-text{display:grid;gap:10px;max-width:780px}.hgg-eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#79b9f4}
-.hgg-title{margin:0;font:italic 500 clamp(34px,6vw,76px)/.98 Georgia,serif;letter-spacing:-.025em;color:#f5f7fa}.hgg-caption{margin:0;font:400 14px/1.6 system-ui,sans-serif;color:#b3bfcc;max-width:52ch}.hgg-count{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;color:#b3bfcc;white-space:nowrap;padding-bottom:4px}
+.hgg-text{display:grid;gap:10px;max-width:780px}.hgg-eyebrow{font:500 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,239,233,.6)}
+.hgg-title{margin:0;font:italic 400 clamp(36px,5.6vw,84px)/.95 ui-serif,Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:#f2efe9}.hgg-caption{margin:0;font:400 14px/1.45 ui-sans-serif,system-ui,sans-serif;color:rgba(242,239,233,.66);max-width:34ch}.hgg-count{font:500 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:rgba(242,239,233,.6);white-space:nowrap;padding-bottom:4px}
 .hgg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.hgg-fallback{grid-area:1/1/3/2;z-index:2;display:flex;align-items:center;gap:12px;overflow:auto;padding:20px}.hgg-fallback img{height:min(48vh,320px);width:auto;max-width:78vw;object-fit:cover;border:1px solid #536171;border-radius:12px}
 @media(max-width:640px){.hgg-copy{padding:24px 18px;padding-top:84px;align-items:flex-end}.hgg-count{display:none}.hgg-title{font-size:clamp(34px,10vw,52px)}.hgg-caption{font-size:12px}.hgg-fallback img{height:230px}}
 @media(prefers-reduced-motion:reduce){.hgg-canvas{cursor:default}}
 `;
 
-type Shard = { mesh: THREE.Mesh; velocity: THREE.Vector3; spin: THREE.Vector3; home: THREE.Vector3 };
+type Shard = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.Material[]>; velocity: THREE.Vector3; spin: THREE.Vector3; home: THREE.Vector3 };
 type Frame = { group: THREE.Group; photo: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>; photoFrame: number; hitAt: number | null; shards: Shard[]; crack?: THREE.LineSegments };
 
 /** Interactive, illustrative glass gallery. Pass the workshop's own media via images. */
@@ -139,14 +147,13 @@ export default function HangingGlassGallery({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x090d12, 9, 21);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0d0c0b, 8, 18);
     const pmrem = new THREE.PMREMGenerator(renderer);
     const env = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environment = env;
-    const camera = new THREE.PerspectiveCamera(43, 1, .1, 55); camera.position.set(0, .05, 6.2);
-    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-    const key = new THREE.DirectionalLight(0xd9ebff, 2.2); key.position.set(-3, 5, 6); scene.add(key);
-    const rimLight = new THREE.PointLight(0x168bff, 22, 15); rimLight.position.set(3, 2, 2); scene.add(rimLight);
+    const camera = new THREE.PerspectiveCamera(42, 1, .1, 60); camera.position.set(0, .1, 6.1);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 5, 6); scene.add(key);
     const loader = new THREE.TextureLoader(); loader.setCrossOrigin("anonymous");
     const textures = media.map((item) => {
       const texture = loader.load(item.src, (loaded) => {
@@ -160,32 +167,54 @@ export default function HangingGlassGallery({
       texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
       texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); return texture;
     });
-    const boxGeo = new THREE.BoxGeometry(PANE_W + .12, PANE_H + .12, .16);
-    const frameGeo = new THREE.EdgesGeometry(boxGeo); boxGeo.dispose();
+    const outerW = PANE_W + RIM * 2, outerH = PANE_H + RIM * 2;
+    const ringShape = roundedRect(outerW, outerH, ROUND) as THREE.Shape;
+    ringShape.holes.push(roundedRect(PANE_W, PANE_H, .02, new THREE.Path()) as THREE.Path);
+    const bevel = { bevelEnabled: true, bevelSize: .035, bevelThickness: .035, bevelSegments: 3 };
+    const ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: PANE_D, ...bevel, curveSegments: 6 }); ringGeo.translate(0, 0, -PANE_D / 2);
+    const ringMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .03, transparent: true, opacity: .16, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 3.2, depthWrite: false });
+    const rimGeo = new THREE.EdgesGeometry(ringGeo, 28);
+    const rimMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .5 });
+    const sheetGeo = new THREE.ShapeGeometry(roundedRect(outerW, outerH, ROUND) as THREE.Shape, 6);
+    const sheetMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .02, transparent: true, opacity: .08, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false });
     const photoGeo = new THREE.PlaneGeometry(PANE_W, PANE_H);
-    const hangerGeometries: THREE.BufferGeometry[] = [], hangerMaterials: THREE.Material[] = [];
-    const frameMat = new THREE.LineBasicMaterial({ color: 0xc4d8ed, transparent: true, opacity: .66 });
-    const glassGeo = new THREE.PlaneGeometry(PANE_W + .12, PANE_H + .12);
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xcce7ff, transparent: true, opacity: .12, roughness: .08, metalness: .08, clearcoat: 1, depthWrite: false, envMapIntensity: 1.8 });
-    const floorGeo = new THREE.CircleGeometry(9, 48); const floorMat = new THREE.MeshBasicMaterial({ color: 0x168bff, transparent: true, opacity: .12, side: THREE.DoubleSide });
-    const floor = new THREE.Mesh(floorGeo, floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = -2.3; scene.add(floor);
+    const clampGeo = new THREE.BoxGeometry(.32, .42, PANE_D + .2);
+    const clampMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, transparent: true, opacity: .28, clearcoat: 1, envMapIntensity: 3, depthWrite: false });
+    const clampEdgeGeo = new THREE.EdgesGeometry(clampGeo);
+    const capGeo = new THREE.CylinderGeometry(.05, .05, .14, 12);
+    const capMat = new THREE.MeshStandardMaterial({ color: 0xd8dce3, metalness: .9, roughness: .25 });
+    const wireMat = new THREE.LineBasicMaterial({ color: 0xb6b6b6, transparent: true, opacity: .32 });
+    const sideMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, emissive: 0x2a3140, metalness: 0, roughness: .04, transparent: true, opacity: .78, clearcoat: 1, envMapIntensity: 2.4 });
+    const hangerGeometries: THREE.BufferGeometry[] = [], photoMaterials: THREE.MeshBasicMaterial[] = [];
     const frames: Frame[] = FRAME_POS.map((position, index) => {
       const group = new THREE.Group(); group.position.set(position.x, position.y, position.z); group.scale.setScalar(position.scale);
       const imageIndex = index % textures.length;
-      const photoMat = new THREE.MeshBasicMaterial({ map: textures[imageIndex], side: THREE.DoubleSide });
+      const photoMat = new THREE.MeshBasicMaterial({ map: textures[imageIndex] }); photoMaterials.push(photoMat);
       const photo = new THREE.Mesh(photoGeo, photoMat); photo.userData.index = index; group.add(photo);
-      const glass = new THREE.Mesh(glassGeo, glassMat); glass.position.z = .055; group.add(glass);
-      const outline = new THREE.LineSegments(frameGeo, frameMat); outline.position.z = .03; group.add(outline);
-      const hangerMaterial = new THREE.LineBasicMaterial({ color: 0x9da9b7, transparent: true, opacity: .42 });
-      const wire = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, PANE_H / 2 + .06, 0), new THREE.Vector3(0, 4.7, -.3)]);
-      hangerGeometries.push(wire); hangerMaterials.push(hangerMaterial);
-      group.add(new THREE.Line(wire, hangerMaterial)); scene.add(group);
+      const glass = new THREE.Group();
+      const ring = new THREE.Mesh(ringGeo, ringMat); ring.renderOrder = 2; glass.add(ring);
+      glass.add(new THREE.LineSegments(rimGeo, rimMat));
+      for (const z of [PANE_D / 2 + .036, -PANE_D / 2 - .036]) {
+        const sheet = new THREE.Mesh(sheetGeo, sheetMat); sheet.position.z = z; sheet.renderOrder = 3; glass.add(sheet);
+      }
+      group.add(glass);
+      const top = outerH / 2;
+      for (const side of [-1, 1]) {
+        const x = side * PANE_W * .34;
+        const clamp = new THREE.Mesh(clampGeo, clampMat); clamp.position.set(x, top - .08, 0); clamp.renderOrder = 4; group.add(clamp);
+        const edges = new THREE.LineSegments(clampEdgeGeo, rimMat); edges.position.copy(clamp.position); group.add(edges);
+        const cap = new THREE.Mesh(capGeo, capMat); cap.position.set(x, top + .2, 0); group.add(cap);
+        const wire = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, top + .27, 0), new THREE.Vector3(x * .55, 40, 0)]);
+        hangerGeometries.push(wire); group.add(new THREE.Line(wire, wireMat));
+      }
+      scene.add(group);
       return { group, photo, photoFrame: imageIndex, hitAt: null, shards: [] };
     });
     const resize = () => {
       const rect = root.getBoundingClientRect(); const width = Math.max(1, rect.width), heightPx = Math.max(1, rect.height);
       renderer.setSize(width, heightPx, false); camera.aspect = width / heightPx;
-      camera.position.z = camera.aspect < .8 ? 9 : camera.aspect < 1.2 ? 7.8 : 6.2; camera.updateProjectionMatrix();
+      camera.fov = camera.aspect < .8 ? 58 : 42;
+      camera.position.z = camera.aspect < .8 ? 8.4 : camera.aspect < 1.2 ? 7.4 : 6.1; camera.updateProjectionMatrix();
     };
     const observer = new ResizeObserver(resize); observer.observe(root); resize();
     const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
@@ -202,15 +231,17 @@ export default function HangingGlassGallery({
       const crackPoints: THREE.Vector3[] = [];
       const random = rng(Math.floor(state.clock * 1000) + 11);
       frame.shards = polygons.map((polygon) => {
-        const positions: number[] = [], uvs: number[] = [], indices: number[] = [];
+        const shape = new THREE.Shape(polygon.map(([x, y]) => new THREE.Vector2(x, y)));
+        const geometry = new THREE.ExtrudeGeometry(shape, { depth: PANE_D * .85, bevelEnabled: false });
+        const uv = geometry.getAttribute("uv") as THREE.BufferAttribute, vertex = geometry.getAttribute("position") as THREE.BufferAttribute;
+        for (let k = 0; k < uv.count; k++) uv.setXY(k, vertex.getX(k) / PANE_W, vertex.getY(k) / PANE_H);
+        uv.needsUpdate = true;
         const centerX = polygon.reduce((sum, p) => sum + p[0], 0) / polygon.length;
         const centerY = polygon.reduce((sum, p) => sum + p[1], 0) / polygon.length;
-        positions.push(0, 0, .08); uvs.push(centerX / PANE_W, centerY / PANE_H);
-        polygon.forEach(([x, y]) => { positions.push(x - centerX, y - centerY, .08); uvs.push(x / PANE_W, y / PANE_H); });
-        for (let i = 1; i <= polygon.length; i++) indices.push(0, i, i === polygon.length ? 1 : i + 1);
-        const geometry = new THREE.BufferGeometry(); geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3)); geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); geometry.setIndex(indices); geometry.computeVertexNormals();
-        const material = new THREE.MeshBasicMaterial({ map: textures[frame.photoFrame], side: THREE.DoubleSide, transparent: true });
-        const mesh = new THREE.Mesh(geometry, material); mesh.position.set(centerX - PANE_W / 2, centerY - PANE_H / 2, .08); mesh.userData.startedAt = state.clock; frame.group.add(mesh);
+        geometry.translate(-centerX, -centerY, -PANE_D * .4);
+        const faceMat = new THREE.MeshBasicMaterial({ map: textures[frame.photoFrame], transparent: true });
+        const mesh = new THREE.Mesh(geometry, [faceMat, sideMat]);
+        mesh.position.set(centerX - PANE_W / 2, centerY - PANE_H / 2, .02); mesh.userData.startedAt = state.clock; frame.group.add(mesh);
         const dx = mesh.position.x - (cx - PANE_W / 2), dy = mesh.position.y - (cy - PANE_H / 2), distance = Math.hypot(dx, dy) + .15, push = 1.5 / (.45 + distance);
         polygon.forEach((a, i) => { const b = polygon[(i + 1) % polygon.length]; crackPoints.push(new THREE.Vector3(a[0] - PANE_W / 2, a[1] - PANE_H / 2, .11), new THREE.Vector3(b[0] - PANE_W / 2, b[1] - PANE_H / 2, .11)); });
         return { mesh, home: mesh.position.clone(), velocity: new THREE.Vector3(dx / distance * push * (.6 + random() * .7), dy / distance * push * (.5 + random() * .7) + .35, (.5 + random() * 1.4) * (1.6 / (.6 + distance))), spin: new THREE.Vector3((random() - .5) * 5, (random() - .5) * 5, (random() - .5) * 3.5) };
@@ -250,11 +281,11 @@ export default function HangingGlassGallery({
             const t = progress.burst, travel = (1 - Math.exp(-2.6 * t * 1.8)) / 2.6;
             shard.mesh.position.set(shard.home.x + shard.velocity.x * travel * 2.2, shard.home.y + shard.velocity.y * travel * 2.2 - .75 * (t * 1.8) ** 2, shard.home.z + shard.velocity.z * travel * 2.4);
             shard.mesh.rotation.set(shard.spin.x * travel * 2, shard.spin.y * travel * 2, shard.spin.z * travel * 2);
-            (shard.mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 1 - Math.max(0, (t - .62) / .38));
+            ((shard.mesh.material as THREE.Material[])[0] as THREE.MeshBasicMaterial).opacity = Math.max(0, 1 - Math.max(0, (t - .62) / .38));
           });
           if (frame.crack) { (frame.crack.material as THREE.LineBasicMaterial).opacity = progress.burst > .25 ? 0 : progress.crack * .8; }
           if (progress.done) {
-            frame.shards.forEach((shard) => { frame.group.remove(shard.mesh); shard.mesh.geometry.dispose(); (shard.mesh.material as THREE.Material).dispose(); });
+            frame.shards.forEach((shard) => { frame.group.remove(shard.mesh); shard.mesh.geometry.dispose(); (shard.mesh.material as THREE.Material[])[0].dispose(); });
             frame.shards = []; if (frame.crack) { frame.group.remove(frame.crack); frame.crack.geometry.dispose(); (frame.crack.material as THREE.Material).dispose(); frame.crack = undefined; }
             frame.photoFrame = (frame.photoFrame + 1) % textures.length; frame.photo.material.map = textures[frame.photoFrame]; frame.photo.material.needsUpdate = true; frame.photo.visible = true; frame.hitAt = null;
           }
@@ -269,8 +300,8 @@ export default function HangingGlassGallery({
     return () => {
       cancelAnimationFrame(raf); visibility.disconnect(); observer.disconnect();
       canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up);
-      frames.forEach((frame) => { frame.photo.material.dispose(); frame.shards.forEach((shard) => { shard.mesh.geometry.dispose(); (shard.mesh.material as THREE.Material).dispose(); }); if (frame.crack) { frame.group.remove(frame.crack); frame.crack.geometry.dispose(); (frame.crack.material as THREE.Material).dispose(); } });
-      textures.forEach((texture) => texture.dispose()); hangerGeometries.forEach((geometry) => geometry.dispose()); hangerMaterials.forEach((material) => material.dispose()); photoGeo.dispose(); frameGeo.dispose(); glassGeo.dispose(); floorGeo.dispose(); frameMat.dispose(); glassMat.dispose(); floorMat.dispose(); renderer.dispose(); env.dispose(); pmrem.dispose();
+      frames.forEach((frame) => { frame.photo.material.dispose(); frame.shards.forEach((shard) => { shard.mesh.geometry.dispose(); (shard.mesh.material as THREE.Material[])[0].dispose(); }); if (frame.crack) { frame.group.remove(frame.crack); frame.crack.geometry.dispose(); (frame.crack.material as THREE.Material).dispose(); } });
+      textures.forEach((texture) => texture.dispose()); hangerGeometries.forEach((geometry) => geometry.dispose()); photoGeo.dispose(); ringGeo.dispose(); rimGeo.dispose(); sheetGeo.dispose(); clampGeo.dispose(); clampEdgeGeo.dispose(); capGeo.dispose(); ringMat.dispose(); rimMat.dispose(); sheetMat.dispose(); clampMat.dispose(); capMat.dispose(); wireMat.dispose(); sideMat.dispose(); renderer.dispose(); env.dispose(); pmrem.dispose();
     };
   }, [media, autoPlay]);
 

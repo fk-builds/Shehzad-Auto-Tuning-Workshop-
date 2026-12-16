@@ -21,6 +21,11 @@ function imagesFromWorkshop(): GlassImage[] {
 async function mountWorkshopGallery() {
   const host = document.querySelector<HTMLElement>('[data-hanging-glass-gallery]');
   if (!host || host.dataset.mounted === 'true') return;
+  // Module scripts may run while the document is interactive but before the
+  // classic CMS listener has started. Wait for it, then wait for remote CMS data.
+  if (!window.SA_READY && document.readyState !== 'complete') {
+    await new Promise<void>((resolve) => document.addEventListener('DOMContentLoaded', () => resolve(), { once: true }));
+  }
   if (window.SA_READY) await window.SA_READY;
   const root = createRoot(host);
   root.render(<HangingGlassGallery
