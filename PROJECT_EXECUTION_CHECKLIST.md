@@ -65,7 +65,8 @@ Status values: **NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · BLOCKED*
 - [x] `/book/` — **TESTED** by static route test and local HTTP 200.
 - [x] `/faq/`, `/privacy/`, `/terms/` — **TESTED** by static route test and local HTTP 200. Privacy/terms content is plainly identified as a concise draft requiring business/legal review.
 - [x] Existing `.html` routes retained for compatibility — **IMPLEMENTED**.
-- [ ] Real-browser navigation/back-forward, every direct path at mobile/tablet/desktop — **BLOCKED**. A Chromium package was fetched from npm, but this runtime lacks required system libraries (`libnspr4.so`, `libnss3.so`, `libnssutil3.so`), so it cannot launch.
+- [ ] Real-browser navigation/back-forward, every direct path at mobile/tablet/desktop — **BLOCKED**. A Chromium package was fetched from npm, but this runtime lacks required system libraries (`libnspr4.so`, `libnss3.so`, `libnssutil3.so`), and outbound access to Debian package mirrors is unavailable, so it cannot launch here.
+- [x] Latest branch deployment — **PREVIEW READY**. Commit `65182bd` is deployed by Vercel as preview `https://shehzad-auto-tuning-workshop-kj4artcnf-fk-builds-projects.vercel.app/` (`READY`, `STAGED`). Production was not promoted or replaced.
 
 ## Phase 7 — Functional business system
 - [x] Admin-managed content for the current site features — **IMPLEMENTED**. Existing secure admin now edits the homepage's section copy, hero labels, package pricing, contact/map/legal draft fields, services, workflow steps, gallery entries and source-linked reviews via existing `site_content`; admin runtime/auth edits still require browser verification.
@@ -82,7 +83,7 @@ Status values: **NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · BLOCKED*
 - [x] Reduced-motion preference support — **IMPLEMENTED**, device/browser test pending.
 - [x] Semantics, alt text, keyboardable canvases, labelled component controls, focus trap and live form feedback — **IMPLEMENTED**; full audit not run.
 - [x] Three.js local module, delayed import on non-3D pages, lazy gallery images, capped pixel ratio and offscreen rendering pause — **IMPLEMENTED**.
-- [ ] Actual WebGL FPS/memory/device testing and mobile GPU fallback verification — **BLOCKED** (no browser/device GPU available).
+- [ ] Actual WebGL FPS/memory/device testing and mobile GPU fallback verification — **BLOCKED** (no browser/device GPU available). Vercel preview deployment is available for owner-side browser review.
 - [x] Static axe-core DOM accessibility scan — **TESTED** on 12 generated routes for WCAG 2/2.1 A/AA (zero violations; contrast rule disabled because JSDOM has no rendered layout).
 - [ ] Real screen-reader and rendered color-contrast audit — **BLOCKED** pending a browser/accessibility environment.
 - [ ] Legacy media origin/licensing confirmation and image re-encoding — **BLOCKED** pending owner asset provenance.
