@@ -54,6 +54,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         mount = (ROOT / "src/gallery-widget.tsx").read_text()
         self.assertIn("document.readyState !== 'complete'", mount)
         self.assertIn("await window.SA_READY", mount)
+        self.assertIn("/imgs/car.jpg", mount)
+        self.assertIn("/imgs/tech2.jpg", mount)
         self.assertTrue((ROOT / "dist/work/index.html").is_file())
         self.assertTrue((ROOT / "dist/site/generated/hanging-glass-gallery.js").is_file())
 

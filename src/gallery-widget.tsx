@@ -11,7 +11,12 @@ declare global {
 }
 
 function imagesFromWorkshop(): GlassImage[] {
-  const urls = Array.isArray(window.C?.gallery) ? window.C.gallery : [];
+  // Remote content can legitimately contain an empty gallery. Keep the page
+  // populated from the site's established workshop media until staff add CMS media.
+  const cmsUrls = Array.isArray(window.C?.gallery) ? window.C.gallery : [];
+  const urls = cmsUrls.some((url) => typeof url === 'string' && url.trim())
+    ? cmsUrls
+    : ['/imgs/car.jpg', '/imgs/hero.jpg', '/imgs/tech1.jpg', '/imgs/tech2.jpg'];
   return urls.filter((url) => typeof url === 'string' && url.trim()).map((src, index) => ({
     src,
     alt: `Workshop media image ${index + 1}. Presented as workshop imagery, not a verified customer case.`,
