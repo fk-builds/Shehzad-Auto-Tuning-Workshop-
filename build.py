@@ -296,9 +296,35 @@ def chrome(active, main, admin=False):
 # ================= PAGES =================
 
 home_body = chrome('home', f'''
-{hero_section()}
-{services_section()}
-{location_section()}
+<main class="tesla-home">
+  <section class="garage-hero">
+    <div class="garage-hero-copy"><span class="garage-kicker"><i></i><span data-bind="hero_badge">Japanese &amp; Local Cars Specialist</span></span>
+      <h1><span data-bind="hero_l1">Full Computerized</span><br><em data-bind="hero_l2">Tuning</em><br><span data-bind="hero_l3">&amp; EFI Specialist</span></h1>
+      <p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p>
+      <div class="garage-actions"><a class="garage-btn" href="packages.html"><span data-bind="hero_btn1">Book Scan</span><b>↗</b></a><a class="garage-link" href="tel:03059386182" data-bind-href="m1_phone"><span data-bind="hero_btn2">Call Now</span>　↗</a></div>
+    </div>
+    <div class="garage-carstage"><div class="car-stage-label">SHEHZAD AUTO TUNING <span>· EST. KARACHI</span></div><img data-bind-img="hero_image" alt="Vehicle inside Shehzad Auto Tuning Workshop"><div class="stage-index">01 <span>/ 04</span></div><div class="stage-line"></div></div>
+    <div class="hero-side-note">PRECISION / PERFORMANCE / TRUST</div>
+  </section>
+  <div class="spec-ribbon"><span class="ribbon-mark">SATW <b>®</b></span><div class="spec-items">
+    <div class="spec-item"><strong data-bind="s1n">15+</strong><span data-bind="s1l">Years of<br>Experience</span></div>
+    <div class="spec-item"><strong data-bind="s2n">X431</strong><span data-bind="s2l">Launch &amp;<br>ASNU Tech</span></div>
+    <div class="spec-item"><strong data-bind="s3n">100%</strong><span data-bind="s3l">Genuine<br>Diagnosis</span></div>
+    <div class="spec-item"><strong data-bind="s4n">24h</strong><span data-bind="s4l">Same-Day<br>Delivery</span></div>
+  </div><span class="ribbon-end">KARACHI · PAKISTAN</span></div>
+  <section class="garage-feature container">
+    <div class="feature-heading"><div><span class="section-index">01 / THE PEOPLE</span><h2>Skill you can<br><em>feel on the road.</em></h2></div><p>Direct access to the technicians who inspect, diagnose and tune your vehicle.</p></div>
+    <div class="feature-panels">
+      <article class="feature-panel feature-panel-one"><img data-bind-img="m1_image" alt="Lead diagnostician at the workshop"><div class="feature-overlay"><span>01 — DIAGNOSTICS</span><h3 data-bind="m1_name">Shahzad Ustaad</h3><p data-bind="m1_spec">Lead Diagnostician</p><a href="about.html">MEET THE TEAM　↗</a></div></article>
+      <article class="feature-panel feature-panel-two"><img data-bind-img="m2_image" alt="Workshop technician"><div class="feature-overlay"><span>02 — MECHANICAL TUNING</span><h3 data-bind="m2_name">Asif Ustaad</h3><p data-bind="m2_spec">Mechanical Tuner</p><a href="machinery.html">OUR WORKSHOP　↗</a></div></article>
+    </div>
+  </section>
+  <section class="service-catalog"><div class="container"><div class="catalog-head"><div><span class="section-index">02 / SERVICES</span><h2><span data-bind="h_services">Our Core</span> <em data-bind="h_services_red">Services</em></h2></div><p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p><span class="catalog-chip">SPECIALIST CARE</span></div><div class="service-grid garage-service-grid" data-grid="services"></div></div></section>
+  <div class="measurement-rule" aria-hidden="true"><span>ENGINEERED FOR THE DRIVE</span></div>
+  <section class="package-showcase container"><div class="catalog-head"><div><span class="section-index">03 / WORKSHOP MENU</span><h2>Choose your <em>service.</em></h2></div><p data-bind="sub_packages">Clear packages. Careful diagnostics. No surprises.</p><a class="catalog-chip" href="packages.html">ALL PACKAGES　↗</a></div><div class="garage-prices">{prices_block()}</div></section>
+  <section class="garage-cta container"><div class="cta-copy"><span class="section-index">READY WHEN YOU ARE</span><h2>Let’s get your<br><em>car feeling right.</em></h2><p data-bind="loc_sub">Find us on Google Maps for easy directions.</p><div class="garage-actions"><a class="garage-btn" href="packages.html">BOOK A DIAGNOSTIC <b>↗</b></a><a class="garage-link" href="contact.html">CONTACT THE WORKSHOP　↗</a></div></div><div class="cta-image"><img data-bind-img="hero_image" alt="Shehzad Auto Tuning Workshop"><span>SECTOR 11 · NORTH KARACHI</span></div></section>
+  <section class="garage-location container"><div><span class="section-index">04 / FIND THE WORKSHOP</span><h2 data-bind="visit_title">Visit Our Workshop</h2><p data-bind="c_addr">Sector 11, North Karachi</p></div><a class="garage-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sector+11+North+Karachi" target="_blank" rel="noopener"><span data-bind="loc_btn">Open in Google Maps</span><b>↗</b></a></section>
+</main>
 ''')
 
 about_body = chrome('about', f'''
