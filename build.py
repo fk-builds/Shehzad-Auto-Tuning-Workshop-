@@ -1,54 +1,10 @@
 #!/usr/bin/env python3
-"""Build self-contained pages for Shehzad Auto Tuning Workshop (workshop-red design)."""
-import base64, io, os
-from PIL import Image
+"""Build static extensionless routes for Shehzad Auto Tuning Workshop."""
+import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-def b64_png(p):
-    buf = io.BytesIO(); Image.open(p).save(buf, 'PNG'); return base64.b64encode(buf.getvalue()).decode()
-def b64_jpg(p, w, q=83):
-    im = Image.open(p).convert('RGB')
-    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=q); return base64.b64encode(buf.getvalue()).decode()
-def b64_sq(p, s=640, q=84):
-    im = Image.open(p).convert('RGB'); w, h = im.size; m = min(w, h)
-    im = im.crop(((w-m)//2, (h-m)//2, (w+m)//2, (h+m)//2)).resize((s, s), Image.LANCZOS)
-    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=q); return base64.b64encode(buf.getvalue()).decode()
-
-LOGO = 'data:image/png;base64,' + b64_png(f'{ROOT}/logo2.png')
-CAR = 'data:image/jpeg;base64,' + b64_jpg(f'{ROOT}/imgs/car.jpg', 1400, 84)
-HERO = 'data:image/jpeg;base64,' + b64_jpg(f'{ROOT}/imgs/hero.jpg', 1100)
-T1 = 'data:image/jpeg;base64,' + b64_sq(f'{ROOT}/imgs/tech1.jpg')
-T2 = 'data:image/jpeg;base64,' + b64_sq(f'{ROOT}/imgs/tech2.jpg')
-
-CSS = open(f'{ROOT}/site/style.css').read()
-JS = open(f'{ROOT}/site/common.js').read().replace('__CAR__', CAR).replace('__HERO__', HERO).replace('__T1__', T1).replace('__T2__', T2)
-ADMIN_JS = open(f'{ROOT}/site/admin.js').read()
-
-MAP_SVG = '''<svg class="map" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<rect width="800" height="520" fill="#ece8db"/>
-<ellipse cx="105" cy="70" rx="88" ry="46" fill="#a9d3e0"/>
-<path d="M470,-30 C500,70 610,130 830,160 L830,235 C610,205 505,140 435,-30 Z" fill="#a9d3e0"/>
-<ellipse cx="762" cy="440" rx="70" ry="34" fill="#b7d6e2"/>
-<path d="M150,150 q90,-40 180,0 q-60,70 -180,40 Z" fill="#cfe0bf"/>
-<path d="M520,330 q70,-25 150,10 q-40,60 -150,30 Z" fill="#cfe0bf"/>
-<path d="M60,380 q80,-30 170,5 q-50,65 -170,35 Z" fill="#d3e2c0"/>
-<g stroke="#dcd6c6" stroke-width="17" fill="none"><path d="M432,-10 C438,120 428,300 444,530"/><path d="M-10,305 C150,292 310,330 470,418 C600,478 740,470 830,442"/></g>
-<g stroke="#ffffff" stroke-width="11" fill="none"><path d="M432,-10 C438,120 428,300 444,530"/><path d="M-10,305 C150,292 310,330 470,418 C600,478 740,470 830,442"/></g>
-<g stroke="#f6f2e6" stroke-width="6" fill="none"><path d="M-10,198 L830,214"/><path d="M-10,330 C200,318 400,306 640,332"/><path d="M238,-10 C246,140 238,320 250,530"/><path d="M620,-10 C616,120 630,260 610,530"/></g>
-<g stroke="#fbf9f1" stroke-width="3" fill="none" opacity="0.95"><path d="M80,-10 L92,530"/><path d="M160,-10 L170,530"/><path d="M330,-10 L338,530"/><path d="M540,-10 L548,530"/><path d="M-10,90 L830,72"/><path d="M-10,140 L830,128"/><path d="M-10,250 L830,262"/><path d="M-10,410 L830,400"/><path d="M-10,462 L830,452"/></g>
-<g font-family="Arial, sans-serif" fill="#8d887a">
-<text x="252" y="186" font-size="12" letter-spacing="1.4">GULSHAN E HADEED</text><text x="266" y="202" font-size="12" letter-spacing="1.4">PHASE 7</text>
-<text x="466" y="342" font-size="12" letter-spacing="1.4">BIN QASIM</text><text x="482" y="358" font-size="12" letter-spacing="1.4">TOWN</text>
-<text x="206" y="262" font-size="10.5" letter-spacing="1">STEEL TOWN</text><text x="150" y="310" font-size="9.5">PARSTAN STEEL INDUSTRIAL ESTATE</text>
-<text x="655" y="286" font-size="10.5">Qadir nagar</text><text x="690" y="352" font-size="10.5" font-style="italic" fill="#7a9a6d">Al-Bustan</text>
-<text x="560" y="468" font-size="10.5" font-style="italic" fill="#7a9a6d">Arabian Sea Country</text><text x="108" y="330" font-size="10" fill="#9a958a">B Tombs</text>
-<text x="646" y="200" font-size="10">Sajjia Cattle Farm</text><text x="60" y="120" font-size="9.5" fill="#9a958a">DHA Sec 8</text>
-<text transform="rotate(-84 452 120)" x="452" y="120" font-size="10.5" letter-spacing="1.2" fill="#837e70">NEW MAIN INDUSTRIAL AVENUE</text>
-<text transform="rotate(2 560 322)" x="520" y="322" font-size="10" letter-spacing="0.8" fill="#837e70">SULTAN ABAD</text></g>
-<circle cx="700" cy="182" r="7" fill="#9b59d0" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="438" cy="252" r="9" fill="#ee2737" stroke="#ffffff" stroke-width="3"/></svg>'''
+LOGO = '/logo2.png'
 
 # icons
 IC = {
@@ -69,16 +25,17 @@ IC = {
  'x': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
  'burger': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
 }
-MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Sector+11+North+Karachi'
+MAPS_URL = 'https://maps.app.goo.gl/r11hXGpBVCf7GV2y8'
 WA = 'https://wa.me/923059386182'
 
 NAV_ITEMS = [
- ('index.html', 'Home', 'home'),
- ('about.html', 'About', 'about'),
- ('machinery.html', 'Machinery', 'machinery'),
- ('packages.html', '7-Step Package', 'packages'),
- ('gallery.html', 'Gallery', 'gallery'),
- ('contact.html', 'Contact', 'contact'),
+ ('/', 'Home', 'home'),
+ ('/about/', 'About', 'about'),
+ ('/services/', 'Services', 'services'),
+ ('/technology/', 'Technology', 'technology'),
+ ('/projects/', 'Projects', 'projects'),
+ ('/reviews/', 'Reviews', 'reviews'),
+ ('/contact/', 'Contact', 'contact'),
 ]
 
 def topbar():
@@ -94,16 +51,19 @@ def nav(active):
     l = ''
     for href, t, key in NAV_ITEMS:
         cls = ' on' if key == active else ''
-        l += f'<a class="{cls}" href="{href}">{t}</a>'
+        if key == 'services':
+            l += f'<div class="nav-group"><a class="{cls}" href="{href}">{t}</a><div class="nav-mega"><a href="/services/">All Services <span>→</span></a><a href="/technology/">Diagnostic Technology <span>→</span></a><a href="/packages/">Workshop Packages <span>→</span></a></div></div>'
+        else:
+            l += f'<a class="{cls}" href="{href}">{t}</a>'
     return f'''<nav class="nav"><div class="container">
-  <a class="brand" href="index.html">
+  <a class="brand" href="/">
     <img src="{LOGO}" alt="Shehzad Auto Tuning Workshop logo">
     <span><span class="bt" data-bind="brand_top">Shehzad</span><br><span class="bs" data-bind="brand_sub">Auto Tuning Workshop</span></span>
   </a>
   <div class="navlinks">{l}</div>
   <div class="cta">
-    <a class="btn btn-red" href="packages.html">{IC['cal']}<span data-bind="nav_btn">Book Diagnostic</span></a>
-    <button class="burger" data-open-drawer aria-label="Menu">{IC['burger']}</button>
+    <a class="btn btn-red" href="/book/">{IC['cal']}<span data-bind="nav_btn">Book Diagnostic</span></a>
+    <button class="burger" data-open-drawer aria-label="Open site menu" aria-expanded="false" aria-controls="drawer">{IC['burger']}</button>
   </div>
 </div></nav>'''
 
@@ -113,7 +73,7 @@ def drawer(active):
         cls = 'dlink on' if key == active else 'dlink'
         links += f'<a class="{cls}" href="{href}"><span class="t">{t}</span></a>'
     return f'''<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
   <div class="d-top">
     <div class="d-brand"><img src="{LOGO}" alt="logo"><span data-bind="brand_top">Shehzad</span></div>
     <button class="d-close" aria-label="Close">{IC['x']}</button>
@@ -123,10 +83,10 @@ def drawer(active):
     {links}
     <div class="d-sec">Direct</div>
     <a class="dlink" href="tel:03059386182"><span class="t" style="font-size:14px">0305-9386182</span></a>
-    <a class="dlink" href="{WA}" target="_blank" rel="noopener"><span class="t" style="font-size:14px">WhatsApp</span></a>
+    <a class="dlink" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener"><span class="t" style="font-size:14px">WhatsApp</span></a>
     <a class="dlink" data-bind-href="c_email" href="mailto:shehzadautotuningworkshop@gmail.com"><span class="t" style="font-size:14px">Email Us</span></a>
   </nav>
-  <a class="d-admin" href="admin.html">{IC['lock']}Admin Panel</a>
+  <a class="d-admin" href="/admin.html">{IC['lock']}Admin Panel</a>
   <div class="d-foot">Mon – Sat · 09:00 – 21:00<br>Sector 11, North Karachi</div>
 </aside>'''
 
@@ -160,30 +120,6 @@ def services_section():
   <div class="svc-grid" data-grid="services"></div>
 </div></section>'''
 
-def location_section():
-    return f'''<section class="sec" style="padding-top:0"><div class="container">
-  <div class="loc-card">
-    <div class="loc-side">
-      <span class="pin">{IC['pin']}</span>
-      <h3><span data-bind="loc_title">Our</span> <span class="red" data-bind="loc_title_red">Location</span></h3>
-      <p data-bind="loc_sub">Find us on Google Maps for easy directions.</p>
-      <a class="btn btn-red" href="{MAPS_URL}" target="_blank" rel="noopener"><span data-bind="loc_btn">Open in Google Maps</span>{IC['arrow']}</a>
-    </div>
-    <div class="loc-map">
-      {MAP_SVG}
-      <div class="pin-card">
-        <span class="ic">{IC['car']}</span>
-        <div><div class="m1" data-bind="brand_top" style="font-size:15px">Shehzad</div><div class="m1" style="font-weight:700">Auto Tuning Workshop</div><div class="m2">Sec 11, North Karachi</div></div>
-      </div>
-    </div>
-    <div class="loc-side">
-      <h3 style="display:flex;align-items:center;gap:10px"><span style="color:var(--red);width:24px;height:24px;display:inline-block">{IC['pin']}</span><span data-bind="visit_title">Visit Our Workshop</span></h3>
-      <p data-bind="visit_sub">Professional service, trusted by car owners in the region.</p>
-      <div class="loc-vitem">{IC['car']}<span data-bind="visit_i1">All Japanese &amp; Local Cars</span></div>
-      <div class="loc-vitem">{IC['shield']}<span data-bind="visit_i2">Expert Technicians</span></div>
-    </div>
-  </div>
-</div></section>'''
 
 def footer():
     q = ''
@@ -201,18 +137,14 @@ def footer():
       <div class="f-ci">{IC['phone']}<span>Shahzad Ustaad: <b data-bind="m1_phone" style="color:#fff">0305-9386182</b></span></div>
       <div class="f-ci">{IC['phone']}<span>Asif Ustaad: <b data-bind="m2_phone" style="color:#fff">0345-9387182</b></span></div>
     </div>
-    <div class="f-col"><h4>Follow Us</h4>
-      <div class="socials">
-        <a data-bind-href="fb_link" href="{WA}" target="_blank" rel="noopener" aria-label="Facebook">{IC['fb']}</a>
-        <a data-bind-href="ig_link" href="{WA}" target="_blank" rel="noopener" aria-label="Instagram">{IC['ig']}</a>
-        <a data-bind-href="yt_link" href="{WA}" target="_blank" rel="noopener" aria-label="YouTube">{IC['yt']}</a>
-        <a data-bind-href="tt_link" href="{WA}" target="_blank" rel="noopener" aria-label="TikTok">{IC['tt']}</a>
-      </div>
+    <div class="f-col"><h4>Information</h4>
+      <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/reviews/">Reviews</a></li></ul>
+      <div class="f-ci"><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener">WhatsApp the workshop ↗</a></div>
     </div>
   </div>
   <div class="foot-bottom"><span>© <span data-year>2026</span> Shehzad Auto Tuning Workshop. All Rights Reserved.</span></div>
 </div></footer>
-<a class="fab" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{IC['wa']}</a>'''
+<a class="fab" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{IC['wa']}</a>'''
 
 def masters_block():
     return f'''<div class="masters-grid">
@@ -224,7 +156,7 @@ def masters_block():
     <p class="bio" data-bind="m1_bio">Master diagnostician specializing in ECU communication protocols, fuel trim recovery, catalytic converter flow calibration, and complex intermittent wiring faults.</p>
     <div class="contact">
       <a class="num" data-bind-href="m1_phone" data-bind="m1_phone" href="tel:03059386182">0305-9386182</a>
-      <a class="wa" data-bind-href="m1_wa" href="https://wa.me/923059386182" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="wa" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
   <div class="master">
@@ -235,7 +167,7 @@ def masters_block():
     <p class="bio" data-bind="m2_bio">Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.</p>
     <div class="contact">
       <a class="num" data-bind-href="m2_phone" data-bind="m2_phone" href="tel:03459387182">0345-9387182</a>
-      <a class="wa" data-bind-href="m2_wa" href="https://wa.me/923459387182" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="wa" data-bind-href="m2_wa" data-wa-message="Hello, I would like to contact the workshop team." href="https://wa.me/923459387182" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </div>'''
@@ -271,18 +203,25 @@ def page_hero(w1, w2_key, red, sub):
   <p class="lead">{sub}</p>
 </div></div>'''
 
-def page(title, active, body, admin=False):
-    scripts = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n' + f'<script>\n{JS}\n</script>' + (f'\n<script>\n{ADMIN_JS}\n</script>' if admin else '')
+def page(title, active, body, admin=False, route='/', description='Automotive diagnostics, EFI service and workshop appointments in Karachi. Contact Shehzad Auto Tuning Workshop for details.'):
+    canonical = 'https://shehzad-auto-tuning-workshop.vercel.app' + route
+    schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
+    robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
+    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + '\n<script type="module" src="/site/experience.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{description}">
+{robots}
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="/site/style.css">
+<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
+<meta name="theme-color" content="#07090C">
 <title>{title}</title>
 <link rel="icon" type="image/png" href="{LOGO}">
-<style>
-{CSS}
-</style>
+<script type="application/ld+json">{schema}</script>
 </head>
 <body>
 {body}
@@ -291,39 +230,27 @@ def page(title, active, body, admin=False):
 </html>'''
 
 def chrome(active, main, admin=False):
-    return topbar() + nav(active) + main + footer() + drawer(active)
+    return '<div class="scroll-progress" aria-hidden="true"></div>' + topbar() + nav(active) + main + footer() + drawer(active)
 
 # ================= PAGES =================
 
 home_body = chrome('home', f'''
-<main class="tesla-home">
-  <section class="garage-hero">
-    <div class="garage-hero-copy"><span class="garage-kicker"><i></i><span data-bind="hero_badge">Japanese &amp; Local Cars Specialist</span></span>
-      <h1><span data-bind="hero_l1">Full Computerized</span><br><em data-bind="hero_l2">Tuning</em><br><span data-bind="hero_l3">&amp; EFI Specialist</span></h1>
-      <p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p>
-      <div class="garage-actions"><a class="garage-btn" href="packages.html"><span data-bind="hero_btn1">Book Scan</span><b>↗</b></a><a class="garage-link" href="tel:03059386182" data-bind-href="m1_phone"><span data-bind="hero_btn2">Call Now</span>　↗</a></div>
-    </div>
-    <div class="garage-carstage"><div class="car-stage-label">SHEHZAD AUTO TUNING <span>· EST. KARACHI</span></div><img data-bind-img="hero_image" alt="Vehicle inside Shehzad Auto Tuning Workshop"><div class="stage-index">01 <span>/ 04</span></div><div class="stage-line"></div></div>
-    <div class="hero-side-note">PRECISION / PERFORMANCE / TRUST</div>
-  </section>
-  <div class="spec-ribbon"><span class="ribbon-mark">SATW <b>®</b></span><div class="spec-items">
-    <div class="spec-item"><strong data-bind="s1n">15+</strong><span data-bind="s1l">Years of<br>Experience</span></div>
-    <div class="spec-item"><strong data-bind="s2n">X431</strong><span data-bind="s2l">Launch &amp;<br>ASNU Tech</span></div>
-    <div class="spec-item"><strong data-bind="s3n">100%</strong><span data-bind="s3l">Genuine<br>Diagnosis</span></div>
-    <div class="spec-item"><strong data-bind="s4n">24h</strong><span data-bind="s4l">Same-Day<br>Delivery</span></div>
-  </div><span class="ribbon-end">KARACHI · PAKISTAN</span></div>
-  <section class="garage-feature container">
-    <div class="feature-heading"><div><span class="section-index">01 / THE PEOPLE</span><h2>Skill you can<br><em>feel on the road.</em></h2></div><p>Direct access to the technicians who inspect, diagnose and tune your vehicle.</p></div>
-    <div class="feature-panels">
-      <article class="feature-panel feature-panel-one"><img data-bind-img="m1_image" alt="Lead diagnostician at the workshop"><div class="feature-overlay"><span>01 — DIAGNOSTICS</span><h3 data-bind="m1_name">Shahzad Ustaad</h3><p data-bind="m1_spec">Lead Diagnostician</p><a href="about.html">MEET THE TEAM　↗</a></div></article>
-      <article class="feature-panel feature-panel-two"><img data-bind-img="m2_image" alt="Workshop technician"><div class="feature-overlay"><span>02 — MECHANICAL TUNING</span><h3 data-bind="m2_name">Asif Ustaad</h3><p data-bind="m2_spec">Mechanical Tuner</p><a href="machinery.html">OUR WORKSHOP　↗</a></div></article>
-    </div>
-  </section>
-  <section class="service-catalog"><div class="container"><div class="catalog-head"><div><span class="section-index">02 / SERVICES</span><h2><span data-bind="h_services">Our Core</span> <em data-bind="h_services_red">Services</em></h2></div><p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p><span class="catalog-chip">SPECIALIST CARE</span></div><div class="service-grid garage-service-grid" data-grid="services"></div></div></section>
-  <div class="measurement-rule" aria-hidden="true"><span>ENGINEERED FOR THE DRIVE</span></div>
-  <section class="package-showcase container"><div class="catalog-head"><div><span class="section-index">03 / WORKSHOP MENU</span><h2>Choose your <em>service.</em></h2></div><p data-bind="sub_packages">Clear packages. Careful diagnostics. No surprises.</p><a class="catalog-chip" href="packages.html">ALL PACKAGES　↗</a></div><div class="garage-prices">{prices_block()}</div></section>
-  <section class="garage-cta container"><div class="cta-copy"><span class="section-index">READY WHEN YOU ARE</span><h2>Let’s get your<br><em>car feeling right.</em></h2><p data-bind="loc_sub">Find us on Google Maps for easy directions.</p><div class="garage-actions"><a class="garage-btn" href="packages.html">BOOK A DIAGNOSTIC <b>↗</b></a><a class="garage-link" href="contact.html">CONTACT THE WORKSHOP　↗</a></div></div><div class="cta-image"><img data-bind-img="hero_image" alt="Shehzad Auto Tuning Workshop"><span>SECTOR 11 · NORTH KARACHI</span></div></section>
-  <section class="garage-location container"><div><span class="section-index">04 / FIND THE WORKSHOP</span><h2 data-bind="visit_title">Visit Our Workshop</h2><p data-bind="c_addr">Sector 11, North Karachi</p></div><a class="garage-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sector+11+North+Karachi" target="_blank" rel="noopener"><span data-bind="loc_btn">Open in Google Maps</span><b>↗</b></a></section>
+<main class="experience-home">
+<section class="experience-hero" id="top">
+  <div class="hero-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PERFORMANCE / DIAGNOSTICS / KARACHI</span></span><h1><span data-bind="hero_l1">Full Computerized</span><br><em data-bind="hero_l2">Tuning</em><br><span data-bind="hero_l3">&amp; EFI Specialist</span></h1><p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p><div class="hero-cta"><a class="btn btn-blue magnetic" href="/services/"><span data-bind-text="hero_cta_services">EXPLORE SERVICES</span> <span>↗</span></a><a class="hero-contact" href="/contact/"><span data-bind-text="hero_cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div>
+  <div class="hero-3d-wrap"><div class="hero-3d-label"><span data-bind-text="hero_scene_label">01 / PERFORMANCE SYSTEM</span><span data-bind-text="hero_scene_hint">INTERACTIVE 3D · DRAG TO ROTATE</span></div><canvas class="three-canvas" id="car-scene" aria-label="Interactive three-dimensional generic performance car visualization" tabindex="0"></canvas><div class="hero-3d-foot"><span data-bind-text="hero_scene_foot">DESIGNED FOR PRECISION</span><span class="scroll-cue"><span data-bind-text="hero_scroll_hint">SCROLL TO EXPLORE</span> <b>↓</b></span></div><div class="scene-loading" data-scene-state="car">Loading 3D scene…</div></div>
+</section>
+<section class="marquee-band" aria-label="Workshop capabilities"><div class="marquee-track"><span data-bind-text="marquee_text">PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳</span><span aria-hidden="true" data-bind-text="marquee_text">PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳</span></div></section>
+<section class="editorial-intro reveal-section" id="about-intro"><div class="section-number">01 — THE WORKSHOP</div><div class="editorial-copy"><h2><span data-bind-text="intro_title">MORE THAN A WORKSHOP.</span><br><em data-bind-text="intro_emphasis">A COMMITMENT TO PRECISION.</em></h2><p data-bind="sub_about">A workshop where every claim is backed by scanner data and every job ends with a clean zero-fault report.</p><a class="text-link" href="/about/"><span data-bind-text="intro_link">OUR APPROACH</span> <span>↗</span></a></div><div class="editorial-photo"><img data-bind-img="hero_image" alt="Workshop vehicle and diagnostic environment"><span>VISUALIZATION · WORKSHOP MEDIA</span></div></section>
+<section class="interactive-services reveal-section" id="services"><div class="section-heading"><div><div class="section-number">02 — WHAT WE DO</div><h2><span data-bind-text="services_title">ENGINEERED</span><br><em data-bind-text="services_emphasis">AROUND YOUR CAR.</em></h2></div><a class="text-link" href="/services/"><span data-bind-text="services_link">ALL SERVICES</span> <span>↗</span></a></div><div class="service-experience-grid" data-grid="services"></div></section>
+<section class="engine-lab reveal-section" id="engine-lab"><div class="engine-lab-heading"><div class="section-number">03 — UNDER THE HOOD / 3D EXPLORER</div><h2><span data-bind-text="engine_title">THE SCIENCE</span><br><em data-bind-text="engine_emphasis">OF THE DRIVE.</em></h2><p data-bind-text="engine_intro">Interact with this original, simplified mechanical visualization. It illustrates common engine-system components and is not a model of a specific vehicle configuration.</p></div><div class="engine-stage"><canvas class="three-canvas" id="engine-scene" aria-label="Interactive three-dimensional generic engine component visualization" tabindex="0"></canvas><div class="scene-loading" data-scene-state="engine">Loading 3D scene…</div><div class="engine-controls" role="group" aria-label="Choose an engine component"><button type="button" data-part="block">ENGINE BLOCK</button><button type="button" data-part="intake">INTAKE</button><button type="button" data-part="ignition">IGNITION</button><button type="button" data-part="fuel">FUEL SYSTEM</button><button type="button" data-engine-explode aria-pressed="false">EXPLODED VIEW</button></div><div class="engine-info" aria-live="polite"><span class="section-number">COMPONENT / <b data-part-index>01</b></span><h3 data-part-title>Engine block</h3><p data-part-copy>Core structure shown as a simplified educational visualization.</p></div></div><div class="engine-help">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM <span>·</span> SELECT A SYSTEM TO INSPECT</div></section>
+<section class="technology-section reveal-section" id="technology"><div class="section-heading"><div><div class="section-number">04 — DIAGNOSTIC TECHNOLOGY</div><h2><span data-bind-text="technology_title">MEASURE FIRST.</span><br><em data-bind-text="technology_emphasis">THEN MAKE IT RIGHT.</em></h2></div><p data-bind="h_machinery_sub">Launch X431 master computer and diagnostic equipment for evidence-led service.</p></div><div class="technology-feature"><div class="tech-image"><img data-bind-img="m1_image" alt="Technician and workshop diagnostic equipment"><span>WORKSHOP MEDIA / 01</span></div><div class="tech-copy"><span class="eyebrow">DATA-LED WORKFLOW</span><h3><span data-bind-text="technology_feature_title">Clear findings.</span><br><em data-bind-text="technology_feature_emphasis">Confident decisions.</em></h3><p data-bind-text="technology_feature_copy">Computerized diagnostics help identify reported faults and review live vehicle data before repair decisions are made.</p><a class="text-link" href="/technology/"><span data-bind-text="technology_link">EXPLORE TECHNOLOGY</span> <span>↗</span></a></div></div></section>
+<section class="horizontal-story" id="story"><div class="story-head"><span class="section-number" data-bind-text="story_label">05 — HOW WE WORK</span><span><span data-bind-text="story_hint">SCROLL TO MOVE</span> <b>→</b></span></div><div class="story-rail"><article class="story-panel"><span>01 / PRECISION</span><h3><span data-bind-text="story1_title">Start with</span><br><em data-bind-text="story1_emphasis">the evidence.</em></h3><p data-bind-text="story1_copy">Begin with the concern you bring in and a diagnostic check before parts decisions.</p></article><article class="story-panel"><span>02 / DIAGNOSTICS</span><h3><span data-bind-text="story2_title">Read the</span><br><em data-bind-text="story2_emphasis">vehicle data.</em></h3><p data-bind-text="story2_copy">Inspect fault codes and live readings with the available diagnostic setup.</p></article><article class="story-panel"><span>03 / TECHNOLOGY</span><h3><span data-bind-text="story3_title">Use the</span><br><em data-bind-text="story3_emphasis">right tools.</em></h3><p data-bind-text="story3_copy">Computerized testing and workshop equipment support a measured process.</p></article><article class="story-panel"><span>04 / PERFORMANCE</span><h3><span data-bind-text="story4_title">Repair with</span><br><em data-bind-text="story4_emphasis">purpose.</em></h3><p data-bind-text="story4_copy">Discuss findings and service options before moving forward with the work.</p></article><article class="story-panel"><span>05 / EXPERTISE</span><h3><span data-bind-text="story5_title">Verify before</span><br><em data-bind-text="story5_emphasis">handover.</em></h3><p data-bind-text="story5_copy">Recheck the reported concern and explain the work completed.</p></article></div></section>
+<section class="projects-section reveal-section" id="projects"><div class="section-heading"><div><div class="section-number">06 — WORKSHOP GALLERY</div><h2><span data-bind-text="gallery_title">INSIDE THE</span><br><em data-bind-text="gallery_emphasis">WORKSHOP.</em></h2></div><a class="text-link" href="/projects/"><span data-bind-text="gallery_link">VIEW GALLERY</span> <span>↗</span></a></div><p class="disclaimer-note" data-bind-text="gallery_disclaimer">Workshop imagery from the current site media library. Not presented as individually verified customer projects.</p><div class="experience-gallery" data-grid="gallery"></div></section>
+<section class="proof-section reveal-section" id="why-us"><div class="section-number">07 — WHY SHEHZAD AUTO</div><div class="proof-layout"><h2><span data-bind-text="proof_title">LESS GUESSWORK.</span><br><em data-bind-text="proof_emphasis">MORE CLARITY.</em></h2><div><p data-bind-text="proof_copy">Talk directly with the workshop team, review the findings, and understand the options before work begins.</p><a class="text-link" href="/about/"><span data-bind-text="proof_link">MEET THE WORKSHOP</span> <span>↗</span></a></div></div><div class="proof-pillars"><article><span>01</span><h3 data-bind-text="proof1_title">Service list</h3><p data-bind-text="proof1_copy">Review the services currently published by the workshop.</p></article><article><span>02</span><h3 data-bind-text="proof2_title">Evidence-led request</h3><p data-bind-text="proof2_copy">Share vehicle details and symptoms before the workshop follows up.</p></article><article><span>03</span><h3 data-bind-text="proof3_title">Direct contact</h3><p data-bind-text="proof3_copy">Use the published phone and WhatsApp links to speak with the team.</p></article></div></section>
+<section class="reviews-section reveal-section" id="reviews"><div class="section-heading"><div><div class="section-number">08 — CUSTOMER FEEDBACK</div><h2><span data-bind-text="reviews_title">REAL WORDS.</span><br><em data-bind-text="reviews_emphasis">NO MADE-UP REVIEWS.</em></h2></div><a class="text-link" href="/reviews/"><span data-bind-text="reviews_link">REVIEWS INFORMATION</span> <span>↗</span></a></div><div data-reviews></div></section>
+<section class="location-section reveal-section" id="location"><div><div class="section-number">09 — VISIT US</div><h2 data-bind="visit_title">Visit Our Workshop</h2><p data-bind="c_addr">Sector 11, North Karachi</p><div class="location-contacts"><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener">WHATSAPP ↗</a><span data-bind="c_hours">Monday – Saturday · 9:00–21:00</span></div></div><a class="btn btn-outline" data-bind-href="map_link" href="https://maps.app.goo.gl/r11hXGpBVCf7GV2y8" target="_blank" rel="noopener" data-bind="loc_btn">OPEN WORKSHOP MAP PIN</a></section>
+<section class="final-cta reveal-section"><div class="cta-image"><img data-bind-img="hero_image" alt="Workshop environment"></div><div class="final-cta-copy"><span class="section-number">10 — YOUR NEXT STEP</span><h2><span data-bind-text="cta_title">YOUR VEHICLE.</span><br><em data-bind-text="cta_emphasis">OUR PRECISION.</em></h2><p data-bind-text="cta_copy">Tell us what your vehicle needs. We’ll help you choose the next step.</p><div class="hero-cta"><a href="/book/" class="btn btn-blue magnetic"><span data-bind-text="cta_button">BOOK AN APPOINTMENT</span> <span>↗</span></a><a href="/contact/" class="hero-contact"><span data-bind-text="cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div></section>
 </main>
 ''')
 
@@ -340,7 +267,6 @@ about_body = chrome('about', f'''
     <div class="hero-visual" style="position:relative"><div style="position:relative"><div style="position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid var(--red-line);border-radius:14px"></div><div class="g-item" style="position:relative;aspect-ratio:1/1"><img data-bind-img="m2_image" alt="Inside the workshop" style="width:100%;height:100%;object-fit:cover"></div></div></div>
   </div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="container">{stats_block()}</div></section>
 <section class="sec" style="padding-top:0"><div class="container">
   <h2 style="font-size:clamp(26px,3vw,34px)">The hands behind the <span class="red">bench</span>.</h2>
   <p style="margin-top:12px;font-size:14.5px;max-width:540px">Direct one-on-one communication. You consult directly with the chief mechanics who diagnose your engine with hands-on precision.</p>
@@ -387,7 +313,7 @@ packages_body = chrome('packages', f'''
       <h2>Book your <span class="red">bay slot</span>.</h2>
       <p style="margin-top:16px;font-size:14.5px;line-height:1.75;max-width:440px">Fill the form and a master technician will call you back to confirm your slot — usually the same day. Prefer to talk? Call <b style="color:#fff" data-bind="m1_phone">0305-9386182</b> or WhatsApp us directly.</p>
       <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:28px">
-        <a class="btn btn-red" href="https://wa.me/923059386182?text=I%20want%20to%20book%20a%20service%20slot" target="_blank" rel="noopener">WhatsApp Booking</a>
+        <a class="btn btn-red" data-bind-href="m1_wa" data-wa-message="I want to book a workshop service slot." href="https://wa.me/923059386182" target="_blank" rel="noopener">WhatsApp Booking</a>
         <a class="btn btn-line" href="tel:03059386182">{IC['phone']}Call Now</a>
       </div>
     </div>
@@ -406,6 +332,7 @@ packages_body = chrome('packages', f'''
             </select>
           </div>
           <div class="field"><label>Preferred Date</label><input type="date" name="date"></div>
+          <div class="field"><label>Preferred Time</label><select name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
           <div class="field full"><label>Notes (symptoms, issues)</label><textarea name="notes" placeholder="e.g. hesitation at low RPM, check light on…"></textarea></div>
           <div class="full"><button class="btn btn-red" type="submit" style="width:100%">Request Booking</button></div>
         </div>
@@ -432,12 +359,12 @@ contact_body = chrome('contact', f'''
     <div class="loc-it"><div class="l1">Email</div><div class="l2"><a data-bind-href="c_email" data-bind="c_email" href="mailto:shehzadautotuningworkshop@gmail.com" style="color:var(--red2)">shehzadautotuningworkshop@gmail.com</a></div></div>
   </div>
   <div class="loc-grid" style="display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;margin-top:56px">
-    <div class="loc-map" style="border-radius:18px;min-height:420px">
-      {MAP_SVG}
-      <div class="pin-card">
-        <span class="ic">{IC['car']}</span>
-        <div><div class="m1">Shehzad Auto Tuning Workshop</div><div class="m2">Sec 11, North Karachi</div></div>
-      </div>
+    <div class="loc-map map-search-panel" style="border-radius:0;min-height:320px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,52px)">
+      <span class="section-number">AREA SEARCH · VERIFY BEFORE TRAVEL</span>
+      <h3 style="font-size:clamp(24px,3vw,38px);margin:14px 0" data-bind="visit_title">Shehzad Auto Tuning Workshop</h3>
+      <p data-bind="c_addr">Sector 11, North Karachi</p>
+      <a class="btn btn-outline" style="align-self:flex-start;margin-top:20px" data-bind-href="map_link" href="{MAPS_URL}" target="_blank" rel="noopener">OPEN WORKSHOP MAP PIN ↗</a>
+      <p style="margin-top:14px;font-size:11px">Open the workshop map pin. Please call ahead to confirm availability before visiting.</p>
     </div>
     <div class="form-card">
       <h3 style="font-size:20px;margin-bottom:20px">Send us a <span class="red">message</span></h3>
@@ -519,6 +446,7 @@ ADMIN_BODY = f'''<div id="login-view" style="display:none">
         <div id="content-editor"></div>
         <div id="svc-mgr"></div>
         <div id="step-mgr"></div>
+        <div id="review-mgr"></div>
       </div>
       <div class="a-pane" id="pane-images" style="display:none">
         <h2>Images &amp; Gallery</h2><p class="desc">Replace the hero car photo and technician photos, or add/remove gallery photos. Paste a link or upload a file (keep under 1.4 MB).</p>
@@ -551,18 +479,106 @@ ADMIN_BODY = f'''<div id="login-view" style="display:none">
   </div>
 </div>'''
 
+# Extensionless multi-page route output, keeping legacy .html pages intact.
+import re
+
+def slugify(value):
+    return re.sub(r'[^a-z0-9]+', '-', str(value).lower()).strip('-')
+
+services_body = chrome('services', f'''
+{page_hero('<span>Workshop</span>', 'h_services_red', 'h_services_red', '<span data-bind="h_services_sub">Verified services currently managed in the workshop CMS.</span>')}
+<section class="sec inner-route"><div class="container"><div class="section-number">SERVICE DIRECTORY / LIVE CMS</div><p class="sub" data-bind="h_services_sub">Choose a service to see its current workshop description.</p><div class="service-experience-grid" data-grid="services"></div></div></section>
+''')
+
+def service_detail_body(slug):
+    return chrome('services', f'''
+<main class="inner-experience-page"><section class="detail-hero container" data-service-detail="{slug}" data-service-detail-index="{SERVICE_SLUGS.index(slug)}" data-service-slug="{slug}"><span class="section-number">SHEHZAD AUTO / SERVICE</span><h1 data-service-title>Loading service…</h1><p data-service-copy></p><a class="btn btn-blue" href="/book/">REQUEST AN APPOINTMENT ↗</a><a class="text-link" href="/services/">ALL SERVICES</a><img data-bind-img="hero_image" alt="Workshop service environment"></section><section class="sec container"><h2>Discuss the right next step</h2><p>Service availability and the recommended approach depend on the vehicle and its reported concern. Contact the workshop before visiting.</p><a class="btn btn-outline" href="/contact/">CONTACT THE WORKSHOP ↗</a></section></main>
+''')
+
+technology_body = chrome('technology', f'''
+{page_hero('<span>Workshop</span>', 'h_machinery_red', 'h_machinery_red', '<span data-bind="h_machinery_sub">Diagnostic tools and workshop equipment currently listed in the site content.</span>')}
+<main class="inner-experience-page"><section class="tech-route container"><div class="section-number">EQUIPMENT / PROCESS</div><h2>Evidence before<br><em>recommendation.</em></h2><p data-bind="h_machinery_sub">Workshop equipment information.</p><div class="technology-panels"><article><span>01 / DIAGNOSTICS</span><h3>Computerized scanning</h3><p>Use the diagnostic process described by the workshop to review stored faults and vehicle data.</p></article><article><span>02 / INJECTOR SERVICE</span><h3>Test, clean, inspect</h3><p>Service details are confirmed with the workshop before booking; vehicle needs can vary.</p></article><article><span>03 / VERIFICATION</span><h3>Explain the findings</h3><p>Ask the technician about the observed readings and proposed work before authorizing repairs.</p></article></div><img data-bind-img="m1_image" alt="Workshop technician and equipment"></section></main>
+''')
+
+projects_body = chrome('projects', f'''
+{page_hero('<span>Workshop</span>', 'h_gallery_red', 'h_gallery_red', 'Images currently managed in the workshop media library. No individual customer-job claims are made.')}
+<main class="inner-experience-page container"><section class="section-heading"><div><span class="section-number">MEDIA LIBRARY</span><h2>Workshop <em>gallery.</em></h2></div></section><p class="disclaimer-note">Images are presented as workshop media, not verified customer case studies. Select an image to enlarge it.</p><div class="experience-gallery" data-grid="gallery"></div></main>
+''')
+
+def project_detail_body(index):
+    n = index + 1
+    return chrome('projects', f'''
+<main class="inner-experience-page"><section class="project-detail container" data-project-asset="{index}"><div><span class="section-number">WORKSHOP MEDIA / {n:02d}</span><h1>Workshop <em>image.</em></h1><p>This image comes from the current workshop media library. It is not represented as a verified customer project or before/after repair record.</p><a class="text-link" href="/projects/">BACK TO GALLERY ↗</a></div><img data-project-image alt="Workshop media image {n:02d}"></section></main>
+''')
+
+reviews_body = chrome('reviews', f'''
+{page_hero('<span>Customer</span>', 'h_contact_red', 'h_contact_red', 'We only publish reviews when their source and wording can be verified.')}
+<main class="inner-experience-page container"><section class="reviews-section"><span class="section-number">REVIEW POLICY</span><h2>Customer feedback</h2><p class="disclaimer-note">Only reviews with a source link are published.</p><div data-reviews></div></section></main>
+''')
+
+book_body = chrome('packages', f'''
+{page_hero('<span>Book a</span>', 'h_packages_red', 'h_packages_red', '<span data-bind="sub_packages">Request a time. The workshop will contact you to confirm availability.</span>')}
+<main class="inner-experience-page container"><section class="booking-route"><div class="booking-intro"><span class="section-number">APPOINTMENT REQUEST</span><h2>Tell us about<br><em>your vehicle.</em></h2><p>Submitting a request does not confirm an appointment. The workshop will follow up using the phone number you provide.</p><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a></div><div class="form-card"><form data-form="booking"><div class="form-grid"><div class="field"><label for="booking-name">Customer name *</label><input id="booking-name" name="name" required minlength="2" maxlength="120" autocomplete="name"></div><div class="field"><label for="booking-phone">Phone number *</label><input id="booking-phone" name="phone" required minlength="7" maxlength="32" autocomplete="tel" inputmode="tel"></div><div class="field"><label for="booking-car">Vehicle make / model</label><input id="booking-car" name="car" maxlength="120" autocomplete="off"></div><div class="field"><label for="booking-service">Requested service</label><select id="booking-service" name="service" data-service-options><option>Loading workshop services…</option></select></div><div class="field"><label for="booking-date">Preferred date</label><input id="booking-date" type="date" name="date"></div><div class="field"><label for="booking-time">Preferred time</label><select id="booking-time" name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div><div class="field full"><label for="booking-notes">Additional message</label><textarea id="booking-notes" name="notes" maxlength="1800" rows="4" placeholder="Symptoms or anything the technician should know"></textarea></div><div class="full"><button class="btn btn-blue" type="submit">SEND APPOINTMENT REQUEST <span>↗</span></button><p class="form-status" aria-live="polite"></p></div></div></form></div></section></main>
+''')
+
+faq_body = chrome('contact', f'''
+{page_hero('<span>Frequently</span>', 'h_contact_red', 'h_contact_red', 'Answers based on the current workshop information. Confirm details with the team before a visit.')}
+<main class="inner-experience-page container"><section class="faq-list"><details><summary>How do I request an appointment?</summary><p>Use the booking form or contact the workshop by phone or WhatsApp. A submitted request is not confirmed until the workshop replies.</p></details><details><summary>What information should I share?</summary><p>Share your vehicle make/model, contact number and symptoms so the workshop can discuss the request.</p></details><details><summary>Where is the workshop?</summary><p data-bind="c_addr">Sector 11, North Karachi</p><a data-bind-href="map_link" href="https://maps.app.goo.gl/r11hXGpBVCf7GV2y8" target="_blank" rel="noopener">Open workshop map pin ↗</a></details><details><summary>What are the current contact details and hours?</summary><p><span data-bind="c_hours">See contact page for current hours.</span> · <a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a></p></details><details><summary>Can you confirm service price before work?</summary><p>Contact the workshop with the vehicle and service details to confirm current availability and price.</p></details></section></main>
+''')
+
+privacy_body = chrome('contact', f'''
+{page_hero('<span>Privacy</span>', 'h_contact_red', 'h_contact_red', 'How the existing website handles appointment and contact requests.')}
+<main class="legal-copy container"><p data-bind-text="privacy_notice">Privacy notice is awaiting business review.</p><p>For a correction or deletion request, contact the workshop using the details on the <a href="/contact/">contact page</a>. This page is a plain-language website notice, not legal advice; verify the final policy with the business before relying on it as a formal legal document.</p></main>
+''')
+
+terms_body = chrome('contact', f'''
+{page_hero('<span>Website</span>', 'h_contact_red', 'h_contact_red', 'Terms for using the workshop website and sending service requests.')}
+<main class="legal-copy container"><p data-bind-text="terms_notice">Website terms are awaiting business review.</p><p>This concise site notice should be reviewed by the business for local legal requirements before use as formal terms. Contact the workshop with questions via the <a href="/contact/">contact page</a>.</p></main>
+''')
+
 pages = {
-    'index.html': page('Shehzad Auto — Full Computerized Tuning & EFI Specialist | Karachi', 'home', home_body),
-    'about.html': page('About — Shehzad Auto Tuning Workshop', 'about', about_body),
-    'machinery.html': page('Machinery & Equipment — Shehzad Auto Tuning Workshop', 'machinery', machinery_body),
-    'packages.html': page('7-Step Package & Pricing — Shehzad Auto Tuning Workshop', 'packages', packages_body),
-    'gallery.html': page('Gallery — Shehzad Auto Tuning Workshop', 'gallery', gallery_body),
-    'contact.html': page('Contact — Shehzad Auto Tuning Workshop', 'contact', contact_body),
-    'admin.html': page('Admin Panel — Shehzad Auto Tuning Workshop', '', ADMIN_BODY, admin=True),
+    'index.html': page('Shehzad Auto Tuning Workshop — Precision Diagnostics & EFI | Karachi', 'home', home_body, route='/', description='Computerized vehicle diagnostics, EFI services and workshop appointment requests for Shehzad Auto Tuning Workshop in Karachi.'),
+    'about.html': page('About Shehzad Auto Tuning Workshop', 'about', about_body, route='/about/', description='Learn about Shehzad Auto Tuning Workshop and contact the workshop team in Karachi.'),
+    'machinery.html': page('Workshop Equipment & Technology | Shehzad Auto Tuning', 'technology', machinery_body, route='/machinery/', description='Workshop diagnostic equipment and service process information.'),
+    'packages.html': page('Workshop Packages & Pricing | Shehzad Auto Tuning', 'packages', packages_body, route='/packages/', description='Review current workshop packages and request an appointment.'),
+    'gallery.html': page('Workshop Media Gallery | Shehzad Auto Tuning', 'projects', gallery_body, route='/gallery/', description='Browse workshop media currently managed by Shehzad Auto Tuning Workshop.'),
+    'contact.html': page('Contact Shehzad Auto Tuning Workshop | Karachi', 'contact', contact_body, route='/contact/', description='Contact Shehzad Auto Tuning Workshop, request service information or find directions in Karachi.'),
+    'admin.html': page('Admin Panel — Shehzad Auto Tuning Workshop', '', ADMIN_BODY, admin=True, route='/admin.html', description='Secure workshop administration.'),
+    'about/index.html': page('About Shehzad Auto Tuning Workshop', 'about', about_body, route='/about/', description='Learn about Shehzad Auto Tuning Workshop and contact the workshop team in Karachi.'),
+    'services/index.html': page('Vehicle Services | Shehzad Auto Tuning Workshop', 'services', services_body, route='/services/', description='Browse current computerized diagnostics, EFI and tuning services managed by the workshop.'),
+    'technology/index.html': page('Diagnostic Technology | Shehzad Auto Tuning Workshop', 'technology', technology_body, route='/technology/', description='Workshop equipment and diagnostic process information.'),
+    'projects/index.html': page('Workshop Projects & Media | Shehzad Auto Tuning Workshop', 'projects', projects_body, route='/projects/', description='Workshop media library. Images are not asserted to be individually verified customer projects.'),
+    'reviews/index.html': page('Customer Reviews | Shehzad Auto Tuning Workshop', 'reviews', reviews_body, route='/reviews/', description='Review information. No unverified customer reviews or ratings are shown.'),
+    'contact/index.html': page('Contact Shehzad Auto Tuning Workshop | Karachi', 'contact', contact_body, route='/contact/', description='Contact the workshop by phone or send a message.'),
+    'book/index.html': page('Request an Appointment | Shehzad Auto Tuning Workshop', 'packages', book_body, route='/book/', description='Request an appointment with Shehzad Auto Tuning Workshop. Requests are confirmed directly by the workshop.'),
+    'faq/index.html': page('Frequently Asked Questions | Shehzad Auto Tuning', 'contact', faq_body, route='/faq/', description='Answers about contacting the workshop, appointment requests and service information.'),
+    'privacy/index.html': page('Privacy Notice | Shehzad Auto Tuning Workshop', 'contact', privacy_body, route='/privacy/', description='Plain-language privacy notice for website contact and appointment requests.'),
+    'terms/index.html': page('Website Terms | Shehzad Auto Tuning Workshop', 'contact', terms_body, route='/terms/', description='Website information and appointment request terms.'),
 }
+
+SERVICE_SLUGS = [
+    'computer-engine-tuning', 'obd-diagnostics', 'efi-repair',
+    'fuel-average-boost', 'throttle-injector-cleaning', 'engine-missing-solutions'
+]
+for slug in SERVICE_SLUGS:
+    path = f'/services/{slug}/'
+    pages[f'services/{slug}/index.html'] = page('Workshop Service | Shehzad Auto Tuning', 'services', service_detail_body(slug), route=path, description='Service details and appointment request for Shehzad Auto Tuning Workshop. Contact the workshop to confirm fit and availability.')
+for idx in range(4):
+    slug = f'workshop-media-{idx+1:02d}'
+    path = f'/projects/{slug}/'
+    pages[f'projects/{slug}/index.html'] = page('Workshop Media | Shehzad Auto Tuning', 'projects', project_detail_body(idx), route=path, description='Workshop media-library image. Not represented as a verified customer job.')
+
+sitemap_routes = sorted(set([
+    '/', '/about/', '/services/', '/technology/', '/projects/', '/reviews/', '/contact/', '/book/', '/faq/', '/privacy/', '/terms/',
+    *[f'/services/{slug}/' for slug in SERVICE_SLUGS],
+    *[f'/projects/workshop-media-{i+1:02d}/' for i in range(4)],
+]))
+open(f'{ROOT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://shehzad-auto-tuning-workshop.vercel.app{route}</loc></url>\n' for route in sitemap_routes) + '</urlset>\n')
+open(f'{ROOT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://shehzad-auto-tuning-workshop.vercel.app/sitemap.xml\n')
 
 for name, html in pages.items():
     path = f'{ROOT}/{name}'
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write(html)
     print(f'{name:15s} {os.path.getsize(path)/1024:7.0f} KB')
 print('BUILD OK')

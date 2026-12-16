@@ -17,7 +17,7 @@ var DEFAULT_CONTENT = {
   m1_wa: "923059386182",
   m2_wa: "923459387182",
   nav_btn: "Book Diagnostic",
-  hero_image: "__CAR__",
+  hero_image: "/imgs/car.jpg",
   hero_badge: "Japanese & Local Cars Specialist",
   scene_subtitle: "Explore our workshop. Select a point to learn more.",
   hero_l1: "Full Computerized",
@@ -36,8 +36,12 @@ var DEFAULT_CONTENT = {
   h_machinery_sub: "Launch X431 master computer, ASNU ultrasonic injector bench, and full diagnostic setup — professional machinery for professional results.",
   loc_title: "Our",
   loc_title_red: "Location",
-  loc_sub: "Find us on Google Maps for easy directions.",
-  loc_btn: "Open in Google Maps",
+  loc_sub: "Open the workshop map pin and call ahead to confirm availability before visiting.",
+  loc_btn: "Open Workshop Map Pin",
+  map_link: "https://maps.app.goo.gl/r11hXGpBVCf7GV2y8",
+  privacy_notice: "When you submit an appointment or contact form, the information you enter is sent to the workshop’s existing Supabase service to process your request. Booking records use the existing booking table; contact requests use the existing message table. Do not submit sensitive financial, medical or account credentials through these forms. The workshop team uses submitted details to respond to your request. Existing administrator access and database row-level security remain in place. For a correction or deletion request, contact the workshop using the details on the Contact page. This plain-language notice is a draft for business review, not legal advice.",
+  terms_notice: "Website information is provided to help visitors contact Shehzad Auto Tuning Workshop. Service availability, pricing, diagnosis and appointment timing must be confirmed directly with the workshop. Submitting a form sends a request only; it is not an appointment confirmation or a guarantee that a particular repair, part or outcome is available. Do not use this website for emergencies. This concise site notice is a draft for business review, not formal legal advice.",
+  reviews: [],
   visit_title: "Visit Our Workshop",
   visit_sub: "Professional service, trusted by car owners in the region.",
   visit_i1: "All Japanese & Local Cars",
@@ -73,11 +77,34 @@ var DEFAULT_CONTENT = {
   m1_name: "Shahzad Ustaad", m1_role: "Lead Diagnostician",
   m1_spec: "18+ years · Japanese JDM & Hybrid EFI systems",
   m1_bio: "Master diagnostician specializing in ECU communication protocols, fuel trim recovery, catalytic converter flow calibration, and complex intermittent wiring faults.",
-  m1_image: "__T1__",
+  m1_image: "/imgs/tech1.jpg",
   m2_name: "Asif Ustaad", m2_role: "Mechanical Tuner",
   m2_spec: "16+ years · Engine overhaul & valve calibration",
   m2_bio: "Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.",
-  m2_image: "__T2__",
+  m2_image: "/imgs/tech2.jpg",
+  hero_eyebrow: "PERFORMANCE / DIAGNOSTICS / KARACHI",
+  hero_scene_label: "01 / PERFORMANCE SYSTEM",
+  hero_scene_hint: "INTERACTIVE 3D · DRAG TO ROTATE",
+  hero_scene_foot: "DESIGNED FOR PRECISION",
+  hero_scroll_hint: "SCROLL TO EXPLORE",
+  hero_cta_services: "EXPLORE SERVICES",
+  hero_cta_contact: "CONTACT WORKSHOP",
+  marquee_text: "PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳",
+  intro_title: "MORE THAN A WORKSHOP.", intro_emphasis: "A COMMITMENT TO PRECISION.", intro_link: "OUR APPROACH",
+  services_title: "ENGINEERED", services_emphasis: "AROUND YOUR CAR.", services_link: "ALL SERVICES",
+  engine_title: "THE SCIENCE", engine_emphasis: "OF THE DRIVE.", engine_intro: "Interact with this original, simplified mechanical visualization. It illustrates common engine-system components and is not a model of a specific vehicle configuration.",
+  technology_title: "MEASURE FIRST.", technology_emphasis: "THEN MAKE IT RIGHT.", technology_feature_title: "Clear findings.", technology_feature_emphasis: "Confident decisions.", technology_feature_copy: "Computerized diagnostics help identify reported faults and review live vehicle data before repair decisions are made.", technology_link: "EXPLORE TECHNOLOGY",
+  story_label: "05 — HOW WE WORK", story_hint: "SCROLL TO MOVE",
+  story1_title: "Start with", story1_emphasis: "the evidence.", story1_copy: "Begin with the concern you bring in and a diagnostic check before parts decisions.",
+  story2_title: "Read the", story2_emphasis: "vehicle data.", story2_copy: "Inspect fault codes and live readings with the available diagnostic setup.",
+  story3_title: "Use the", story3_emphasis: "right tools.", story3_copy: "Computerized testing and workshop equipment support a measured process.",
+  story4_title: "Repair with", story4_emphasis: "purpose.", story4_copy: "Discuss findings and service options before moving forward with the work.",
+  story5_title: "Verify before", story5_emphasis: "handover.", story5_copy: "Recheck the reported concern and explain the work completed.",
+  gallery_title: "INSIDE THE", gallery_emphasis: "WORKSHOP.", gallery_link: "VIEW GALLERY", gallery_disclaimer: "Workshop imagery from the current site media library. Not presented as individually verified customer projects.",
+  proof_title: "LESS GUESSWORK.", proof_emphasis: "MORE CLARITY.", proof_copy: "Talk directly with the workshop team, review the findings, and understand the options before work begins.", proof_link: "MEET THE WORKSHOP",
+  proof1_title: "Service list", proof1_copy: "Review the services currently published by the workshop.", proof2_title: "Evidence-led request", proof2_copy: "Share vehicle details and symptoms before the workshop follows up.", proof3_title: "Direct contact", proof3_copy: "Use the published phone and WhatsApp links to speak with the team.",
+  reviews_title: "REAL WORDS.", reviews_emphasis: "NO MADE-UP REVIEWS.", reviews_link: "REVIEWS INFORMATION",
+  cta_title: "YOUR VEHICLE.", cta_emphasis: "OUR PRECISION.", cta_copy: "Tell us what your vehicle needs. We’ll help you choose the next step.", cta_button: "BOOK AN APPOINTMENT", cta_contact: "CONTACT WORKSHOP",
   services: [
     { t: "Computer Engine Tuning", p: "Better performance\nImproved fuel economy\nSmoother driving", ic: "cpu" },
     { t: "OBD Diagnostics", p: "Error code reading\nLive data monitoring\nCheck engine light off", ic: "scan" },
@@ -92,7 +119,7 @@ var DEFAULT_CONTENT = {
     { t: "Electronic Relearn & Calibration", d: "Target idle RPM adaptation, O2 sensor trims, TPS sensor angle relearn, and ignition advance recalibration executed via genuine Launch X431 diagnostics computer.", n: "OEM Sensor Match" },
     { t: "Live Road Test & Handover", d: "Rigorous dynamic road validation with Shehzad or Asif Ustaad. Throttle responsiveness, zero hesitation or jerks confirmed, and a clean zero-fault report delivered.", n: "Zero Check Light Guaranteed" }
   ],
-  gallery: ["__CAR__", "__HERO__", "__T1__", "__T2__"]
+  gallery: ["/imgs/car.jpg", "/imgs/hero.jpg", "/imgs/tech1.jpg", "/imgs/tech2.jpg"]
 };
 var C = {};
 function loadContent(){
@@ -120,26 +147,87 @@ var SERVICE_ICONS = {
   drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>',
   piston: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l3 4H6l3-4z"/><path d="M12 11v6M8 21h8M12 17v4"/></svg>'
 };
+var SERVICE_ROUTES = ['computer-engine-tuning','obd-diagnostics','efi-repair','fuel-average-boost','throttle-injector-cleaning','engine-missing-solutions'];
+var SERVICE_TITLE_SLUGS = {'Computer Engine Tuning':SERVICE_ROUTES[0],'OBD Diagnostics':SERVICE_ROUTES[1],'EFI Repair':SERVICE_ROUTES[2],'Fuel Average Boost':SERVICE_ROUTES[3],'Throttle/Injector Cleaning':SERVICE_ROUTES[4],'Engine Missing Solutions':SERVICE_ROUTES[5]};
+function serviceSlug(item,index){var title=String(item&&item.t||'').trim();return item&&item.slug?String(item.slug).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,''):SERVICE_TITLE_SLUGS[title]||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'workshop-service-'+(index+1);}
+function escapeHTML(value){ return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function gridHTML(kind, arr){
   var out = '';
   if (kind === 'services') {
     for (var i = 0; i < arr.length; i++) {
-      var pts = String(arr[i].p || '').split('\n').map(function(x){ return '<li>' + x + '</li>'; }).join('');
-      out += '<div class="svc"><span class="svc-ic">' + (SERVICE_ICONS[arr[i].ic] || SERVICE_ICONS.cpu) + '</span><div class="svc-b"><h3>' + arr[i].t + '</h3><ul>' + pts + '</ul></div><a class="svc-go" href="' + (kind === 'services' ? 'machinery.html' : '#') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>';
+      var name = escapeHTML(arr[i].t || 'Workshop service');
+      var slug = serviceSlug(arr[i], i);
+      var detailHref = SERVICE_ROUTES.indexOf(slug) !== -1 ? '/services/' + slug + '/' : '/book/?service=' + encodeURIComponent(String(arr[i].t || ''));
+      var pts = String(arr[i].p || '').split('\n').map(function(x){ return '<li>' + escapeHTML(x) + '</li>'; }).join('');
+      out += '<article class="svc"><span class="svc-ic">' + (SERVICE_ICONS[arr[i].ic] || SERVICE_ICONS.cpu) + '</span><div class="svc-b"><h3><a class="svc-title-link" href="' + escapeHTML(detailHref) + '">' + name + '</a></h3><ul>' + pts + '</ul></div><a class="svc-go" aria-label="Details: ' + name + '" href="' + escapeHTML(detailHref) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>';
     }
   } else if (kind === 'steps') {
-    for (var j = 0; j < arr.length; j++) out += '<div class="hcell"><h3>' + arr[j].t + '</h3><p>' + arr[j].d + '</p><div class="note">' + arr[j].n + '</div></div>';
+    for (var j = 0; j < arr.length; j++) out += '<div class="hcell"><h3>' + escapeHTML(arr[j].t) + '</h3><p>' + escapeHTML(arr[j].d) + '</p><div class="note">' + escapeHTML(arr[j].n) + '</div></div>';
   } else if (kind === 'gallery') {
-    for (var g = 0; g < arr.length; g++) out += '<div class="g-item"><img src="' + arr[g] + '" alt="Workshop photo"></div>';
+    for (var g = 0; g < arr.length; g++) {
+      var src = escapeHTML(arr[g]);
+      var mediaSlug = 'workshop-media-' + String(g+1).padStart(2,'0');
+      out += '<div class="g-item"><button type="button" data-gallery-open data-src="' + src + '" data-alt="Workshop media image ' + String(g+1).padStart(2,'0') + '" data-caption="Workshop media library · ' + String(g+1).padStart(2,'0') + '" aria-label="Enlarge workshop media image ' + (g+1) + '"><img loading="lazy" src="' + src + '" alt="Workshop media library image ' + (g+1) + '"><span class="gallery-index">MEDIA / ' + String(g+1).padStart(2,'0') + '</span></button><a class="gallery-record-link" href="/projects/' + mediaSlug + '/">OPEN MEDIA PAGE ↗</a></div>';
+    }
   }
   return out;
 }
+function renderRouteContent(){
+  var target = document.querySelector('[data-service-detail]');
+  if (target) {
+    var serviceKey = target.getAttribute('data-service-slug');
+    var serviceIndex = parseInt(target.getAttribute('data-service-detail-index'), 10);
+    var found = (C.services || []).find(function(item,index){ return serviceKey ? serviceSlug(item,index) === serviceKey : index === serviceIndex; });
+    var h = target.querySelector('[data-service-title]');
+    var p = target.querySelector('[data-service-copy]');
+    if (h) h.textContent = found ? found.t : 'Service information';
+    if (p) p.textContent = found ? String(found.p || '').replace(/\n/g, ' · ') : 'Contact the workshop to confirm currently listed services and availability.';
+  }
+  var project = document.querySelector('[data-project-asset]');
+  if (project) {
+    var image = project.querySelector('[data-project-image]');
+    var idx = parseInt(project.getAttribute('data-project-asset'), 10);
+    var url = (C.gallery || [])[idx];
+    if (image && url) image.src = url;
+    else if (image) image.alt = 'No image is currently available in this media-library position.';
+  }
+}
+function renderReviews(){
+  document.querySelectorAll('[data-reviews]').forEach(function(host){
+    host.replaceChildren();
+    var entries=Array.isArray(C.reviews)?C.reviews.filter(function(item){if(!item||!item.quote||!item.source_url)return false;try{var u=new URL(item.source_url);return u.protocol==='https:'||u.protocol==='http:';}catch(e){return false;}}):[];
+    if(!entries.length){
+      var empty=document.createElement('article'); empty.className='review-honesty';
+      var mark=document.createElement('span'); mark.className='review-mark'; mark.setAttribute('aria-hidden','true'); mark.textContent='“';
+      var body=document.createElement('div'), title=document.createElement('h3'), copy=document.createElement('p'), link=document.createElement('a');
+      title.textContent='Verified reviews are not yet connected to this website.';
+      copy.textContent='Only review wording with an identifiable source is published here. Contact the workshop directly for service information.';
+      link.href='/contact/'; link.className='text-link'; link.textContent='CONTACT US ↗'; body.append(title,copy,link); empty.append(mark,body); host.appendChild(empty); return;
+    }
+    var list=document.createElement('div'); list.className='review-list';
+    entries.forEach(function(item){
+      if(!item||typeof item!=='object'||!item.quote) return;
+      var card=document.createElement('article'); card.className='review-card';
+      var name=document.createElement('h3'); name.textContent=String(item.name||'Customer');
+      var quote=document.createElement('blockquote'); quote.textContent=String(item.quote);
+      card.append(name,quote);
+      if(item.source_url){ try { var url=new URL(item.source_url); if(url.protocol==='https:'||url.protocol==='http:'){ var source=document.createElement('a'); source.href=url.href; source.target='_blank'; source.rel='noopener noreferrer'; source.textContent='View review source ↗'; card.appendChild(source); } } catch(e){} }
+      list.appendChild(card);
+    });
+    host.appendChild(list);
+  });
+}
 function applyContent(){
+  document.querySelectorAll('[data-bind-text]').forEach(function(el){
+    var key=el.getAttribute('data-bind-text');
+    if (Object.prototype.hasOwnProperty.call(C,key)) el.textContent=String(C[key] == null ? '' : C[key]);
+  });
   document.querySelectorAll('[data-bind]').forEach(function(el){
     var k = el.getAttribute('data-bind');
     if (!(k in C)) return;
-    if (el.tagName === 'UL') { el.innerHTML = String(C[k]).split('\n').map(function(t){ return '<li>' + t + '</li>'; }).join(''); }
-    else el.innerHTML = C[k];
+    if (el.tagName === 'UL') { el.replaceChildren(); String(C[k]).split('\n').forEach(function(text){ var li=document.createElement('li'); li.textContent=text; el.appendChild(li); }); }
+    else if (/^s[1-4]l$/.test(k)) el.innerHTML = escapeHTML(C[k]).replace(/&lt;br\s*\/?&gt;/gi,'<br>');
+    else el.textContent = String(C[k] == null ? '' : C[k]);
   });
   document.querySelectorAll('[data-bind-img]').forEach(function(el){
     var k = el.getAttribute('data-bind-img');
@@ -150,16 +238,25 @@ function applyContent(){
     if (!(k in C)) return;
     var v = String(C[k]);
     if (k.indexOf('phone') !== -1) el.href = 'tel:' + v.replace(/[^0-9+]/g,'');
-    else if (k.indexOf('wa') !== -1 && k.indexOf('link') === -1) el.href = 'https://wa.me/' + v;
+    else if (k.indexOf('wa') !== -1 && k.indexOf('link') === -1) el.href = 'https://wa.me/' + v.replace(/[^0-9]/g,'') + (el.getAttribute('data-wa-message') ? '?text=' + encodeURIComponent(el.getAttribute('data-wa-message')) : '');
     else if (k === 'c_email') el.href = 'mailto:' + v;
-    else if (k.indexOf('link') !== -1) el.href = v;
+    else if (k.indexOf('link') !== -1) { try { var u = new URL(v, location.origin); if (u.protocol === 'https:' || u.protocol === 'http:') el.href = u.href; } catch (e) {} }
   });
   document.querySelectorAll('[data-grid]').forEach(function(el){
     var kind = el.getAttribute('data-grid');
     el.innerHTML = gridHTML(kind, C[kind] || []);
   });
+  document.querySelectorAll('select[data-service-options]').forEach(function(select){
+    var options = [{value:'', label:'Choose a workshop service'}].concat((C.services || []).map(function(service){ return {value:String(service.t || '').slice(0,120), label:String(service.t || 'Workshop service')}; })).concat([{value:'Other / not sure',label:'Other — discuss with workshop'}]);
+    select.replaceChildren();
+    options.forEach(function(item){ var option = document.createElement('option'); option.value = item.value; option.textContent = item.label; select.appendChild(option); });
+    var requested = new URLSearchParams(location.search).get('service');
+    if (requested && options.some(function(item){return item.value===requested;})) select.value=requested;
+  });
+  renderReviews();
   renderHeroShowcase();
   renderWorkshopScene();
+  renderRouteContent();
 }
 function renderWorkshopScene(){
   var points = Array.prototype.slice.call(document.querySelectorAll('[data-scene-point]'));
@@ -267,41 +364,100 @@ function toast(msg){
 function initDrawer(){
   var ov = document.getElementById('overlay'), dr = document.getElementById('drawer');
   if (!ov || !dr) return;
-  function open(){ ov.classList.add('show'); dr.classList.add('show'); document.body.style.overflow = 'hidden'; }
-  function close(){ ov.classList.remove('show'); dr.classList.remove('show'); document.body.style.overflow = ''; }
+  var trigger = null;
+  dr.inert = true;
+  function open(event){
+    trigger = event && event.currentTarget;
+    dr.inert = false;
+    ov.classList.add('show'); dr.classList.add('show'); dr.setAttribute('aria-hidden','false');
+    if (trigger) trigger.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+    var focusable = dr.querySelector('button, a[href]'); if (focusable) focusable.focus();
+  }
+  function close(){
+    ov.classList.remove('show'); dr.classList.remove('show'); dr.setAttribute('aria-hidden','true'); dr.inert = true;
+    if (trigger) { trigger.setAttribute('aria-expanded','false'); trigger.focus(); }
+    document.body.style.overflow = '';
+  }
   document.querySelectorAll('[data-open-drawer]').forEach(function(b){ b.addEventListener('click', open); });
   ov.addEventListener('click', close);
   document.querySelectorAll('.d-close').forEach(function(b){ b.addEventListener('click', close); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  dr.querySelectorAll('a[href]').forEach(function(a){ a.addEventListener('click', close); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && dr.classList.contains('show')) { close(); return; }
+    if (e.key !== 'Tab' || !dr.classList.contains('show')) return;
+    var items = Array.prototype.slice.call(dr.querySelectorAll('button:not([disabled]),a[href]')).filter(function(el){ return el.offsetParent !== null; });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 }
 
 /* forms */
 function bindForms(){
   document.querySelectorAll('form[data-form]').forEach(function(f){
+    var dateField = f.querySelector('input[type="date"]');
+    if (dateField) { var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset()); dateField.min = today.toISOString().slice(0,10); }
     f.addEventListener('submit', async function(ev){
       ev.preventDefault();
       var d = {};
       new FormData(f).forEach(function(v, k){ d[k] = String(v).trim(); });
-      if (!d.name || !d.phone) { toast('Name & phone required'); return; }
+      var status = f.querySelector('.form-status');
+      var submit = f.querySelector('[type="submit"]');
+      function report(message, isError){
+        if (status) { status.textContent = message; status.classList.toggle('is-error', !!isError); }
+        else toast(message);
+      }
+      if (!d.name || d.name.length < 2 || !d.phone || d.phone.length < 7) { report('Please enter your name and a valid phone number.', true); return; }
+      if (f.getAttribute('data-form') === 'contact' && !d.message) { report('Please enter a message.', true); return; }
       var db = initSupabaseClient();
-      if (!db) { toast('Database is loading — please try again'); return; }
+      if (!db) { report('The request service is unavailable. Please call the workshop.', true); return; }
       var payload, table;
       if (f.getAttribute('data-form') === 'booking') {
         table = 'site_bookings';
-        payload = { customer_name:d.name, phone:d.phone, package_name:d.service || 'Workshop appointment', preferred_date:d.date || null, preferred_time:null, notes:[d.car ? 'Car: '+d.car : '', d.notes || ''].filter(Boolean).join(' — ') || null, status:'new' };
+        payload = { customer_name:d.name.slice(0,120), phone:d.phone.slice(0,32), package_name:(d.service || 'Workshop appointment').slice(0,120), preferred_date:d.date || null, preferred_time:d.time || null, notes:[d.car ? 'Vehicle: '+d.car.slice(0,120) : '', d.notes || ''].filter(Boolean).join(' — ').slice(0,2000) || null, status:'new' };
       } else {
         table = 'site_messages';
-        payload = { customer_name:d.name, phone:d.phone || null, email:d.email || null, subject:null, message:d.message || '', status:'new' };
+        payload = { customer_name:d.name.slice(0,120), phone:d.phone ? d.phone.slice(0,32) : null, email:d.email ? d.email.slice(0,254) : null, subject:null, message:(d.message || '').slice(0,5000), status:'new' };
       }
-      var result = await db.from(table).insert(payload);
-      if (result.error) { console.error(result.error); toast('Could not send — please call the workshop'); return; }
-      toast(f.getAttribute('data-form') === 'booking' ? 'Booking received — we will call to confirm' : 'Message sent — thank you');
-      f.reset();
+      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; submit.textContent = 'SENDING…'; }
+      report('Sending your request…', false);
+      try {
+        var result = await db.from(table).insert(payload);
+        if (result.error) { console.error('Form submission failed:', result.error.message); report('Could not send. Please call the workshop instead.', true); return; }
+        report(f.getAttribute('data-form') === 'booking' ? 'Request received. The workshop will contact you to confirm a time.' : 'Message sent. Thank you for contacting the workshop.', false);
+        f.reset();
+      } catch(error) { console.error('Form submission failed:', error); report('Connection issue. Please call the workshop instead.', true); }
+      finally { if (submit) { submit.disabled = false; submit.textContent = submit.dataset.originalText || 'Submit'; } }
     });
   });
 }
 
+function initPremiumPointer(){
+  if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  var cursor = document.createElement('div');
+  cursor.className = 'premium-cursor';
+  cursor.setAttribute('aria-hidden','true');
+  cursor.innerHTML = '<span></span>';
+  document.body.appendChild(cursor);
+  var x = -100, y = -100, tx = x, ty = y, raf = 0;
+  function frame(){
+    x += (tx - x) * .24; y += (ty - y) * .24;
+    cursor.style.transform = 'translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+    raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('pointermove', function(event){ tx = event.clientX; ty = event.clientY; cursor.classList.add('is-visible'); }, {passive:true});
+  document.addEventListener('pointerdown', function(){ cursor.classList.add('is-pressed'); });
+  document.addEventListener('pointerup', function(){ cursor.classList.remove('is-pressed'); });
+  document.addEventListener('pointerover', function(event){ cursor.classList.toggle('is-over-link', !!event.target.closest('a,button,[role="button"]')); });
+  document.addEventListener('pointerleave', function(){ cursor.classList.remove('is-visible'); });
+  frame();
+  window.addEventListener('pagehide', function(){ cancelAnimationFrame(raf); cursor.remove(); }, {once:true});
+}
+
 document.addEventListener('DOMContentLoaded', function(){
+  initPremiumPointer();
   loadContent();
   window.SA_READY = (async function(){
     initSupabaseClient();

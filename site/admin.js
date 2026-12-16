@@ -1,5 +1,18 @@
 /* ===== Shehzad Auto — Admin Panel (full store control) ===== */
 var SA_ADMIN_USER = null;
+var FIELD_GROUPS = [
+  {name:'Brand & Homepage',fields:[['brand_top','Brand name','text'],['brand_sub','Brand subtitle','text'],['nav_btn','Navigation button','text'],['hero_l1','Hero title line 1','text'],['hero_l2','Hero title line 2','text'],['hero_l3','Hero title line 3','text'],['hero_eyebrow','Hero eyebrow','text'],['hero_cta_services','Hero services button','text'],['hero_cta_contact','Hero contact button','text'],['hero_scene_label','3D scene label','text'],['hero_scene_hint','3D interaction hint','text'],['hero_scene_foot','3D scene footer','text'],['hero_scroll_hint','Scroll hint','text'],['h_services_sub','Services introduction','ta'],['sub_about','About introduction','ta'],['h_machinery_sub','Technology introduction','ta']]},
+  {name:'Homepage — Section Copy',fields:[['marquee_text','Marquee content','text'],['intro_title','Intro heading','text'],['intro_emphasis','Intro emphasized line','text'],['intro_link','Intro link label','text'],['services_title','Services heading','text'],['services_emphasis','Services emphasized line','text'],['services_link','Services link label','text'],['engine_title','Engine heading','text'],['engine_emphasis','Engine emphasized line','text'],['engine_intro','Engine visualization note (keep generic/non-vehicle-specific)','ta'],['technology_title','Technology heading','text'],['technology_emphasis','Technology emphasized line','text'],['technology_feature_title','Technology feature title','text'],['technology_feature_emphasis','Technology feature emphasis','text'],['technology_feature_copy','Technology feature copy','ta'],['technology_link','Technology link label','text'],['story_label','Process story section label','text'],['story_hint','Process story scroll hint','text'],['story1_title','Story panel 1 title','text'],['story1_emphasis','Story panel 1 emphasis','text'],['story1_copy','Story panel 1 copy','ta'],['story2_title','Story panel 2 title','text'],['story2_emphasis','Story panel 2 emphasis','text'],['story2_copy','Story panel 2 copy','ta'],['story3_title','Story panel 3 title','text'],['story3_emphasis','Story panel 3 emphasis','text'],['story3_copy','Story panel 3 copy','ta'],['story4_title','Story panel 4 title','text'],['story4_emphasis','Story panel 4 emphasis','text'],['story4_copy','Story panel 4 copy','ta'],['story5_title','Story panel 5 title','text'],['story5_emphasis','Story panel 5 emphasis','text'],['story5_copy','Story panel 5 copy','ta'],['gallery_title','Gallery heading','text'],['gallery_emphasis','Gallery emphasized line','text'],['gallery_link','Gallery link label','text'],['gallery_disclaimer','Gallery authenticity note','ta'],['proof_title','Why-us heading','text'],['proof_emphasis','Why-us emphasized line','text'],['proof_copy','Why-us explanation','ta'],['proof_link','Why-us link label','text'],['proof1_title','Proof pillar 1 title','text'],['proof1_copy','Proof pillar 1 copy','ta'],['proof2_title','Proof pillar 2 title','text'],['proof2_copy','Proof pillar 2 copy','ta'],['proof3_title','Proof pillar 3 title','text'],['proof3_copy','Proof pillar 3 copy','ta'],['reviews_title','Reviews heading','text'],['reviews_emphasis','Reviews emphasized line','text'],['reviews_link','Reviews page link label','text'],['cta_title','Final CTA heading','text'],['cta_emphasis','Final CTA emphasized line','text'],['cta_copy','Final CTA copy','ta'],['cta_button','Final CTA booking button','text'],['cta_contact','Final CTA contact link','text']]},
+
+  {name:'Contact & Location',fields:[['m1_phone','Primary phone','text'],['m2_phone','Secondary phone','text'],['m1_wa','Primary WhatsApp number (international digits)','text'],['m2_wa','Secondary WhatsApp number (international digits)','text'],['c_email','Email','text'],['c_addr','Workshop address','ta'],['c_hours','Opening hours','ta'],['c_amen','Workshop amenities/visit notes','ta'],['map_link','Google Maps pin URL','text'],['loc_sub','Location helper text','ta'],['loc_btn','Map button label','text'],['visit_title','Location section title','text'],['foot_tagline','Footer tagline','text'],['fb_link','Facebook URL','text'],['ig_link','Instagram URL','text'],['yt_link','YouTube URL','text'],['tt_link','TikTok URL','text']]},
+  {name:'Packages & Pricing',fields:[['h_packages','Package heading','text'],['h_packages_red','Package subtitle','text'],['sub_packages','Package introduction','ta'],['pkg1_t','Package 1 title','text'],['pkg1_price','Package 1 price','text'],['pkg1_per','Package 1 unit label','text'],['pkg1_f','Package 1 inclusions (one per line)','ta'],['pkg2_t','Package 2 title','text'],['pkg2_price','Package 2 price','text'],['pkg2_per','Package 2 unit label','text'],['pkg2_f','Package 2 inclusions (one per line)','ta'],['pkg3_t','Package 3 title','text'],['pkg3_price','Package 3 price','text'],['pkg3_per','Package 3 unit label','text'],['pkg3_f','Package 3 inclusions (one per line)','ta']]},
+  {name:'About & Legal Notices',fields:[['m1_name','Lead technician name','text'],['m1_role','Lead technician role','text'],['m1_bio','Lead technician bio','ta'],['m2_name','Second technician name','text'],['m2_role','Second technician role','text'],['m2_bio','Second technician bio','ta'],['sub_contact','Contact introduction','ta'],['privacy_notice','Privacy notice draft (plain text)','ta'],['terms_notice','Terms notice draft (plain text)','ta']]}
+];
+var IMAGE_FIELDS = [['hero_image','Homepage / hero image'],['m1_image','Technician image 1'],['m2_image','Technician image 2']];
+var SVC_ICONS = {cpu:'Computer',scan:'Scanner',wrench:'Wrench',fuel:'Fuel',drop:'Cleaning',piston:'Engine'};
+function esc(value){return String(value==null?'':value).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
+function val(key){return C && Object.prototype.hasOwnProperty.call(C,key) ? C[key] : '';}
+function safeMediaRef(value){var text=String(value||'').trim();if(text.charAt(0)==='/'&&text.charAt(1)!=='/')return text;try{var url=new URL(text);return (url.protocol==='https:'||url.protocol==='http:')?url.href:'';}catch(e){return '';}}
 function who(){ return SA_ADMIN_USER ? (SA_ADMIN_USER.email || 'Admin') : ''; }
 function saveArr(key){ if (saveContent({ [key]: C[key] })) toast('Saved'); }
 
@@ -39,7 +52,7 @@ function renderApp(){
   document.getElementById('app-view').style.display = 'flex';
   document.getElementById('a-who').textContent = who();
   document.querySelectorAll('.a-tab').forEach(function(t){ t.addEventListener('click', function(){ setTab(t.getAttribute('data-tab')); }); });
-  renderSvcMgr(); renderStepMgr(); renderGalMgr();
+  renderSvcMgr(); renderStepMgr(); renderGalMgr(); renderReviewMgr();
   setTab('dash');
 }
 function setTab(name){
@@ -80,7 +93,7 @@ function buildContentEditor(){
       var k = f[0], lab = f[1], type = f[2];
       html += '<div class="field '+(type==='ta'?'full':'')+'"><label>'+lab+'</label>';
       if (type === 'ta') html += '<textarea data-key="'+k+'" rows="3">'+esc(val(k))+'</textarea>';
-      else html += '<input data-key="'+k+'" value="'+esc(val(k))+'">';
+      else html += '<input type="'+(k==='map_link'?'url':k==='c_email'?'email':'text')+'" data-key="'+k+'" value="'+esc(val(k))+'">';
       html += '</div>';
     });
     html += '</div></div>';
@@ -88,8 +101,13 @@ function buildContentEditor(){
   host.innerHTML = html;
   host.querySelectorAll('[data-key]').forEach(function(el){
     el.addEventListener('change', function(){
-      saveContent({ [el.getAttribute('data-key')]: el.value });
-      toast('Saved: ' + el.getAttribute('data-key'));
+      var key=el.getAttribute('data-key'), value=el.value.trim();
+      if(key==='map_link'){
+        try { var parsed=new URL(value); if(parsed.protocol!=='https:'&&parsed.protocol!=='http:') throw new Error('scheme'); }
+        catch(e){ toast('Enter a valid http or https map URL'); el.value=val(key); return; }
+      }
+      saveContent({ [key]: value });
+      toast('Saved: ' + key);
     });
   });
 }
@@ -107,7 +125,8 @@ function renderSvcMgr(){
   arr.forEach(function(it, i){
     html += '<div class="m-item">'
       + '<div class="form-grid"><div class="field"><label>Service '+(i+1)+' — Title</label><input data-svct="'+i+'" value="'+esc(it.t)+'"></div>'
-      + '<div class="field"><label>Icon</label><select data-svci="'+i+'">'+iconOptions(it.ic||'cpu')+'</select></div></div>'
+      + '<div class="field"><label>Icon</label><select data-svci="'+i+'">'+iconOptions(it.ic||'cpu')+'</select></div>'
+      + '<div class="field"><label>Stable route key</label><input value="'+esc(serviceSlug(it,i))+'" readonly aria-readonly="true"><small>Existing detail-page IDs stay fixed. New services link to the booking form.</small></div></div>'
       + '<div class="field" style="margin-top:10px"><label>Service '+(i+1)+' — Points (one per line, max 3)</label><textarea data-svcp="'+i+'" rows="3">'+esc(it.p)+'</textarea></div>'
       + '<div class="field" style="margin-top:10px"><label></label><button class="a-del" data-rmsvc="'+i+'">Delete Service '+(i+1)+'</button></div>'
       + '</div>';
@@ -115,13 +134,13 @@ function renderSvcMgr(){
   html += '<button class="btn btn-ghost" id="add-svc" style="margin-top:8px">+ Add New Service</button></div>';
   host.innerHTML = html;
   host.querySelectorAll('[data-svct]').forEach(function(inp){
-    inp.addEventListener('change', function(){ C.services[+inp.getAttribute('data-svct')].t = inp.value; saveArr('services'); });
+    inp.addEventListener('change', function(){ var i=+inp.getAttribute('data-svct'),item=C.services[i];if(!item.slug)item.slug=serviceSlug(item,i);item.t=inp.value.trim();saveArr('services');renderSvcMgr(); });
   });
   host.querySelectorAll('[data-svcp]').forEach(function(inp){
-    inp.addEventListener('change', function(){ C.services[+inp.getAttribute('data-svcp')].p = inp.value; saveArr('services'); });
+    inp.addEventListener('change', function(){ var i=+inp.getAttribute('data-svcp'),item=C.services[i];if(!item.slug)item.slug=serviceSlug(item,i);item.p=inp.value;saveArr('services'); });
   });
   host.querySelectorAll('[data-svci]').forEach(function(sel){
-    sel.addEventListener('change', function(){ C.services[+sel.getAttribute('data-svci')].ic = sel.value; saveArr('services'); });
+    sel.addEventListener('change', function(){ var i=+sel.getAttribute('data-svci'),item=C.services[i];if(!item.slug)item.slug=serviceSlug(item,i);item.ic=sel.value;saveArr('services'); });
   });
   host.querySelectorAll('[data-rmsvc]').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -170,6 +189,22 @@ function renderStepMgr(){
   });
 }
 
+function renderReviewMgr(){
+  var host=document.getElementById('review-mgr'); if(!host)return;
+  var arr=Array.isArray(C.reviews)?C.reviews:[];
+  var html='<div class="a-card"><h3>Verified Reviews — Add / Edit / Remove</h3><p class="cd">Publish only real wording with a public source URL. Never add invented names, quotes or ratings.</p>';
+  arr.forEach(function(item,i){
+    item=item||{};
+    html+='<div class="m-item"><div class="form-grid"><div class="field"><label>Reviewer name as shown by source</label><input data-rname="'+i+'" value="'+esc(item.name||'')+'"></div><div class="field"><label>Public source URL</label><input type="url" data-rurl="'+i+'" value="'+esc(item.source_url||'')+'"></div><div class="field full"><label>Exact review wording</label><textarea data-rquote="'+i+'" rows="3">'+esc(item.quote||'')+'</textarea></div><div class="full"><button type="button" class="a-del" data-rmreview="'+i+'">Remove review</button></div></div></div>';
+  });
+  html+='<button type="button" class="btn btn-ghost" id="add-review">+ Add Verified Review</button></div>';
+  host.innerHTML=html;
+  function bind(attr,key){host.querySelectorAll('['+attr+']').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute(attr),value=el.value.trim();if(key==='source_url'&&value){try{var u=new URL(value);if(u.protocol!=='https:'&&u.protocol!=='http:')throw new Error('url');}catch(e){toast('Review source must be a valid http or https URL');el.value=arr[i][key]||'';return;}}arr[i][key]=value;C.reviews=arr;saveArr('reviews');});});}
+  bind('data-rname','name');bind('data-rquote','quote');bind('data-rurl','source_url');
+  host.querySelectorAll('[data-rmreview]').forEach(function(btn){btn.addEventListener('click',function(){var i=+btn.getAttribute('data-rmreview');if(!confirm('Remove this review from the website?'))return;arr.splice(i,1);C.reviews=arr;saveArr('reviews');renderReviewMgr();});});
+  document.getElementById('add-review').addEventListener('click',function(){arr.push({name:'',quote:'',source_url:''});C.reviews=arr;saveArr('reviews');renderReviewMgr();});
+}
+
 async function uploadMedia(file){
   var db=initSupabaseClient();
   if(!db){toast('Image storage is unavailable');return null;}
@@ -186,7 +221,7 @@ function buildImages(){
   var html = '';
   IMAGE_FIELDS.forEach(function(f){
     html += '<div class="img-row" data-k="'+f[0]+'">'
-      + '<img class="thumb" src="'+(val(f[0])||'')+'">'
+      + '<img class="thumb" src="'+esc(safeMediaRef(val(f[0])))+'" alt="'+esc(f[1])+'">'
       + '<div class="meta"><b>'+esc(f[1])+'</b><input placeholder="Paste image link (https://…) or upload below" data-url="'+f[0]+'"></div>'
       + '<label class="up">Upload<input type="file" accept="image/*" data-file="'+f[0]+'" hidden></label>'
       + '</div>';
@@ -195,8 +230,9 @@ function buildImages(){
   host.querySelectorAll('input[data-url]').forEach(function(inp){
     inp.addEventListener('change', function(){
       var k = inp.getAttribute('data-url');
-      if (!inp.value.trim()) return;
-      if (saveContent({ [k]: inp.value.trim() })) { var row=inp.closest('.img-row'); if(row)row.querySelector('.thumb').src=inp.value.trim(); toast('Image updated'); }
+      var url=safeMediaRef(inp.value);
+      if (!url) { toast('Use a same-site image path or http/https image URL'); inp.value=val(k); return; }
+      if (saveContent({ [k]: url })) { var row=inp.closest('.img-row'); if(row)row.querySelector('.thumb').src=url; toast('Image updated'); }
     });
   });
   host.querySelectorAll('input[data-file]').forEach(function(inp){
@@ -216,7 +252,7 @@ function renderGalMgr(){
   var html = '<div class="a-card"><h3>Gallery Photos — Add / Remove</h3><div class="cd">Photos shown on the Gallery page (and About).</div>'
     + '<div class="gal-grid">';
   arr.forEach(function(src, i){
-    html += '<div class="gal-item"><img src="'+src+'"><button class="a-del" data-rmgal="'+i+'">Remove</button></div>';
+    html += '<div class="gal-item"><img src="'+esc(src)+'" alt="Workshop gallery image"><input aria-label="Edit image URL '+(i+1)+'" data-edgal="'+i+'" value="'+esc(src)+'"><div><button type="button" class="a-del" data-upgal="'+i+'">Move up</button> <button type="button" class="a-del" data-dngal="'+i+'">Move down</button> <button type="button" class="a-del" data-rmgal="'+i+'">Remove</button></div></div>';
   });
   html += '</div>'
     + '<div class="form-grid" style="margin-top:18px">'
@@ -225,6 +261,8 @@ function renderGalMgr(){
     + '<div class="full"><button class="btn btn-ghost" id="gal-add">Add Photo by Link</button></div>'
     + '</div></div>';
   host.innerHTML = html;
+  host.querySelectorAll('[data-edgal]').forEach(function(inp){inp.addEventListener('change',function(){var i=+inp.getAttribute('data-edgal'),value=safeMediaRef(inp.value);if(!value){toast('Use a same-site image path or http/https image URL');inp.value=arr[i];return;}arr[i]=value;C.gallery=arr;saveArr('gallery');renderGalMgr();});});
+  host.querySelectorAll('[data-upgal],[data-dngal]').forEach(function(btn){btn.addEventListener('click',function(){var i=+(btn.getAttribute('data-upgal')||btn.getAttribute('data-dngal')),delta=btn.hasAttribute('data-upgal')?-1:1,j=i+delta;if(j<0||j>=arr.length)return;var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;C.gallery=arr;saveArr('gallery');renderGalMgr();});});
   host.querySelectorAll('[data-rmgal]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var i = +btn.getAttribute('data-rmgal');
@@ -232,8 +270,8 @@ function renderGalMgr(){
     });
   });
   document.getElementById('gal-add').addEventListener('click', function(){
-    var v = document.getElementById('gal-url').value.trim();
-    if (!v) { toast('Paste a photo link first'); return; }
+    var v = safeMediaRef(document.getElementById('gal-url').value);
+    if (!v) { toast('Enter a same-site image path or http/https photo URL'); return; }
     C.gallery.push(v); saveArr('gallery'); renderGalMgr();
   });
   document.getElementById('gal-file').addEventListener('change', function(){

@@ -1,44 +1,58 @@
 # Shehzad Auto Tuning Workshop
 
-Static multi-page workshop website with Supabase-backed CMS, bookings, messages, image storage, and an authenticated admin panel.
+Static multi-page business site built by a Python standard-library generator and progressive browser JavaScript. The 3D scenes use a locally vendored Three.js module and original procedural geometry; there is no third-party vehicle model.
 
-## Build
-
-The generated HTML pages are already in the repository root. To rebuild them after editing source:
+## Build and test
 
 ```bash
-python -m pip install -r requirements.txt
 python build.py
+python -m unittest discover -s tests -v
+node --check site/common.js
+node --check site/admin.js
+node --check site/experience.js
 ```
 
-The output pages are self-contained except for the Supabase JavaScript SDK, which is loaded from jsDelivr in a visitor's browser.
+`build.py` emits the existing `.html` documents plus extensionless route directories for the requested public pages, service details and workshop-media details. Serve the repository root as the static document root for local verification:
+
+```bash
+python -m http.server 8000
+```
+
+The root Python build has no third-party dependency. `requirements.txt` remains for conventional setup and documents that fact.
+
+## Current architecture
+
+- `build.py`: static HTML, metadata, route output, navigation, booking/contact/FAQ/legal page markup.
+- `site/style.css`: shared responsive design system and motion/accessibility rules.
+- `site/common.js`: CMS rendering, locally vendored Supabase SDK integration, drawer, route data binding, and source-linked review rendering.
+- `site/admin.js`: secure staff sign-in; edit homepage section copy, package pricing, contact/location/legal-draft fields; add/edit/remove services, process steps, verified-source reviews and gallery media; manage booking/message inbox. Content stays in the existing Supabase `site_content` JSON; no schema migration.
+- `site/experience.js`: lazy Three.js import; interactive custom car and generic engine visualization; scroll story, reveal, marquee support and image dialog.
+- `site/vendor/three.module.min.js` and its `three.core.min.js` dependency: Three.js 0.180.0, licensed MIT.
+- `site/vendor/supabase.umd.js`: locally hosted `@supabase/supabase-js` 2.120.1 UMD bundle, licensed MIT. Both vendors' adjacent license files and `ASSET_MANIFEST.md` contain provenance.
+- `supabase/migrations/`: existing workshop database and media-storage migrations. No database schema or production data was changed by this work.
+
+## Routes
+
+- `/`, `/about/`, `/services/`, `/services/<service-slug>/`
+- `/technology/`, `/projects/`, `/projects/<workshop-media-slug>/`, `/reviews/`
+- `/contact/`, `/book/`, `/faq/`, `/privacy/`, `/terms/`
+- Existing paths (`about.html`, `machinery.html`, `packages.html`, `gallery.html`, `contact.html`, `admin.html`) remain for compatibility.
+
+The review and project pages are deliberately transparent: there are no verified customer reviews or individual job records currently wired into the repository. Workshop images are not labeled as actual customer case studies.
 
 ## Supabase
 
-The Supabase project is `shehzad-auto-tuning` (`ofbqnflccqqaskryytct`, Mumbai region). The browser uses only the project's **publishable** key; never put a `service_role` or `sb_secret_...` key in frontend code.
+The current website uses the existing Supabase browser SDK and published key with existing RLS policies. Public forms write only to existing `site_bookings` and `site_messages` tables. The booking `preferred_time` field is now wired to the existing `preferred_time` column; vehicle details remain in the existing `notes` field to avoid a schema change. Admin role verification and the existing content table remain unchanged; the admin editor now manages the website content stored in the existing content JSON. Never put a service-role key or other secret in browser code.
 
-Migrations are stored in `supabase/migrations/`:
+Use the Supabase Dashboard and existing migrations to manage the service. This project does not add a table or mutate live customer data.
 
-- `20260918_initial_workshop_schema.sql` — site content, bookings, messages, admin roles, and RLS.
-- `20260918_workshop_media_storage.sql` — public-read image bucket with admin-only writes.
+## Asset rights and limitations
 
-Public signups are disabled. To provision the first admin safely:
+See `ASSET_MANIFEST.md`. The owner/source/license provenance of the legacy JPEGs and logo is not available in the repository. The supplied visual reference guided layout only; its Tesla branding, car imagery, and product catalog were not copied. Do not publish claims about customer work or reviews without verification.
 
-1. In Supabase Dashboard → Authentication → Users, create the owner's user with a strong password.
-2. In SQL Editor, run the following after replacing the email with that account's email:
+## Accessibility and runtime notes
 
-```sql
-insert into public.site_admin_roles (user_id, role)
-select id, 'admin'
-from auth.users
-where lower(email) = lower('REPLACE_WITH_ADMIN_EMAIL')
-on conflict (user_id) do update set role = 'admin';
-```
-
-3. Sign in at `/admin.html` using that email and password. Staff accounts must be created in Supabase Auth and explicitly added to `site_admin_roles`; no passwords are stored in the website.
-
-The website sends booking and contact form submissions to Supabase. The admin reads and manages those records after role verification. The client-side key is public by design; RLS is the security boundary.
-
-## Deployment
-
-The Vercel project `shehzad-auto-tuning-workshop` is linked to the GitHub repository `fk-builds/Shehzad-Auto-Tuning-Workshop-` on branch `main`. Once the project files are committed to that repository, Vercel can deploy the site automatically. Do not commit database passwords, private tokens, or Supabase secret/service-role keys.
+- The car/engine scenes require WebGL; when WebGL or the local module is unavailable, the scene hides and the business information remains readable.
+- Canvas supports pointer drag, wheel zoom and keyboard arrows / plus / minus. Engine system buttons also select parts.
+- Animations honor `prefers-reduced-motion`; mobile horizontal storytelling switches to touch scroll-snap.
+- JSDOM-based accessibility and mocked admin/form checks are run, but browser rendering remains outstanding: the sandbox cannot launch its npm-fetched Chromium because Linux `libnspr4`/`libnss3`/`libnssutil3` shared libraries are absent. Real-device responsiveness, WebGL visual acceptance, touch gestures and rendered contrast need a full browser environment. See `PROJECT_EXECUTION_CHECKLIST.md`.
