@@ -14,8 +14,15 @@
 - [x] Privacy Policy and Terms links retained outside main navigation.
 - [x] Existing admin content/gallery controls and Supabase configuration retained; no live database writes or schema changes made.
 
+## Stability and installable web app follow-up
+- [x] Added a web app manifest, square 192/512 PNG and SVG icons, standalone display metadata, and an install prompt where supported.
+- [x] Added a service worker for same-origin static shell assets and an explicit offline page. It does not cache booking/contact POSTs, CMS data, or admin responses.
+- [x] Added safe-area-aware install affordance, visible keyboard focus, touch-sized form controls, overflow-safe layouts, and a mobile override for inline two-column location layouts.
+- [x] Added Vercel redirects from retired legacy URLs to their current routes to prevent stale pages/links from breaking.
+
 ## Verification state
-- [x] Fresh route/navigation and generated-output tests pass after architecture migration (`python -m unittest discover -s tests -v`, 3 tests). `python build.py`, `python -m py_compile build.py`, Node syntax checks and `git diff --check` also pass.
+- [x] Fresh route/navigation, PWA/offline contract, and generated-output tests pass (`python -m unittest discover -s tests -v`, 4 tests). `python build.py`, Python compilation, Node syntax checks, JSON validation, PNG dimension checks and `git diff --check` also pass.
+- [ ] Actual browser installability, offline behavior, visual/responsive checks across physical devices: not verified here (Chromium/shared libraries unavailable).
 - [ ] Browser responsive/accessibility/visual review: not verified (Chromium shared libraries unavailable in the prior environment).
 - [ ] Live Supabase request: not tested (no test write performed).
 - [ ] Public production deployment: not claimed or performed for this architecture change.

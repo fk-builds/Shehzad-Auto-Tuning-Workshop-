@@ -460,7 +460,28 @@ function initPremiumPointer(){
   window.addEventListener('pagehide', function(){ cancelAnimationFrame(raf); cursor.remove(); }, {once:true});
 }
 
+function initPWA(){
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('/service-worker.js', {scope:'/'}).catch(function(error){ console.warn('Offline shell registration unavailable:', error); });
+  }
+  var installPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(event){
+    event.preventDefault(); installPrompt = event;
+    if (document.querySelector('[data-pwa-install]')) return;
+    var button = document.createElement('button');
+    button.type = 'button'; button.className = 'pwa-install'; button.setAttribute('data-pwa-install','');
+    button.textContent = 'Install app'; button.setAttribute('aria-label','Install Shehzad Auto Tuning Workshop app');
+    button.addEventListener('click', async function(){
+      if (!installPrompt) return;
+      installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; button.remove();
+    });
+    document.body.appendChild(button);
+  });
+  window.addEventListener('appinstalled', function(){ var button=document.querySelector('[data-pwa-install]'); if(button)button.remove(); });
+}
+
 document.addEventListener('DOMContentLoaded', function(){
+  initPWA();
   initPremiumPointer();
   loadContent();
   window.SA_READY = (async function(){

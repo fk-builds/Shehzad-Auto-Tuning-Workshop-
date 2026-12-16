@@ -217,6 +217,12 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/style.css">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shehzad Auto">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="/site/icons/app-icon-192.png">
 <title>{title}</title>
 <link rel="icon" type="image/png" href="{LOGO}">
 <script type="application/ld+json">{schema}</script>
@@ -489,6 +495,8 @@ privacy_body = chrome('contact', f'''
 <main class="legal-copy container"><p data-bind-text="privacy_notice">Privacy notice is awaiting business review.</p><p>For a correction or deletion request, contact the workshop using the details on the <a href="/contact/">contact page</a>. This page is a plain-language website notice, not legal advice; verify the final policy with the business before relying on it as a formal legal document.</p></main>
 ''')
 
+legacy_work_body = chrome('work', '<main class="inner-experience-page container"><section class="detail-hero"><span class="section-number">PAGE MOVED</span><h1>See <em>Our Work.</em></h1><p>The former reviews route is no longer used. This site does not publish unverified testimonials.</p><a class="btn btn-blue" href="/work/">OPEN OUR WORK ↗</a></section></main>')
+
 terms_body = chrome('contact', f'''
 {page_hero('<span>Website</span>', 'h_contact_red', 'h_contact_red', 'Terms for using the workshop website and sending service requests.')}
 <main class="legal-copy container"><p data-bind-text="terms_notice">Website terms are awaiting business review.</p><p>This concise site notice should be reviewed by the business for local legal requirements before use as formal terms. Contact the workshop with questions via the <a href="/contact/">contact page</a>.</p></main>
@@ -503,6 +511,7 @@ pages = {
     'services/index.html': page('Vehicle Services | Shehzad Auto Tuning Workshop', 'services', services_body, route='/services/', description='Browse current computerized diagnostics, EFI and tuning services managed by the workshop.'),
     'technology/index.html': page('Diagnostic Technology | Shehzad Auto Tuning Workshop', 'technology', technology_body, route='/technology/', description='Workshop equipment and diagnostic process information.'),
     'work/index.html': page('Our Work | Shehzad Auto Tuning Workshop', 'work', projects_body, route='/work/', description='Browse workshop media, not asserted as verified customer projects.'),
+    'reviews/index.html': page('Our Work | Shehzad Auto Tuning Workshop', 'work', legacy_work_body, route='/work/', description='The former reviews route has moved to Our Work.'),
     'pricing/index.html': page('Pricing | Shehzad Auto Tuning Workshop', 'pricing', packages_body, route='/pricing/', description='Request current service pricing directly from the workshop.'),
     'contact/index.html': page('Contact Shehzad Auto Tuning Workshop | Karachi', 'contact', contact_body, route='/contact/', description='Contact the workshop by phone or send a message.'),
     'book-appointment/index.html': page('Book an Appointment | Shehzad Auto Tuning Workshop', 'contact', book_body, route='/book-appointment', description='Request an appointment. The workshop will contact you to confirm availability.'),

@@ -24,6 +24,22 @@ class GeneratedWebsiteTests(unittest.TestCase):
             self.assertIn(field, booking)
         self.assertIn('not confirm an appointment', booking)
 
+    def test_pwa_shell_and_device_fallbacks(self):
+        import json
+        manifest = json.loads((ROOT / "manifest.webmanifest").read_text())
+        self.assertEqual(manifest["display"], "standalone")
+        self.assertTrue((ROOT / "service-worker.js").is_file())
+        worker = (ROOT / "service-worker.js").read_text()
+        self.assertIn("request.method !== 'GET'", worker)
+        self.assertIn("offline.html", worker)
+        css = (ROOT / "site/style.css").read_text()
+        self.assertIn("@media(max-width:760px)", css)
+        self.assertIn("grid-template-columns:minmax(0,1fr)!important", css)
+        for route in ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html"]:
+            self.assertIn('rel="manifest" href="/manifest.webmanifest"', (ROOT / route).read_text())
+        redirects = json.loads((ROOT / "vercel.json").read_text())["redirects"]
+        self.assertTrue(any(item["source"] == "/packages/" and item["destination"] == "/pricing/" for item in redirects))
+
     def test_confirmed_services_and_engine_disclaimer(self):
         common = (ROOT / "site/common.js").read_text()
         for service in ["Computerized Vehicle Diagnostics", "Engine Tune-Up", "Fuel Injector Cleaning", "Spark Plug Cleaning/Inspection", "Throttle Body Cleaning", "Silencer Cleaning"]:
