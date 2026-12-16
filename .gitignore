@@ -5,3 +5,6 @@ __pycache__/
 !.env.example
 .vercel/
 .DS_Store
+
+# Separate pinned reference checkout; do not include it in the workshop deployment.
+veyra-interactive-car/
