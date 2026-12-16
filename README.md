@@ -26,7 +26,8 @@ The root Python build has no third-party dependency. `requirements.txt` remains 
 - `site/style.css`: shared responsive design system and motion/accessibility rules.
 - `site/common.js`: CMS rendering, locally vendored Supabase SDK integration, drawer, route data binding, and source-linked review rendering.
 - `site/admin.js`: secure staff sign-in; edit homepage section copy, package pricing, contact/location/legal-draft fields; add/edit/remove services, process steps, verified-source reviews and gallery media; manage booking/message inbox. Content stays in the existing Supabase `site_content` JSON; no schema migration.
-- `site/experience.js`: lazy Three.js import; interactive custom car and generic engine visualization; scroll story, reveal, marquee support and image dialog.
+- `site/experience.js`: lazy Three.js import; interactive original parametric inline-four engine assembly with coherent subsystem explosion, piston/crank/valve cycle, component isolation, generic scanner, throttle airflow and injector-cleaning concept; scroll story, reveal, marquee support and image dialog. Engine content is educational, not vehicle-specific CAD or live diagnostics.
+- `site/vendor/gsap.min.js` and `ScrollTrigger.min.js`: locally vendored GSAP 3.15.1 and ScrollTrigger, used for scroll-scrubbed engine assembly (native scroll fallback and reduced-motion support remain available). See `site/vendor/GSAP-LICENSE.txt`.
 - `site/vendor/three.module.min.js` and its `three.core.min.js` dependency: Three.js 0.180.0, licensed MIT.
 - `site/vendor/supabase.umd.js`: locally hosted `@supabase/supabase-js` 2.120.1 UMD bundle, licensed MIT. Both vendors' adjacent license files and `ASSET_MANIFEST.md` contain provenance.
 - `supabase/migrations/`: existing workshop database and media-storage migrations. No database schema or production data was changed by this work.
@@ -53,6 +54,6 @@ See `ASSET_MANIFEST.md`. The owner/source/license provenance of the legacy JPEGs
 ## Accessibility and runtime notes
 
 - The car/engine scenes require WebGL; when WebGL or the local module is unavailable, the scene hides and the business information remains readable.
-- Canvas supports pointer drag, wheel zoom and keyboard arrows / plus / minus. Engine system buttons also select parts.
+- Canvas supports drag-to-orbit, keyboard camera controls and wheel zoom; engine wheel zoom uses Ctrl+scroll so regular scroll can scrub the timeline. Mobile has on-screen zoom controls. Component buttons isolate technical 3D geometry.
 - Animations honor `prefers-reduced-motion`; mobile horizontal storytelling switches to touch scroll-snap.
-- JSDOM-based accessibility and mocked admin/form checks are run, but browser rendering remains outstanding: the sandbox cannot launch its npm-fetched Chromium because Linux `libnspr4`/`libnss3`/`libnssutil3` shared libraries are absent. Real-device responsiveness, WebGL visual acceptance, touch gestures and rendered contrast need a full browser environment. See `PROJECT_EXECUTION_CHECKLIST.md`.
+- Run `node tests/test_engine_assembly.mjs` to instantiate the 3D model and assert component groups/linkages. JSDOM-based accessibility and mocked admin/form checks are run, but browser rendering remains outstanding: the sandbox cannot launch its npm-fetched Chromium because Linux `libnspr4`/`libnss3`/`libnssutil3` shared libraries are absent. Real-device responsiveness, WebGL visual acceptance, touch gestures and rendered contrast need a full browser environment. See `PROJECT_EXECUTION_CHECKLIST.md`.

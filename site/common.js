@@ -92,7 +92,7 @@ var DEFAULT_CONTENT = {
   marquee_text: "PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳",
   intro_title: "MORE THAN A WORKSHOP.", intro_emphasis: "A COMMITMENT TO PRECISION.", intro_link: "OUR APPROACH",
   services_title: "ENGINEERED", services_emphasis: "AROUND YOUR CAR.", services_link: "ALL SERVICES",
-  engine_title: "THE SCIENCE", engine_emphasis: "OF THE DRIVE.", engine_intro: "Interact with this original, simplified mechanical visualization. It illustrates common engine-system components and is not a model of a specific vehicle configuration.",
+  engine_title: "THE SCIENCE", engine_emphasis: "OF THE DRIVE.", engine_intro: "Explore an original parametric inline-four 3D assembly with schematic proportions. It is educational, not vehicle-specific, not connected to a car, and does not display live diagnostic data.",
   technology_title: "MEASURE FIRST.", technology_emphasis: "THEN MAKE IT RIGHT.", technology_feature_title: "Clear findings.", technology_feature_emphasis: "Confident decisions.", technology_feature_copy: "Computerized diagnostics help identify reported faults and review live vehicle data before repair decisions are made.", technology_link: "EXPLORE TECHNOLOGY",
   story_label: "05 — HOW WE WORK", story_hint: "SCROLL TO MOVE",
   story1_title: "Start with", story1_emphasis: "the evidence.", story1_copy: "Begin with the concern you bring in and a diagnostic check before parts decisions.",
@@ -106,18 +106,15 @@ var DEFAULT_CONTENT = {
   reviews_title: "REAL WORDS.", reviews_emphasis: "NO MADE-UP REVIEWS.", reviews_link: "REVIEWS INFORMATION",
   cta_title: "YOUR VEHICLE.", cta_emphasis: "OUR PRECISION.", cta_copy: "Tell us what your vehicle needs. We’ll help you choose the next step.", cta_button: "BOOK AN APPOINTMENT", cta_contact: "CONTACT WORKSHOP",
   services: [
-    { t: "Computer Engine Tuning", p: "Better performance\nImproved fuel economy\nSmoother driving", ic: "cpu" },
-    { t: "OBD Diagnostics", p: "Error code reading\nLive data monitoring\nCheck engine light off", ic: "scan" },
-    { t: "EFI Repair", p: "Injector issues\nSensor problems\nFuel EFI system check", ic: "wrench" },
-    { t: "Fuel Average Boost", p: "Optimized fuel delivery\nBetter mileage\nMore power", ic: "fuel" },
-    { t: "Throttle/Injector Cleaning", p: "Clean injectors & throttle body\nSmooth idle\nStable performance", ic: "drop" },
-    { t: "Engine Missing Solutions", p: "Fix misfire issues\nBetter combustion\nPower restoration", ic: "piston" }
+    { t: "Engine Tune-Up", p: "Discuss the reported engine concern\nReview findings before work\nConfirm vehicle-specific scope", ic: "piston" },
+    { t: "Computerized Vehicle Diagnostics", p: "Read available fault information\nReview diagnostic data\nDiscuss findings with the workshop", ic: "scan" },
+    { t: "Throttle Body & Injector Cleaning", p: "Ask the workshop to confirm fitment\nCleaning method varies by vehicle\nNo performance outcome guaranteed", ic: "drop" }
   ],
   steps: [
-    { t: "Drive-in & OBD Scanner Check", d: "Master computer scans all control modules (ECU, TCU, ABS). DTC live fault codes, AFR fuel trims, and throttle voltages are read directly in your presence.", n: "Duration · 15–20 Mins" },
-    { t: "Ultrasonic Flow & Throttle Bath", d: "Injectors dismounted and subjected to digital ultrasonic fluid bath. Spray atomization and volumetric balance calibrated alongside electronic throttle body deep-scrub.", n: "ASNU Spray Bench Tested" },
-    { t: "Electronic Relearn & Calibration", d: "Target idle RPM adaptation, O2 sensor trims, TPS sensor angle relearn, and ignition advance recalibration executed via genuine Launch X431 diagnostics computer.", n: "OEM Sensor Match" },
-    { t: "Live Road Test & Handover", d: "Rigorous dynamic road validation with Shehzad or Asif Ustaad. Throttle responsiveness, zero hesitation or jerks confirmed, and a clean zero-fault report delivered.", n: "Zero Check Light Guaranteed" }
+    { t: "Understand the concern", d: "Share the vehicle details and symptoms. The workshop confirms which computerized diagnostic checks are appropriate before recommending work.", n: "Scope confirmed with workshop" },
+    { t: "Review findings", d: "Discuss available scan results and any proposed engine tune-up work. The recommended scope depends on the vehicle and reported concern.", n: "No assumed fault or repair" },
+    { t: "Confirm cleaning fitment", d: "Ask whether throttle body or injector cleaning suits the specific vehicle. The exact method is confirmed directly by the workshop; this site does not claim a proprietary process.", n: "Method varies by vehicle" },
+    { t: "Agree next steps", d: "Confirm price, availability and the work to be done with the workshop before authorizing service.", n: "Contact the workshop" }
   ],
   gallery: ["/imgs/car.jpg", "/imgs/hero.jpg", "/imgs/tech1.jpg", "/imgs/tech2.jpg"]
 };
@@ -147,13 +144,15 @@ var SERVICE_ICONS = {
   drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>',
   piston: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l3 4H6l3-4z"/><path d="M12 11v6M8 21h8M12 17v4"/></svg>'
 };
-var SERVICE_ROUTES = ['computer-engine-tuning','obd-diagnostics','efi-repair','fuel-average-boost','throttle-injector-cleaning','engine-missing-solutions'];
-var SERVICE_TITLE_SLUGS = {'Computer Engine Tuning':SERVICE_ROUTES[0],'OBD Diagnostics':SERVICE_ROUTES[1],'EFI Repair':SERVICE_ROUTES[2],'Fuel Average Boost':SERVICE_ROUTES[3],'Throttle/Injector Cleaning':SERVICE_ROUTES[4],'Engine Missing Solutions':SERVICE_ROUTES[5]};
+var SERVICE_ROUTES = ['computer-engine-tuning','obd-diagnostics','throttle-injector-cleaning'];
+var SERVICE_TITLE_SLUGS = {'Engine Tune-Up':SERVICE_ROUTES[0],'Computer Engine Tuning':SERVICE_ROUTES[0],'Computerized Vehicle Diagnostics':SERVICE_ROUTES[1],'OBD Diagnostics':SERVICE_ROUTES[1],'Throttle Body & Injector Cleaning':SERVICE_ROUTES[2],'Throttle/Injector Cleaning':SERVICE_ROUTES[2]};
+var APPROVED_SERVICE_TITLES = Object.keys(SERVICE_TITLE_SLUGS);
 function serviceSlug(item,index){var title=String(item&&item.t||'').trim();return item&&item.slug?String(item.slug).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,''):SERVICE_TITLE_SLUGS[title]||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'workshop-service-'+(index+1);}
 function escapeHTML(value){ return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function gridHTML(kind, arr){
   var out = '';
   if (kind === 'services') {
+    arr = arr.filter(function(item){return item && APPROVED_SERVICE_TITLES.indexOf(String(item.t||'').trim())!==-1;});
     for (var i = 0; i < arr.length; i++) {
       var name = escapeHTML(arr[i].t || 'Workshop service');
       var slug = serviceSlug(arr[i], i);

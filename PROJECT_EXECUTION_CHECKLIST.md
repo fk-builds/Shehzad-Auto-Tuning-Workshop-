@@ -32,10 +32,13 @@ Status values: **NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · BLOCKED*
 ## Phase 4 — Homepage (13 requested sections)
 - [x] 01 Immersive 3D hero, pointer/keyboard rotation, wheel zoom, scroll-driven camera/model, WebGL fallback — **IMPLEMENTED**, visual/interactions not browser-tested.
 - [x] 02 Two-track continuous marquee with pause-on-hover and reduced-motion support — **IMPLEMENTED**, loop not browser-tested.
-- [x] 03 Editorial introduction and image presentation — **IMPLEMENTED**, reveal motion browser test pending.
-- [x] 04 CMS-backed service list with detail links — **IMPLEMENTED**; cards use current services data.
-- [x] 05 Original interactive generic 3D engine system with click raycasting, component buttons, info panel, drag/zoom and keyboard — **IMPLEMENTED**; not a vehicle-specific engine, and visual interaction is not browser-tested.
-- [x] 06 Diagnostic technology/equipment story using existing workshop image/content — **IMPLEMENTED**; asset provenance remains unresolved.
+- [x] 03 Signature educational 3D engine experience — **IMPLEMENTED** as an original authored Three.js inline-four component assembly; no sourced third-party CAD model or vehicle fitment is claimed. Component groups use defined assembly-axis offsets, not random mesh separation.
+- [x] 04 Scroll-scrubbed eight-phase engine sequence using local GSAP ScrollTrigger; native scroll mapping for reduced-motion/unavailable GSAP, with engine reassembly as the scroll range ends.
+- [x] 05 Interactive component anatomy and isolated 3D displays — **IMPLEMENTED** for pistons, head, crankshaft/rods, valves/cams, spark plugs, injectors, throttle body, diagnostic scanner and cleaning concept; drag/orbit, zoom controls, part labels and inspection copy.
+- [x] 06 Engine working-cycle animation — **IMPLEMENTED** with slider-crank piston displacement, corresponding rod/crank movement and four-stroke phase labels; educational animation only.
+- [x] 07 Throttle butterfly airflow and injector-cleaning concept animations — **IMPLEMENTED**; explicitly illustrative and does not claim live scanner data or an exact proprietary cleaning method.
+- [x] 08 Workshop introduction and service list follow the engine sequence. Homepage and generated detail routes now advertise only engine tune-up, computerized diagnostics and throttle-body/injector cleaning; existing CMS service items outside these approved titles are not rendered.
+- [x] 09 Diagnostic technology/equipment story uses existing workshop media; asset provenance remains unresolved.
 - [x] 07 Pinned vertical-to-horizontal five-panel story with mobile horizontal snap fallback — **IMPLEMENTED** in native scroll code/CSS; clipping and touch behavior not browser-tested.
 - [x] 08 CMS media gallery with lightbox and media-detail routes — **IMPLEMENTED**. Images are explicitly not presented as verified customer cases.
 - [x] 09 Why-choose section without invented metrics — **IMPLEMENTED**. Existing unverified stat widget removed from the homepage.
@@ -45,12 +48,12 @@ Status values: **NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · BLOCKED*
 - [x] 13 Shared footer with navigation/contact/legal links — **IMPLEMENTED**.
 
 ## Phase 5 — 3D / motion
-- [x] WebGL Three.js car-like scene and generic engine scene — **IMPLEMENTED** with original, non-branded procedural geometry; no external model asset.
+- [x] WebGL Three.js car-like scene and authored parametric inline-four assembly — **IMPLEMENTED** with original mesh geometry; no external unlicensed model asset. Proportions are schematic and do not represent a specific engine.
 - [x] Lazy-load Three.js only on pages with 3D canvases, cap DPR, pause offscreen render loop — **IMPLEMENTED**.
 - [x] Pointer drag/orbit, zoom, keyboard controls and engine selection — **IMPLEMENTED**, not visually/browser-tested.
 - [x] Scroll reveal, marquee, progress indicator, native cross-page view transitions, magnetic CTAs — **IMPLEMENTED** (native navigation view-transition support is browser-dependent).
 - [x] Horizontal storytelling pinned on desktop / touch-scroll snap on mobile — **IMPLEMENTED**, browser verification pending.
-- [x] Component labels as projected hotspots and exploded-view toggle — **IMPLEMENTED**. Four camera-projected buttons track engine parts, selection syncs with the side controls, and the explode toggle fans components out; browser interaction/visual acceptance remains pending.
+- [x] Component labels as projected hotspots, component isolation, exploded-view toggle, reset, zoom, cycle, airflow and cleaning controls — **IMPLEMENTED**; browser visual acceptance remains pending.
 - [x] Subtle custom desktop cursor and text-mask hero reveal — **IMPLEMENTED** with reduced-motion and coarse-pointer guards; browser visual QA still pending.
 
 ## Phase 6 — Inner pages/routes

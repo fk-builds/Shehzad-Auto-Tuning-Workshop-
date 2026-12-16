@@ -23,20 +23,29 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("serviceSlug(arr[i], i)", common)
         self.assertIn('data-service-slug="{slug}"', build)
         self.assertIn("/book/?service=", common)
-        for slug in [
-            "computer-engine-tuning", "obd-diagnostics", "efi-repair",
-            "fuel-average-boost", "throttle-injector-cleaning", "engine-missing-solutions",
-        ]:
+        self.assertIn("APPROVED_SERVICE_TITLES", common)
+        self.assertIn('Engine Tune-Up', common)
+        self.assertIn('Computerized Vehicle Diagnostics', common)
+        self.assertNotIn('Fuel Average Boost', common)
+        for slug in ["computer-engine-tuning", "obd-diagnostics", "throttle-injector-cleaning"]:
             self.assertTrue((ROOT / "services" / slug / "index.html").is_file(), slug)
+        for slug in ["efi-repair", "fuel-average-boost", "engine-missing-solutions"]:
+            legacy = (ROOT / "services" / slug / "index.html").read_text()
+            self.assertIn("legacy page", legacy)
+            self.assertIn('href="/services/"', legacy)
         for i in range(1, 5):
             self.assertTrue((ROOT / "projects" / f"workshop-media-{i:02d}" / "index.html").is_file())
 
     def test_home_has_required_interaction_mount_points(self):
         html = (ROOT / "index.html").read_text()
+        self.assertLess(html.index('id="engine-lab"'), html.index('id="about-intro"'))
+        self.assertLess(html.index('id="about-intro"'), html.index('id="services"'))
         for marker in [
             'id="car-scene"', 'id="engine-scene"', 'class="marquee-track"',
             'class="horizontal-story"', 'data-grid="services"', 'data-grid="gallery"',
             'id="reviews"', 'id="location"', 'class="final-cta reveal-section"', 'data-engine-explode',
+            'data-engine-cycle', 'data-engine-reset', 'data-engine-airflow', 'data-engine-cleaning',
+            'data-sequence-step', 'data-part="spark-plugs"', 'data-part="injectors"',
         ]:
 
             with self.subTest(marker=marker):
@@ -47,6 +56,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
             "site/style.css", "site/common.js", "site/experience.js",
             "site/vendor/three.module.min.js", "site/vendor/three.core.min.js", "site/vendor/THREE-LICENSE.txt",
             "site/vendor/supabase.umd.js", "site/vendor/SUPABASE-LICENSE.txt",
+            "site/vendor/gsap.min.js", "site/vendor/ScrollTrigger.min.js", "site/vendor/GSAP-LICENSE.txt",
             "imgs/car.jpg", "imgs/hero.jpg", "imgs/tech1.jpg", "imgs/tech2.jpg", "logo2.png",
         ]:
             self.assertTrue((ROOT / asset).is_file(), asset)
@@ -54,6 +64,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('href="/site/style.css"', html)
         self.assertIn('src="/site/experience.js"', html)
         self.assertIn('src="/site/vendor/supabase.umd.js"', html)
+        self.assertIn('src="/site/vendor/gsap.min.js"', html)
+        self.assertIn('src="/site/vendor/ScrollTrigger.min.js"', html)
+        self.assertIn('gsap.registerPlugin(window.ScrollTrigger)', (ROOT / "site/experience.js").read_text())
         self.assertNotIn('cdn.jsdelivr.net/npm/@supabase/supabase-js', html)
         experience = (ROOT / "site/experience.js").read_text()
         self.assertIn("engine-hotspot", experience)
@@ -101,7 +114,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
                 self.assertIn("<title>", html)
         tree = ElementTree.parse(ROOT / "sitemap.xml")
         locs = [node.text for node in tree.iter() if node.tag.endswith("loc")]
-        self.assertGreaterEqual(len(locs), 20)
+        self.assertGreaterEqual(len(locs), 18)
         self.assertIn("/faq/", (ROOT / "robots.txt").read_text() + (ROOT / "sitemap.xml").read_text())
 
     def test_booking_schema_fields_and_no_new_database_table(self):
