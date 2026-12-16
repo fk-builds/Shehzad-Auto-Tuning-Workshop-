@@ -133,7 +133,10 @@ def drawer(active):
 def hero_section():
     return f'''<div class="hero-wrap"><div class="container">
 <div class="hero">
-  <div class="hero-img"><img data-bind-img="hero_image" alt="Black car in the tuning garage"></div>
+  <div class="hero-img">
+    <img class="hero-fallback" data-bind-img="hero_image" alt="Car at Shehzad Auto Tuning Workshop">
+    <div class="hero-showcase" aria-label="Featured workshop cars"><div class="hero-showcase-track" data-hero-cards></div></div>
+  </div>
   <div class="hero-body">
     <span class="hero-badge" data-bind="hero_badge">Japanese &amp; Local Cars Specialist</span>
     <h1><span data-bind="hero_l1">Full Computerized</span><br><span class="red" data-bind="hero_l2">Tuning</span> <span data-bind="hero_l3">&amp; EFI Specialist</span></h1>

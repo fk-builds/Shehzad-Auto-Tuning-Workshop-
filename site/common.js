@@ -157,6 +157,21 @@ function applyContent(){
     var kind = el.getAttribute('data-grid');
     el.innerHTML = gridHTML(kind, C[kind] || []);
   });
+  renderHeroShowcase();
+}
+function renderHeroShowcase(){
+  var track = document.querySelector('[data-hero-cards]');
+  if (!track) return;
+  var photos = Array.isArray(C.gallery) ? C.gallery.filter(function(url){ return typeof url === 'string' && url.trim(); }) : [];
+  if (!photos.length && C.hero_image) photos = [C.hero_image];
+  if (!photos.length) return;
+  var loopPhotos = photos.concat(photos);
+  track.innerHTML = loopPhotos.map(function(url, i){
+    return '<div class="hero-card glass-card"><img src="'+String(url).replace(/&/g,'&amp;').replace(/\"/g,'&quot;')+'" alt="Featured workshop car '+(i % photos.length + 1)+'" loading="lazy"><span class="hero-card-shine"></span></div>';
+  }).join('');
+  track.style.setProperty('--reel-duration', Math.max(18, photos.length * 5) + 's');
+  var fallback = document.querySelector('.hero-fallback');
+  if (fallback) fallback.style.display = 'none';
 }
 function saveContent(patch){
   try {

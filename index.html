@@ -17,6 +17,40 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
+/* Glassmorphism card utility */
+.glass-card{
+  width:240px;
+  height:360px;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 0 rgba(255,255,255,0);
+  position:relative;
+  overflow:hidden;
+}
+.glass-card::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
+  pointer-events:none;
+}
+.glass-card::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:1px;
+  height:100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.8),transparent,rgba(255,255,255,.3));
+  pointer-events:none;
+}
 body{background:var(--bg);color:var(--muted);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--red);color:#fff}
 img{display:block;max-width:100%}
@@ -90,9 +124,18 @@ h1,h2,h3{font-family:var(--disp);color:var(--txt);font-weight:800;letter-spacing
 /* hero */
 .hero-wrap{padding:28px 0 8px}
 .hero{position:relative;border:1px solid #22252c;border-radius:24px;overflow:hidden;background:var(--bg2);display:grid;grid-template-columns:1.02fr .98fr;min-height:560px}
-.hero-img{position:absolute;inset:0 auto 0 0;width:56%;z-index:0}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg2) 6%,rgba(14,16,20,.55) 45%,rgba(14,16,20,.12) 75%,transparent 100%),linear-gradient(0deg,rgba(10,11,14,.65),transparent 45%)}
+.hero-img{position:absolute;inset:0 auto 0 0;width:56%;z-index:0;overflow:hidden}
+.hero-img .hero-fallback{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-img::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(14,16,20,.06),rgba(14,16,20,.02) 66%,var(--bg2) 100%),linear-gradient(0deg,rgba(10,11,14,.38),transparent 50%)}
+.hero-showcase{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;perspective:1100px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 88%,transparent)}
+.hero-showcase-track{display:flex;align-items:center;gap:18px;width:max-content;padding:0 28px;animation:hero-reel var(--reel-duration,24s) linear infinite;will-change:transform}
+.hero-showcase:hover .hero-showcase-track{animation-play-state:paused}
+.hero-card.glass-card{flex:0 0 240px;width:240px;height:360px;transform:rotateY(-8deg);box-shadow:0 18px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1)}
+.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.hero-card:hover img{transform:scale(1.06)}
+.hero-card-shine{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.24),transparent 36%,transparent 70%,rgba(238,39,55,.12));pointer-events:none}
+@keyframes hero-reel{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.hero-showcase-track{animation:none}}
 .hero-body{position:relative;z-index:1;padding:56px 30px 56px 56px;display:flex;flex-direction:column;justify-content:center}
 .hero-badge{align-self:flex-start;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;letter-spacing:.2px}
 .hero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08;margin-top:22px;letter-spacing:-1px}
@@ -106,7 +149,9 @@ h1,h2,h3{font-family:var(--disp);color:var(--txt);font-weight:800;letter-spacing
 @media(max-width:1020px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-img{position:static;width:100%;order:-1;aspect-ratio:16/9}
-  .hero-img::before{background:linear-gradient(180deg,rgba(14,16,20,.2),var(--bg2) 96%)}
+  .hero-img::before{background:linear-gradient(180deg,rgba(14,16,20,.08),rgba(14,16,20,.25))}
+  .hero-showcase-track{gap:12px;padding:0 22px}
+  .hero-card.glass-card{flex-basis:170px;width:170px;height:210px;transform:rotateY(-5deg)}
   .hero-body{padding:40px 28px 48px}
   .hero-script{bottom:auto;top:12px;font-size:24px}
 }
@@ -449,7 +494,10 @@ html{-webkit-text-size-adjust:100%}
 </div></nav>
 <div class="hero-wrap"><div class="container">
 <div class="hero">
-  <div class="hero-img"><img data-bind-img="hero_image" alt="Black car in the tuning garage"></div>
+  <div class="hero-img">
+    <img class="hero-fallback" data-bind-img="hero_image" alt="Car at Shehzad Auto Tuning Workshop">
+    <div class="hero-showcase" aria-label="Featured workshop cars"><div class="hero-showcase-track" data-hero-cards></div></div>
+  </div>
   <div class="hero-body">
     <span class="hero-badge" data-bind="hero_badge">Japanese &amp; Local Cars Specialist</span>
     <h1><span data-bind="hero_l1">Full Computerized</span><br><span class="red" data-bind="hero_l2">Tuning</span> <span data-bind="hero_l3">&amp; EFI Specialist</span></h1>
@@ -719,6 +767,21 @@ function applyContent(){
     var kind = el.getAttribute('data-grid');
     el.innerHTML = gridHTML(kind, C[kind] || []);
   });
+  renderHeroShowcase();
+}
+function renderHeroShowcase(){
+  var track = document.querySelector('[data-hero-cards]');
+  if (!track) return;
+  var photos = Array.isArray(C.gallery) ? C.gallery.filter(function(url){ return typeof url === 'string' && url.trim(); }) : [];
+  if (!photos.length && C.hero_image) photos = [C.hero_image];
+  if (!photos.length) return;
+  var loopPhotos = photos.concat(photos);
+  track.innerHTML = loopPhotos.map(function(url, i){
+    return '<div class="hero-card glass-card"><img src="'+String(url).replace(/&/g,'&amp;').replace(/\"/g,'&quot;')+'" alt="Featured workshop car '+(i % photos.length + 1)+'" loading="lazy"><span class="hero-card-shine"></span></div>';
+  }).join('');
+  track.style.setProperty('--reel-duration', Math.max(18, photos.length * 5) + 's');
+  var fallback = document.querySelector('.hero-fallback');
+  if (fallback) fallback.style.display = 'none';
 }
 function saveContent(patch){
   try {
