@@ -24,6 +24,10 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('aria-haspopup="dialog"', html)
         self.assertIn('nav.is-scrolled', (ROOT / "site/style.css").read_text())
         self.assertIn('data-open-drawer', html)
+        css = (ROOT / "site/style.css").read_text()
+        self.assertIn("min-width:0!important;min-height:0!important", css)
+        self.assertIn("grid-row:2!important", css)
+        self.assertIn("overflow-x:auto!important", css)
         booking = (ROOT / "book-appointment/index.html").read_text()
         for field in ['name="name"', 'name="phone"', 'name="car"', 'name="year"', 'name="service"', 'name="date"', 'name="time"', 'name="notes"']:
             self.assertIn(field, booking)
