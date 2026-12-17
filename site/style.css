@@ -1170,6 +1170,6 @@ body :is(.hero-copy h1 em,.section-heading h2 em,.engine-lab h2 em,.technology-f
 body :focus-visible{outline-color:var(--ring)}
 @media(prefers-reduced-motion:reduce){body .engine-controls button,body .site-theme-wrap .pull-cord::before{transition:none}}
 
-/* Calm, understated page canvas; component and hero surfaces keep their own styling. */
-body{background:#f6f7f8!important;color:#475569!important}
-html[data-site-theme="dark"] body{background:#111827!important;color:#cbd5e1!important}
+/* Subtle current-iPhone-inspired canvas: quiet tonal glow with minimal glass-like depth. */
+body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,transparent 56%),linear-gradient(180deg,#f8f8f6 0%,#f1f2f3 100%)!important;background-attachment:fixed!important;color:#475569!important}
+html[data-site-theme="dark"] body{background:radial-gradient(ellipse at 50% -18%,#263142 0%,transparent 56%),linear-gradient(180deg,#171b22 0%,#101318 100%)!important;background-attachment:fixed!important;color:#cbd5e1!important}
