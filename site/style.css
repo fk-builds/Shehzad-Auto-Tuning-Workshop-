@@ -1034,3 +1034,32 @@ html[data-site-theme="dark"] .drawer .d-admin:hover{background:rgba(225,240,250,
 @media(max-width:560px){.drawer{right:8px!important;width:min(370px,calc(100vw - 20px))!important;height:min(790px,calc(100dvh - 24px))!important;max-height:calc(100dvh - 24px)!important;border-radius:21px!important}.drawer nav{padding:8px 13px 6px!important}.dlink{padding:10px 12px!important;margin:2px 0!important}.dlink .t{font-size:13px!important}.d-sec{padding:11px 10px 6px!important}.drawer .d-top{padding:16px 19px 13px!important}.drawer .d-brand img{width:34px;height:34px}.drawer>.btn-red{min-height:45px;margin-top:7px!important}.drawer .d-admin{margin-top:5px!important;margin-bottom:7px!important;padding:9px 12px!important}.drawer .d-foot{padding:10px 20px 12px!important;font-size:10px!important}}
 @media(max-height:700px){.drawer{height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important}.drawer nav{padding-top:5px!important;padding-bottom:4px!important}.d-sec{padding-top:7px!important;padding-bottom:4px!important}.dlink{padding-top:8px!important;padding-bottom:8px!important}.drawer .d-top{padding-top:10px!important;padding-bottom:9px!important}.drawer .d-brand img{width:30px;height:30px}.drawer>.btn-red{min-height:40px;margin-top:5px!important}.drawer .d-admin{padding:7px 12px!important}.drawer .d-foot{padding-top:7px!important;padding-bottom:8px!important}}
 @media(prefers-reduced-motion:reduce){.drawer{transition:none!important}}
+
+/* User-requested white scrollable navigation panel, independent from the page theme. */
+.drawer{background:rgba(255,255,255,.97)!important;color:#3f5870!important;border-color:rgba(65,99,131,.16)!important;box-shadow:0 28px 80px rgba(24,53,79,.19),inset 0 1px 0 #fff!important}
+.drawer .d-top,.drawer .d-foot{background:rgba(255,255,255,.88)!important;border-color:rgba(68,101,133,.13)!important}
+.drawer .d-brand span{color:#203950!important}
+.drawer nav{overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;scrollbar-color:rgba(65,101,134,.3) transparent!important;background:transparent!important}
+.drawer .dlink{color:#506b84!important}
+.drawer .dlink .t{color:inherit!important}
+.drawer .dlink:hover{background:#f3f7fa!important;border-color:rgba(74,111,143,.15)!important;color:#294c6d!important}
+.drawer .dlink.on{background:linear-gradient(100deg,#e7f0f7,#f7fafc)!important;border-color:rgba(70,108,146,.16)!important;color:#294c6d!important;box-shadow:inset 3px 0 #567b9d,0 5px 14px rgba(43,78,107,.05)!important}
+.drawer .dlink.on .t{color:#294c6d!important}
+.drawer .dlink::after{color:#91a4b6!important}
+.drawer .d-sec{color:#8195a8!important}
+.drawer .d-close{background:#f4f8fb!important;border-color:rgba(69,103,134,.18)!important}
+.drawer .d-close svg{color:#45698c!important}
+.drawer .d-admin{background:#f7fafc!important;color:#587792!important;border-color:rgba(69,105,140,.18)!important}
+.drawer .d-admin:hover{background:#edf4f8!important}
+.drawer .d-foot{color:#71869a!important}
+html[data-site-theme="dark"] .drawer{background:rgba(255,255,255,.97)!important;color:#3f5870!important}
+html[data-site-theme="dark"] .drawer :is(.d-top,.d-foot){background:rgba(255,255,255,.88)!important;border-color:rgba(68,101,133,.13)!important}
+html[data-site-theme="dark"] .drawer .d-brand span{color:#203950!important}
+html[data-site-theme="dark"] .drawer .dlink{color:#506b84!important}
+html[data-site-theme="dark"] .drawer .dlink .t{color:inherit!important}
+html[data-site-theme="dark"] .drawer .dlink:hover{background:#f3f7fa!important;color:#294c6d!important}
+html[data-site-theme="dark"] .drawer .dlink.on{background:linear-gradient(100deg,#e7f0f7,#f7fafc)!important;color:#294c6d!important}
+html[data-site-theme="dark"] .drawer .dlink.on .t{color:#294c6d!important}
+html[data-site-theme="dark"] .drawer .dlink::after,html[data-site-theme="dark"] .drawer .d-close svg{color:#45698c!important}
+html[data-site-theme="dark"] .drawer .d-close{background:#f4f8fb!important;border-color:rgba(69,103,134,.18)!important}
+html[data-site-theme="dark"] .drawer .d-admin{background:#f7fafc!important;color:#587792!important;border-color:rgba(69,105,140,.18)!important}
