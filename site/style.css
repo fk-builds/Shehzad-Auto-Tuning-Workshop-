@@ -1063,3 +1063,9 @@ html[data-site-theme="dark"] .drawer .dlink.on .t{color:#294c6d!important}
 html[data-site-theme="dark"] .drawer .dlink::after,html[data-site-theme="dark"] .drawer .d-close svg{color:#45698c!important}
 html[data-site-theme="dark"] .drawer .d-close{background:#f4f8fb!important;border-color:rgba(69,103,134,.18)!important}
 html[data-site-theme="dark"] .drawer .d-admin{background:#f7fafc!important;color:#587792!important;border-color:rgba(69,105,140,.18)!important}
+
+/* Remove the inner scrolling behavior from the mobile menu; let the white panel size to its content. */
+.drawer{height:auto!important;max-height:none!important;overflow:visible!important;top:50%!important;bottom:auto!important}
+.drawer nav{flex:0 0 auto!important;overflow:visible!important;overscroll-behavior:auto!important;scrollbar-width:none!important}
+.drawer nav::-webkit-scrollbar{display:none!important}
+@media(max-height:820px){.drawer .dlink{padding-top:8px!important;padding-bottom:8px!important}.drawer .d-sec{padding-top:7px!important;padding-bottom:4px!important}.drawer .d-top{padding-top:10px!important;padding-bottom:9px!important}.drawer>.btn-red{min-height:40px!important;margin-top:5px!important}.drawer .d-admin{padding-top:7px!important;padding-bottom:7px!important}.drawer .d-foot{padding-top:7px!important;padding-bottom:8px!important}}
