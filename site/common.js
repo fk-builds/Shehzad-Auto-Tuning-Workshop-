@@ -16,7 +16,7 @@ var DEFAULT_CONTENT = {
   m2_phone: "0345-9387182",
   m1_wa: "923059386182",
   m2_wa: "923459387182",
-  nav_btn: "Book Diagnostic",
+  nav_btn: "Book an Appointment",
   hero_image: "/imgs/car.jpg",
   hero_badge: "Japanese & Local Cars Specialist",
   scene_subtitle: "Explore our workshop. Select a point to learn more.",

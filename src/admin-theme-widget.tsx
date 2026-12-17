@@ -14,7 +14,16 @@ function ThemeControl({ storageKey, adminMode }: { storageKey: string; adminMode
       document.documentElement.dataset.adminTheme = mode;
     } else document.documentElement.dataset.siteTheme = mode;
     localStorage.setItem(storageKey, mode);
+    window.dispatchEvent(new CustomEvent('sa-theme-change', { detail: { storageKey, mode } }));
   }, [light, storageKey, adminMode]);
+  useEffect(() => {
+    const sync = (event: Event) => {
+      const detail = (event as CustomEvent<{ storageKey: string; mode: string }>).detail;
+      if (detail?.storageKey === storageKey) setLight(detail.mode === 'light');
+    };
+    window.addEventListener('sa-theme-change', sync);
+    return () => window.removeEventListener('sa-theme-change', sync);
+  }, [storageKey]);
   return <PullCord checked={light} label={adminMode ? 'Admin light theme' : 'Website light theme'} onCheckedChange={setLight} />;
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 /** Pull Cord — accessible animated theme switch, adapted from the supplied MIT component. */
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 
 const W = 288, H = 360, AX = W / 2 + 36, AY = 116, LINKS = 12, LINK = 8.5;
@@ -30,6 +30,7 @@ export default function PullCord({ checked: checkedProp, defaultChecked = false,
   const checked = checkedProp ?? internal;
   const [grabbing, setGrabbing] = useState(false);
   const [focused, setFocused] = useState(false);
+  const glowId = `pull-glow-${useId().replace(/:/g, "")}`;
   const cordRef = useRef<SVGPathElement>(null);
   const hitRef = useRef<SVGPathElement>(null);
   const beadRef = useRef<SVGGElement>(null);
@@ -76,8 +77,8 @@ export default function PullCord({ checked: checkedProp, defaultChecked = false,
   const d=pathFor(REST_X,REST_Y);
   return <div className={cn("pull-cord",checked?"is-light":"is-dark",className)}>
     <svg ref={svgRef} className={cn("pull-cord-svg",grabbing&&"is-grabbing")} viewBox={`0 0 ${W} ${H}`} role="presentation" onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}>
-      <defs><radialGradient id="pull-glow"><stop stopColor="#ffd36a" stopOpacity=".65"/><stop offset="1" stopColor="#ffd36a" stopOpacity="0"/></radialGradient></defs>
-      <ellipse cx={W/2} cy="116" rx="68" ry="52" fill={checked?"url(#pull-glow)":"transparent"} className="pull-glow"/>
+      <defs><radialGradient id={glowId}><stop stopColor="#ffd36a" stopOpacity=".65"/><stop offset="1" stopColor="#ffd36a" stopOpacity="0"/></radialGradient></defs>
+      <ellipse cx={W/2} cy="116" rx="68" ry="52" fill={checked?`url(#${glowId})`:"transparent"} className="pull-glow"/>
       <line x1={W/2} x2={W/2} y1="0" y2="62" className="pull-wire"/>
       <path d={`M${W/2-14} 62h28l38 50q2 4-3 4h-98q-5 0-3-4z`} className="pull-shade"/>
       <path d={`M${W/2-15} 116a15 13 0 0 0 30 0z`} className="pull-bulb"/>

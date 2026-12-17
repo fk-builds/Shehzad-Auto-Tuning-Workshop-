@@ -38,6 +38,17 @@ NAV_ITEMS = [
  ('/contact/', 'Contact', 'contact'),
 ]
 
+# Header and drawer use the requested visual order/label while keeping the existing destinations.
+NAVBAR_ITEMS = [
+ ('/', 'Home', 'home'),
+ ('/about/', 'About', 'about'),
+ ('/technology/', 'Technology', 'technology'),
+ ('/services/', 'Services', 'services'),
+ ('/pricing/', 'Pricing', 'pricing'),
+ ('/work/', 'Gallery', 'work'),
+ ('/contact/', 'Contact', 'contact'),
+]
+
 def topbar():
     return f'''<div class="topbar"><div class="container">
   <span class="titem email-t">{IC['mail']}<a data-bind-href="c_email" data-bind="c_email" href="mailto:shehzadautotuningworkshop@gmail.com">shehzadautotuningworkshop@gmail.com</a></span>
@@ -49,7 +60,7 @@ def topbar():
 
 def nav(active):
     l = ''
-    for href, t, key in NAV_ITEMS:
+    for href, t, key in NAVBAR_ITEMS:
         cls = ' on' if key == active else ''
         current = ' aria-current="page"' if key == active else ''
         l += f'<a class="{cls}" href="{href}" data-nav-link{current}>{t}</a>'
@@ -60,15 +71,15 @@ def nav(active):
   </a>
   <div class="navlinks">{l}</div>
   <div class="cta">
-    <div class="site-theme-wrap"><span>Theme</span><div id="site-theme-control" data-pull-theme="site" aria-label="Pull to switch website theme"></div></div>
-    <a class="btn btn-red" href="/book-appointment">{IC['cal']}<span data-bind="nav_btn">Book Diagnostic</span></a>
+    <div class="site-theme-wrap nav-theme"><span>Theme</span><div id="site-theme-control-desktop" data-pull-theme="site" aria-label="Pull to switch website theme"></div></div>
+    <a class="btn btn-red nav-appointment" href="/book-appointment">{IC['cal']}<span data-bind="nav_btn">Book an Appointment</span></a>
     <button class="burger" data-open-drawer aria-label="Open site menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">{IC['burger']}</button>
   </div>
 </div></nav>'''
 
 def drawer(active):
     links = ''
-    for i, (href, t, key) in enumerate(NAV_ITEMS, 1):
+    for i, (href, t, key) in enumerate(NAVBAR_ITEMS, 1):
         cls = 'dlink on' if key == active else 'dlink'
         links += f'<a class="{cls}" href="{href}"><span class="t">{t}</span></a>'
     return f'''<div class="overlay" id="overlay"></div>
@@ -85,7 +96,11 @@ def drawer(active):
     <a class="dlink" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener"><span class="t" style="font-size:14px">WhatsApp</span></a>
     <a class="dlink" data-bind-href="c_email" href="mailto:shehzadautotuningworkshop@gmail.com"><span class="t" style="font-size:14px">Email Us</span></a>
   </nav>
-  <a class="btn btn-red" style="margin:18px" href="/book-appointment">Book an Appointment</a>
+  <div class="drawer-theme">
+    <span class="d-sec">Appearance</span>
+    <div class="site-theme-wrap"><span>Light / Dark</span><div id="site-theme-control-mobile" data-pull-theme="site" aria-label="Pull to switch website theme"></div></div>
+  </div>
+  <a class="btn btn-red drawer-booking" href="/book-appointment">Book an Appointment</a>
   <a class="d-admin" href="/admin.html">{IC['lock']}Admin Panel</a>
   <div class="d-foot">Mon – Sat · 09:00 – 21:00<br>Sector 11, North Karachi</div>
 </aside>'''
