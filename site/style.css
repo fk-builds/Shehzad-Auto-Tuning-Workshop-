@@ -1169,3 +1169,7 @@ body :is(.hero,.scene-frame,.technology-feature,.engine-stage,.final-cta,.review
 body :is(.hero-copy h1 em,.section-heading h2 em,.engine-lab h2 em,.technology-feature h3 em,.proof-layout h2 em,.review-honesty h2 em,.final-cta h2 em,.feature-heading h2 em,.catalog-head h2 em,.garage-hero h1 em,.garage-cta h2 em,.section-number,.section-index,.eyebrow,.scroll-cue b,.engine-sequence-list i){color:var(--primary)}
 body :focus-visible{outline-color:var(--ring)}
 @media(prefers-reduced-motion:reduce){body .engine-controls button,body .site-theme-wrap .pull-cord::before{transition:none}}
+
+/* Calm, understated page canvas; component and hero surfaces keep their own styling. */
+body{background:#f6f7f8!important;color:#475569!important}
+html[data-site-theme="dark"] body{background:#111827!important;color:#cbd5e1!important}
