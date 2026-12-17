@@ -2,6 +2,7 @@ let THREE = null;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const accentColor = () => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#aff33e';
 const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.48, ...extra });
 
 function box(parent, name, size, pos, mat, part) {
@@ -16,18 +17,18 @@ function cylinder(parent, name, radiusTop, radiusBottom, height, pos, rotation, 
   if (part) mesh.userData.part = part;
   parent.add(mesh); return mesh;
 }
-function addFloor(scene) {
+function addFloor(scene, accent) {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(5.2, 72), material('#10151c', { roughness: 0.78, metalness: 0.12 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.025; floor.receiveShadow = true; scene.add(floor);
-  const grid = new THREE.GridHelper(12, 30, '#168bff', '#252b34'); grid.position.y = -0.012;
+  const grid = new THREE.GridHelper(12, 30, accent, '#252b34'); grid.position.y = -0.012;
   grid.material.transparent = true; grid.material.opacity = 0.23; scene.add(grid);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.009, 6, 120), new THREE.MeshBasicMaterial({ color: '#168bff', transparent: true, opacity: 0.46 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.009, 6, 120), new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.3 }));
   ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
 }
-function lightScene(scene) {
+function lightScene(scene, accent) {
   scene.add(new THREE.HemisphereLight('#d9e7ff', '#11151d', 2.05));
   const key = new THREE.DirectionalLight('#f4f7ff', 3.2); key.position.set(4, 7, 5); scene.add(key);
-  const blue = new THREE.PointLight('#168bff', 26, 11, 2); blue.position.set(-3, 2.1, -2); scene.add(blue);
+  const accentLight = new THREE.PointLight(accent, 10, 11, 2); accentLight.position.set(-3, 2.1, -2); scene.add(accentLight);
   const rim = new THREE.PointLight('#b7d7ff', 18, 10, 2); rim.position.set(1, 2.3, 3); scene.add(rim);
 }
 function buildCar() {
@@ -36,7 +37,7 @@ function buildCar() {
   const glassMat = material('#07121f', { metalness: 0.66, roughness: 0.14, transparent: true, opacity: 0.94 });
   const tireMat = material('#090b0f', { metalness: 0.05, roughness: 0.84 });
   const rimMat = material('#9da9b7', { metalness: 0.92, roughness: 0.24 });
-  const glowMat = new THREE.MeshStandardMaterial({ color: '#a9deff', emissive: '#168bff', emissiveIntensity: 2.8, metalness: 0.35, roughness: 0.2 });
+  const glowMat = new THREE.MeshStandardMaterial({ color: accentColor(), emissive: accentColor(), emissiveIntensity: 2.8, metalness: 0.35, roughness: 0.2 });
   const profile = new THREE.Shape();
   profile.moveTo(-2.08, 0.18); profile.lineTo(-2.02, 0.48); profile.quadraticCurveTo(-1.83, 0.68, -1.47, 0.73);
   profile.lineTo(-0.96, 1.14); profile.quadraticCurveTo(-0.75, 1.31, -0.48, 1.31);
@@ -61,7 +62,7 @@ function buildCar() {
     const z = side * 0.84;
     cylinder(root, 'performance-tire', 0.38, 0.38, 0.22, [x, 0.36, z], [Math.PI / 2, 0, 0], tireMat, 'wheels', 32);
     cylinder(root, 'machined-wheel', 0.23, 0.23, 0.235, [x, 0.36, z + side * 0.012], [Math.PI / 2, 0, 0], rimMat, 'wheels', 12);
-    cylinder(root, 'wheel-hub', 0.075, 0.075, 0.24, [x, 0.36, z + side * 0.02], [Math.PI / 2, 0, 0], material('#168bff', { emissive: '#0873db', emissiveIntensity: 0.4 }), 'wheels', 16);
+    cylinder(root, 'wheel-hub', 0.075, 0.075, 0.24, [x, 0.36, z + side * 0.02], [Math.PI / 2, 0, 0], material(accentColor(), { emissive: accentColor(), emissiveIntensity: 0.22 }), 'wheels', 16);
   }));
   return root;
 }
@@ -149,7 +150,7 @@ function buildEngine() {
   cylinder(service,'cleaning-injector',0.075,0.055,0.56,[0,0.45,0],[0,0,0],copper,'cleaning',24);
   cylinder(service,'cleaning-nozzle',0.035,0.06,0.14,[0,0.1,0],[0,0,0],steel,'cleaning',20);
   const droplets=new THREE.Group();droplets.name='illustrative-cleaning-flow';
-  const dropMat=new THREE.MeshBasicMaterial({color:'#62c8ff',transparent:true,opacity:0.78});
+  const dropMat=new THREE.MeshBasicMaterial({color:accentColor(),transparent:true,opacity:0.7});
   for(let i=0;i<13;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.018+(i%3)*0.006,8,8),dropMat);d.position.set(Math.sin(i*2.4)*0.11,-0.05-(i%5)*0.13,Math.cos(i*1.8)*0.08);d.userData.seed=i;droplets.add(d);}
   service.add(droplets);service.userData.droplets=droplets;
   root.userData.parts=parts;root.userData.journals=journals;root.userData.valves=valves;root.userData.cams=cams;root.userData.butterfly=butterfly;root.userData.droplets=droplets;
@@ -165,7 +166,8 @@ function mountScene(canvas, kind) {
   const camera = new THREE.PerspectiveCamera(kind === 'car' ? 33 : 40, 1, 0.1, 80);
   camera.position.set(kind === 'car' ? 4.7 : 3.2, kind === 'car' ? 2.5 : 2.15, kind === 'car' ? 6 : 5.4);
   camera.lookAt(0, kind === 'car' ? 0.45 : 0.52, 0);
-  lightScene(scene); addFloor(scene);
+  const accent = accentColor();
+  lightScene(scene, accent); addFloor(scene, accent);
   const model = kind === 'car' ? buildCar() : buildEngine();
   model.position.y = 0.04; scene.add(model);
   if (kind === 'car') { model.rotation.y = -0.18; model.scale.setScalar(1.05); }
@@ -219,7 +221,7 @@ function mountScene(canvas, kind) {
   function rootParts(group, part) {
     group.traverse(obj => {
       if (!obj.isMesh || !obj.userData.part || !obj.material?.emissive) return;
-      obj.material.emissive.set(obj.userData.part === part ? '#064b82' : '#000000');
+      obj.material.emissive.set(obj.userData.part === part ? accentColor() : '#000000');
       obj.material.emissiveIntensity = obj.userData.part === part ? 0.8 : 0;
     });
   }
