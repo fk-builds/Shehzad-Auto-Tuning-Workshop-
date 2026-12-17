@@ -460,6 +460,16 @@ function initPremiumPointer(){
   window.addEventListener('pagehide', function(){ cancelAnimationFrame(raf); cursor.remove(); }, {once:true});
 }
 
+function initSiteBanner(){
+  var nav = document.querySelector('body > nav.nav');
+  if (!nav || document.querySelector('.site-banner')) return;
+  var banner = document.createElement('aside');
+  banner.className = 'site-banner';
+  banner.setAttribute('aria-label', 'Workshop services and appointment booking');
+  banner.innerHTML = '<div class="site-banner-inner"><span class="site-banner-live"><i aria-hidden="true"></i> SHEHZAD AUTO TUNING</span><div class="site-banner-track" aria-hidden="true"><span>COMPUTERIZED TUNING <b>✳</b> EFI DIAGNOSTICS <b>✳</b> INJECTOR CLEANING <b>✳</b> PERFORMANCE CARE <b>✳</b></span><span>COMPUTERIZED TUNING <b>✳</b> EFI DIAGNOSTICS <b>✳</b> INJECTOR CLEANING <b>✳</b> PERFORMANCE CARE <b>✳</b></span></div><a href="/book-appointment">BOOK YOUR VISIT <span aria-hidden="true">↗</span></a></div>';
+  nav.insertAdjacentElement('afterend', banner);
+}
+
 function initPWA(){
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('/service-worker.js', {scope:'/'}).catch(function(error){ console.warn('Offline shell registration unavailable:', error); });
@@ -481,6 +491,7 @@ function initPWA(){
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+  initSiteBanner();
   initPWA();
   initPremiumPointer();
   loadContent();
