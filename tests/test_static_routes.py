@@ -64,8 +64,12 @@ class GeneratedWebsiteTests(unittest.TestCase):
 
     def test_simple_brand_palette_is_consistent(self):
         css = (ROOT / "site/style.css").read_text()
-        self.assertIn("--bg:#eaf3f8", css)
-        self.assertIn("--red:#365a80", css)
+        self.assertIn("--background:#fbfcf8", css)
+        self.assertIn("--primary:#aff33e", css)
+        self.assertIn("--sidebar:#fff", css)
+        self.assertIn("--background:#020617", css)
+        self.assertIn("--chart-2:#3b82f6", css)
+        self.assertIn("--red:#aff33e", css)
         self.assertIn("backdrop-filter:blur(22px) saturate(118%)", css)
         self.assertIn(".experience-gallery .g-item", css)
         self.assertIn("html[data-site-theme=\"dark\"] body", css)
