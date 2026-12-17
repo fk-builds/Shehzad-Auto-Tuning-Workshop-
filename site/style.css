@@ -1173,3 +1173,28 @@ body :focus-visible{outline-color:var(--ring)}
 /* Subtle current-iPhone-inspired canvas: quiet tonal glow with minimal glass-like depth. */
 body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,transparent 56%),linear-gradient(180deg,#f8f8f6 0%,#f1f2f3 100%)!important;background-attachment:fixed!important;color:#475569!important}
 html[data-site-theme="dark"] body{background:radial-gradient(ellipse at 50% -18%,#263142 0%,transparent 56%),linear-gradient(180deg,#171b22 0%,#101318 100%)!important;background-attachment:fixed!important;color:#cbd5e1!important}
+
+/* Floating capsule header inspired by Supaste, preserving every existing route and control. */
+:root{--nav-accent:#a9c5dc;--nav-ink:#111318;--nav-surface:rgba(13,15,20,.94);--nav-copy:#f7f8fb;--nav-copy-muted:#a9b0bd;--nav-hairline:rgba(255,255,255,.13)}
+body nav.nav{position:sticky;top:12px;z-index:80;width:100%;margin:12px auto 0;border:0;border-radius:0;background:transparent;color:var(--nav-copy);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body nav.nav .container{position:relative;isolation:isolate;grid-template-columns:minmax(150px,1fr) auto minmax(235px,1fr);gap:clamp(14px,2vw,28px);width:min(calc(100% - 36px),1180px);max-width:1180px;min-height:66px;margin:0 auto;padding:0 14px 0 20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:var(--nav-surface);box-shadow:0 12px 40px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+body nav.nav .container::before{content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;background:linear-gradient(105deg,transparent 20%,rgba(141,194,255,.13) 43%,rgba(255,255,255,.04) 50%,transparent 65%);background-size:220% 100%;animation:nav-glass-sheen 8s ease-in-out infinite}
+body nav.nav .brand img{filter:none!important;border-radius:10px;box-shadow:0 0 18px rgba(100,165,255,.22)}
+body nav.nav .brand .bs{color:#9ba7b8}
+body nav.nav .navlinks{gap:clamp(14px,1.7vw,24px)}
+body nav.nav .navlinks a{color:var(--nav-copy-muted);font-size:12px}
+body nav.nav .navlinks a:hover,body nav.nav .navlinks a[aria-current="page"]{color:#fff}
+body nav.nav .navlinks a::after{background:#9ccfff;bottom:9px}
+body nav.nav .cta{gap:10px}
+body nav.nav .nav-theme{border-color:rgba(255,255,255,.17);color:#eef3fb}
+body nav.nav .cta>.nav-appointment{min-height:42px;padding:0 17px;border-color:#fff!important;border-radius:999px!important;background:#fff!important;color:#101217!important;box-shadow:0 2px 12px rgba(255,255,255,.12)!important}
+body nav.nav .cta>.nav-appointment:hover{background:#eaf3ff!important;border-color:#eaf3ff!important;transform:translateY(-1px)}
+body nav.nav .burger{border-color:rgba(255,255,255,.22);color:#fff}
+body nav.nav .burger:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.38)}
+body nav.nav.is-scrolled{border:0;box-shadow:none}
+body nav.nav.is-scrolled .container{min-height:62px}
+body nav.nav :is(.brand,.navlinks a,.cta a,.burger):focus-visible{outline-color:#9ccfff}
+@keyframes nav-glass-sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(max-width:1120px){body nav.nav .container{grid-template-columns:minmax(0,1fr) auto;width:min(calc(100% - 28px),760px);min-height:62px;padding:0 10px 0 16px;gap:12px}body nav.nav .cta{gap:8px}body nav.nav .cta>.nav-appointment{min-height:38px;padding:0 13px}}
+@media(max-width:560px){body nav.nav{top:8px;margin-top:8px}body nav.nav .container{width:calc(100% - 20px);min-height:58px;padding:0 8px 0 12px;gap:8px}body nav.nav .brand img{width:30px;height:30px}body nav.nav .cta>.nav-appointment{min-height:36px;padding:0 11px;font-size:10px}body nav.nav .burger{width:36px;height:36px;padding:7px}}
+@media(prefers-reduced-motion:reduce){body nav.nav .container::before{animation:none}}
