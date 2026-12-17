@@ -39,6 +39,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('--nav-accent:#aff33e', css)
         self.assertIn('grid-template-columns:minmax(190px,1fr) auto minmax(190px,1fr)', css)
         self.assertIn('body #drawer.show{transform:translateX(0)}', css)
+        self.assertIn('body #drawer .d-admin svg{display:block;width:14px;height:14px;flex:0 0 14px;color:currentColor}', css)
         self.assertIn('min-height:64px', css)
         self.assertIn('border-radius:999px!important', css)
         self.assertNotIn('@keyframes drawer-link-in', css)

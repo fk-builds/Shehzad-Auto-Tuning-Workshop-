@@ -1158,7 +1158,8 @@ body #drawer .site-theme-wrap .pull-cord.is-light::before{transform:translateX(1
 body #drawer .site-theme-wrap .pull-key-switch{display:block;inset:0;width:100%;height:100%;opacity:.001;pointer-events:auto;border:0;border-radius:999px}
 body #drawer .site-theme-wrap .pull-key-switch:focus-visible{opacity:1;outline:2px solid var(--nav-accent);outline-offset:2px}
 body #drawer .drawer-booking{display:flex;justify-content:center;min-height:44px;margin:8px 16px 2px;padding:0 14px;border:1px solid var(--nav-accent);border-radius:999px;background:var(--nav-accent);color:var(--nav-ink);font-size:12px;font-weight:650}
-body #drawer .d-admin{min-height:40px;margin:7px 16px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted-foreground);font-size:11px}
+body #drawer .d-admin{display:flex;align-items:center;gap:8px;min-height:40px;margin:7px 16px;padding:9px 12px;border:1px solid var(--nav-hairline);border-radius:8px;background:transparent;color:var(--muted-foreground);font-size:11px}
+body #drawer .d-admin svg{display:block;width:14px;height:14px;flex:0 0 14px;color:currentColor}
 body #drawer .d-foot{padding:10px 18px 12px;border-top:1px solid var(--border);color:var(--muted-foreground);font-size:10px;line-height:1.6}
 html[data-site-theme="light"] body nav.nav .brand img,html[data-site-theme="light"] body #drawer .d-brand img{filter:brightness(0) saturate(100%)}
 @media(prefers-reduced-motion:reduce){body nav.nav,body nav.nav *,body #drawer,body #drawer *,body #overlay{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
