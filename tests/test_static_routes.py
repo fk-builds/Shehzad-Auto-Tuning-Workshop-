@@ -67,6 +67,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("--red:#fff", css)
         self.assertIn("--bg:#090909", css)
         self.assertIn("backdrop-filter:blur(18px)", css)
+        self.assertIn("url('/imgs/hero.jpg')", css)
+        self.assertIn(".experience-gallery .g-item", css)
         self.assertIn("--txt:#f2efe8", css)
         self.assertNotIn("#168bff", css)
         self.assertNotIn("#edff39", css)
