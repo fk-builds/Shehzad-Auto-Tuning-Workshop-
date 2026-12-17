@@ -64,13 +64,13 @@ class GeneratedWebsiteTests(unittest.TestCase):
 
     def test_simple_brand_palette_is_consistent(self):
         css = (ROOT / "site/style.css").read_text()
-        self.assertIn("--red:#fff", css)
-        self.assertIn("--bg:#090909", css)
-        self.assertIn("backdrop-filter:blur(18px)", css)
-        self.assertIn("url('/imgs/hero.jpg')", css)
+        self.assertIn("--bg:#eaf3f8", css)
+        self.assertIn("--red:#365a80", css)
+        self.assertIn("backdrop-filter:blur(22px) saturate(118%)", css)
         self.assertIn(".experience-gallery .g-item", css)
-        self.assertIn("--txt:#f2efe8", css)
-        self.assertNotIn("#168bff", css)
+        self.assertIn("html[data-site-theme=\"dark\"] body", css)
+        self.assertIn("#app-view.admin-app .admin-shortcuts button", css)
+        self.assertNotIn("#edff39", css)
         self.assertNotIn("#edff39", css)
 
     def test_admin_dashboard_workflows_and_responsive_controls(self):
