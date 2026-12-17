@@ -1131,7 +1131,7 @@ body nav.nav.is-scrolled .container{min-height:60px}
 /* Side navigation for touch layouts; same understated surfaces, generous hit targets. */
 body #overlay{position:fixed;inset:0;z-index:90;background:rgba(7,10,13,.4);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
 body #overlay.show{opacity:1;pointer-events:auto}
-body #drawer{position:fixed;z-index:95;inset:12px 12px 12px auto;display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));max-height:none;overflow:hidden;transform:translateX(calc(100% + 20px));border:1px solid var(--nav-hairline);border-radius:18px;background:var(--nav-surface);color:var(--nav-copy);box-shadow:0 20px 60px rgba(3,3,2,.16);transition:transform .26s cubic-bezier(.2,.75,.2,1)}
+body #drawer{position:fixed;z-index:95;inset:12px 12px auto auto;display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - 24px);overflow:hidden;transform:translateX(calc(100% + 20px));border:1px solid var(--nav-hairline);border-radius:18px;background:var(--nav-surface);color:var(--nav-copy);box-shadow:0 20px 60px rgba(3,3,2,.16);transition:transform .26s cubic-bezier(.2,.75,.2,1)}
 body #drawer.show{transform:translateX(0)}
 body #drawer .d-top{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:10px 16px;border-bottom:1px solid var(--nav-hairline)}
 body #drawer .d-brand{display:flex;align-items:center;gap:9px}
@@ -1139,7 +1139,7 @@ body #drawer .d-brand img{width:30px;height:30px;object-fit:contain;filter:brigh
 body #drawer .d-brand span{color:var(--nav-copy);font-size:14px;font-weight:650}
 body #drawer .d-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--nav-hairline);border-radius:50%;background:transparent;color:var(--nav-copy)}
 body #drawer .d-close svg{width:15px;height:15px;color:currentColor}
-body #drawer nav{min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;scrollbar-width:thin}
+body #drawer nav{min-height:0;flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;scrollbar-width:thin}
 body #drawer .d-sec{padding:11px 10px 5px;color:var(--muted-foreground);font-size:9px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
 body #drawer .dlink{display:flex;align-items:center;justify-content:space-between;min-height:46px;margin:2px 0;padding:10px 11px;border:1px solid transparent;border-radius:9px;color:var(--nav-copy);transition:background-color .16s,border-color .16s,color .16s}
 body #drawer .dlink .t{color:inherit;font-size:15px;font-weight:500}
