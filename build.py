@@ -51,9 +51,10 @@ def nav(active):
     l = ''
     for href, t, key in NAV_ITEMS:
         cls = ' on' if key == active else ''
-        l += f'<a class="{cls}" href="{href}">{t}</a>'
-    return f'''<nav class="nav"><div class="container">
-  <a class="brand" href="/">
+        current = ' aria-current="page"' if key == active else ''
+        l += f'<a class="{cls}" href="{href}" data-nav-link{current}>{t}</a>'
+    return f'''<nav class="nav" aria-label="Primary navigation"><div class="container">
+  <a class="brand" href="/" aria-label="Shehzad Auto Tuning Workshop home">
     <img src="{LOGO}" alt="Shehzad Auto Tuning Workshop logo">
     <span><span class="bt" data-bind="brand_top">Shehzad</span><br><span class="bs" data-bind="brand_sub">Auto Tuning Workshop</span></span>
   </a>
@@ -61,7 +62,7 @@ def nav(active):
   <div class="cta">
     <div class="site-theme-wrap"><span>Theme</span><div id="site-theme-control" data-pull-theme="site" aria-label="Pull to switch website theme"></div></div>
     <a class="btn btn-red" href="/book-appointment">{IC['cal']}<span data-bind="nav_btn">Book Diagnostic</span></a>
-    <button class="burger" data-open-drawer aria-label="Open site menu" aria-expanded="false" aria-controls="drawer">{IC['burger']}</button>
+    <button class="burger" data-open-drawer aria-label="Open site menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">{IC['burger']}</button>
   </div>
 </div></nav>'''
 

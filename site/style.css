@@ -1314,3 +1314,40 @@ body #login-view .login-card{background:var(--site-card-glass)!important;border:
 html[data-admin-theme="light"] #app-view.admin-app{--site-copy:var(--muted-foreground);--site-muted:var(--muted-foreground);--site-card-glass:color-mix(in srgb,var(--card) 84%,transparent);--site-border-glass:color-mix(in srgb,var(--border) 78%,transparent);--site-shadow-opacity:5%}
 html[data-admin-theme="dark"] #app-view.admin-app{--site-copy:var(--muted-foreground);--site-muted:var(--muted-foreground);--site-card-glass:color-mix(in srgb,var(--card) 86%,transparent);--site-border-glass:color-mix(in srgb,var(--border) 86%,transparent);--site-shadow-opacity:40%}
 body :is(.topbar .container,.drawer .dlink,.drawer .d-sec,.drawer .d-foot,.brand .bs,.field label,.table-sub,.admin-theme-wrap>span,.site-theme-wrap>span){color:var(--site-copy)!important}
+
+/* Premium navbar-only experience, driven by existing route states and .is-scrolled hook. */
+body nav.nav{position:sticky!important;top:10px!important;z-index:80;width:min(calc(100% - 32px),1360px);margin:10px auto;border:1px solid color-mix(in srgb,var(--border) 78%,transparent)!important;border-radius:calc(var(--radius) + .25rem)!important;background:color-mix(in srgb,var(--background) 76%,transparent)!important;box-shadow:0 12px 30px color-mix(in srgb,var(--shadow-color) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--card) 76%,transparent)!important;backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);transition:width .35s cubic-bezier(.2,.75,.2,1),background-color .28s,border-color .28s,box-shadow .28s,transform .35s!important;will-change:backdrop-filter}
+body nav.nav .container{max-width:1320px;min-height:66px;padding:8px clamp(14px,2.4vw,28px);gap:clamp(12px,1.7vw,24px);transition:padding .28s ease}
+body nav.nav .brand{flex:0 0 auto;gap:10px;transition:transform .25s ease}
+body nav.nav .brand:hover{transform:translateY(-1px)}
+body nav.nav .brand img{max-height:42px;width:auto;object-fit:contain}
+body nav.nav .brand .bt{font-weight:750;letter-spacing:-.025em}
+body nav.nav .brand .bs{letter-spacing:.14em}
+body nav.nav .navlinks{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.45vw,22px);margin-left:auto}
+body nav.nav .navlinks a{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:7px 1px;border:0!important;color:var(--muted-foreground)!important;font-size:clamp(9px,.78vw,11px);font-weight:650;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:color .22s ease,transform .22s ease}
+body nav.nav .navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--primary);transform:scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.2,.75,.2,1)}
+body nav.nav .navlinks a:hover{color:var(--foreground)!important;transform:translateY(-1px)}
+body nav.nav .navlinks a:hover::after,body nav.nav .navlinks a.on::after,body nav.nav .navlinks a[aria-current="page"]::after{transform:scaleX(1)}
+body nav.nav .navlinks a.on,body nav.nav .navlinks a[aria-current="page"]{color:var(--foreground)!important}
+body nav.nav .navlinks a:focus-visible,body nav.nav .brand:focus-visible,body nav.nav .cta a:focus-visible,body nav.nav .burger:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 68%,transparent);outline-offset:4px;border-radius:7px}
+body nav.nav .cta{flex:0 0 auto;gap:clamp(7px,1vw,12px);margin-left:clamp(8px,1.3vw,18px)}
+body nav.nav .cta>.btn{min-height:42px;padding:10px clamp(13px,1.45vw,21px);gap:8px;border-radius:12px!important;font-size:clamp(9px,.76vw,11px);font-weight:750;letter-spacing:.01em;box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 20%,transparent),inset 0 1px 0 color-mix(in srgb,var(--card) 45%,transparent)!important;transition:transform .23s ease,box-shadow .23s ease,filter .23s ease!important}
+body nav.nav .cta>.btn:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 22px color-mix(in srgb,var(--primary) 28%,transparent),inset 0 1px 0 color-mix(in srgb,var(--card) 55%,transparent)!important}
+body nav.nav .cta>.btn:active{transform:translateY(0) scale(.98)}
+body nav.nav .site-theme-wrap{gap:4px;padding:2px 5px;border-radius:12px!important}
+body nav.nav .site-theme-wrap>span{font-size:8px;letter-spacing:.09em}
+body nav.nav .burger{display:none;width:42px;height:42px;padding:10px;border-radius:13px!important;background:color-mix(in srgb,var(--card) 72%,transparent)!important;border-color:var(--border)!important;color:var(--foreground)!important;transition:transform .24s ease,background-color .24s,border-color .24s,box-shadow .24s!important}
+body nav.nav .burger:hover{transform:translateY(-1px);box-shadow:0 7px 16px color-mix(in srgb,var(--shadow-color) 9%,transparent)}
+body nav.nav .burger svg{width:20px;height:20px;color:currentColor!important;overflow:visible}
+body nav.nav .burger svg path{transform-box:fill-box;transform-origin:center;transition:transform .28s cubic-bezier(.2,.75,.2,1),opacity .18s ease}
+body nav.nav .burger[aria-expanded="true"] svg path:first-child{transform:translateY(6px) rotate(45deg)}
+body nav.nav .burger[aria-expanded="true"] svg path:nth-child(2){opacity:0;transform:scaleX(.2)}
+body nav.nav .burger[aria-expanded="true"] svg path:last-child{transform:translateY(-6px) rotate(-45deg)}
+body nav.nav.is-scrolled{top:8px!important;width:min(calc(100% - 56px),1200px);transform:translateY(0) scale(.985);background:color-mix(in srgb,var(--background) 88%,transparent)!important;border-color:color-mix(in srgb,var(--border) 92%,transparent)!important;box-shadow:0 14px 34px color-mix(in srgb,var(--shadow-color) 11%,transparent),inset 0 1px 0 color-mix(in srgb,var(--card) 82%,transparent)!important}
+body nav.nav.is-scrolled .container{min-height:62px;padding-top:6px;padding-bottom:6px}
+body nav.nav.is-scrolled .brand img{max-height:38px}
+@media(max-width:1120px){body nav.nav .navlinks{gap:clamp(9px,1.1vw,15px)}body nav.nav .navlinks a{font-size:9px}body nav.nav .cta>.btn{padding-inline:12px}}
+@media(max-width:1000px){body nav.nav{width:calc(100% - 28px);top:8px!important;border-radius:17px!important}body nav.nav .container{min-height:62px;padding:7px 13px;gap:9px}body nav.nav .navlinks{display:none}body nav.nav .cta{margin-left:auto;gap:8px}body nav.nav .cta>.btn{min-height:40px;padding:9px 14px;font-size:10px}body nav.nav .burger{display:grid;place-items:center}body nav.nav.is-scrolled{width:calc(100% - 40px);transform:scale(.99)}body nav.nav.is-scrolled .container{min-height:58px;padding-top:5px;padding-bottom:5px}}
+@media(max-width:560px){body nav.nav{width:calc(100% - 18px);top:6px!important;margin-top:7px;border-radius:15px!important}body nav.nav .container{min-height:58px;padding:6px 9px;gap:6px}body nav.nav .brand{gap:7px}body nav.nav .brand img{max-height:34px;max-width:38px}body nav.nav .brand .bt{font-size:15px}body nav.nav .brand .bs{font-size:7px;letter-spacing:.11em}body nav.nav .cta{gap:5px}body nav.nav .cta>.btn{min-height:37px;padding:8px 10px;gap:5px;font-size:9px}body nav.nav .cta>.btn svg{width:13px;height:13px}body nav.nav .site-theme-wrap{padding:1px 3px;gap:1px}body nav.nav .site-theme-wrap>span{display:none}body nav.nav .site-theme-wrap #site-theme-control{width:38px;height:48px;flex-basis:38px}body nav.nav .burger{width:38px;height:38px;padding:8px;border-radius:12px!important}body nav.nav.is-scrolled .container{min-height:54px}body nav.nav.is-scrolled .brand img{max-height:32px}}
+@media(max-width:380px){body nav.nav .brand .bs{display:none}body nav.nav .cta>.btn{padding-inline:8px;font-size:8px}body nav.nav .site-theme-wrap #site-theme-control{width:34px;height:43px;flex-basis:34px}}
+@media(prefers-reduced-motion:reduce){body nav.nav,body nav.nav *,body nav.nav .navlinks a::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

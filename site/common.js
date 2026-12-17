@@ -371,13 +371,13 @@ function initDrawer(){
     trigger = event && event.currentTarget;
     dr.inert = false;
     ov.classList.add('show'); dr.classList.add('show'); dr.setAttribute('aria-hidden','false');
-    if (trigger) trigger.setAttribute('aria-expanded','true');
+    if (trigger) { trigger.setAttribute('aria-expanded','true'); trigger.setAttribute('aria-label','Close site menu'); }
     document.body.style.overflow = 'hidden';
     var focusable = dr.querySelector('button, a[href]'); if (focusable) focusable.focus();
   }
   function close(){
     ov.classList.remove('show'); dr.classList.remove('show'); dr.setAttribute('aria-hidden','true'); dr.inert = true;
-    if (trigger) { trigger.setAttribute('aria-expanded','false'); trigger.focus(); }
+    if (trigger) { trigger.setAttribute('aria-expanded','false'); trigger.setAttribute('aria-label','Open site menu'); trigger.focus(); }
     document.body.style.overflow = '';
   }
   document.querySelectorAll('[data-open-drawer]').forEach(function(b){ b.addEventListener('click', open); });

@@ -19,6 +19,11 @@ class GeneratedWebsiteTests(unittest.TestCase):
         for label in ["Home", "About", "Services", "Technology", "Pricing", "Our Work", "Contact"]:
             self.assertIn(f">{label}<", html)
         self.assertIn('href="/book-appointment"', html)
+        self.assertIn('aria-label="Primary navigation"', html)
+        self.assertIn('aria-current="page"', html)
+        self.assertIn('aria-haspopup="dialog"', html)
+        self.assertIn('nav.is-scrolled', (ROOT / "site/style.css").read_text())
+        self.assertIn('data-open-drawer', html)
         booking = (ROOT / "book-appointment/index.html").read_text()
         for field in ['name="name"', 'name="phone"', 'name="car"', 'name="year"', 'name="service"', 'name="date"', 'name="time"', 'name="notes"']:
             self.assertIn(field, booking)
