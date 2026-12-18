@@ -233,6 +233,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/site/style.css">
 <link rel="stylesheet" href="/site/design-system.css">
+<link rel="stylesheet" href="/site/page-compositions.css">
 {'<link rel="stylesheet" href="/site/generated/style.css">' if 'data-hanging-glass-gallery' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
@@ -286,19 +287,21 @@ home_body = chrome('home', f'''
 
 about_body = chrome('about', f'''
 {page_hero('<span data-bind="h_about">About the</span>', 'h_about_red', 'h_about_red', '<span data-bind="sub_about">Fifteen years on the bench in Karachi — a workshop where every claim is backed by scanner data and every job ends with a clean zero-fault report.</span>')}
-<section class="sec" style="padding-top:0"><div class="container">
-  <div class="loc-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
-    <div>
-      <h2 style="font-size:clamp(26px,3vw,34px)">A bench, not a shop.</h2>
-      <p style="margin-top:18px;font-size:15px;line-height:1.85">Shehzad Auto Tuning Workshop was built around one rule: <b style="color:#fff">no work without data.</b> Every car that enters the bay goes through the Launch X431 before a single bolt is touched — you see the live fault codes, fuel trims, and sensor readings on screen, in your presence.</p>
-      <p style="margin-top:14px;font-size:15px;line-height:1.85">Injectors are cleaned in a calibrated ASNU ultrasonic bath and flow-bench tested. Throttle bodies are decoked and relearned. And nothing leaves the workshop without a final road validation and a zero-fault report in your hand. That is the whole philosophy — surgical, honest, repeatable.</p>
+<section class="sec about-story-section"><div class="container">
+  <div class="about-story-grid">
+    <div class="about-story-copy">
+      <span class="section-number">THE WORKSHOP / OUR APPROACH</span>
+      <h2>A bench, not a shop.</h2>
+      <p style="margin-top:18px">Shehzad Auto Tuning Workshop was built around one rule: <b>no work without data.</b> Every car that enters the bay goes through the Launch X431 before a single bolt is touched — you see the live fault codes, fuel trims, and sensor readings on screen, in your presence.</p>
+      <p style="margin-top:14px">Injectors are cleaned in a calibrated ASNU ultrasonic bath and flow-bench tested. Throttle bodies are decoked and relearned. And nothing leaves the workshop without a final road validation and a zero-fault report in your hand. That is the whole philosophy — surgical, honest, repeatable.</p>
       <div style="margin-top:30px"><a class="btn btn-red" href="/pricing/">View Packages {IC['arrow']}</a></div>
     </div>
-    <div class="hero-visual" style="position:relative"><div style="position:relative"><div style="position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid var(--red-line);border-radius:14px"></div><div class="g-item" style="position:relative;aspect-ratio:1/1"><img data-bind-img="m2_image" alt="Inside the workshop" style="width:100%;height:100%;object-fit:cover"></div></div></div>
+    <div class="about-story-media"><img data-bind-img="m2_image" alt="Inside the workshop"></div>
   </div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="container">
-  <h2 style="font-size:clamp(26px,3vw,34px)">The hands behind the <span class="red">bench</span>.</h2>
+<section class="sec about-team-section"><div class="container">
+  <span class="section-number">THE PEOPLE BEHIND THE BENCH</span>
+  <h2 style="font-size:clamp(26px,3vw,34px);margin-top:14px">The hands behind the <span class="red">bench</span>.</h2>
   <p style="margin-top:12px;font-size:14.5px;max-width:540px">Direct one-on-one communication. You consult directly with the chief mechanics who diagnose your engine with hands-on precision.</p>
   {masters_block()}
 </div></section>

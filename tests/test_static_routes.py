@@ -63,6 +63,29 @@ class GeneratedWebsiteTests(unittest.TestCase):
             self.assertIn(field, booking)
         self.assertIn('not confirm an appointment', booking)
 
+    def test_editorial_design_is_loaded_on_public_routes(self):
+        routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "work/index.html", "pricing/index.html", "contact/index.html", "book-appointment/index.html", "faq/index.html", "privacy/index.html", "terms/index.html"]
+        for route in routes:
+            html = (ROOT / route).read_text()
+            with self.subTest(route=route):
+                self.assertIn('/site/design-system.css', html)
+                self.assertIn('/site/page-compositions.css', html)
+        design = (ROOT / "site/design-system.css").read_text()
+        compositions = (ROOT / "site/page-compositions.css").read_text()
+        self.assertIn("--paper:#fff", design)
+        self.assertIn("--lime:#6fdb6f", design)
+        self.assertIn("@media(min-width:1121px)", design)
+        self.assertIn("@media(max-width:1120px)", design)
+        self.assertIn(".about-story-grid", compositions)
+        self.assertIn(".technology-panels", compositions)
+        self.assertIn(".booking-route", compositions)
+        self.assertIn(".gallery>*:nth-child", compositions)
+        self.assertIn("prefers-reduced-motion:reduce", compositions)
+        motion = (ROOT / "site/experience.js").read_text()
+        self.assertIn("main .booking-route", motion)
+        self.assertIn(".editorial-reveal", motion)
+        self.assertIn("data-engine-explode", (ROOT / "technology/index.html").read_text())
+
     def test_homepage_has_four_accessible_banners(self):
         html = (ROOT / "index.html").read_text()
         self.assertIn('data-banner-viewport', html)

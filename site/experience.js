@@ -392,11 +392,13 @@ function initializeScrollStory() {
   addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); update();
 }
 function initializeReveals() {
-  const items = document.querySelectorAll('.reveal-section');
+  const pageItems = document.querySelectorAll('main .sec, main .detail-hero, main .tech-route, main .work-media-wrap, main .booking-route, main .legal-copy, main .reviews-section');
+  pageItems.forEach(el => el.classList.add('editorial-reveal'));
+  const items = document.querySelectorAll('.reveal-section,.editorial-reveal');
   if (!('IntersectionObserver' in window) || reduceMotion) { items.forEach(el => el.classList.add('is-visible')); return; }
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-  }), { threshold: 0.12 });
+  }), { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
   items.forEach(el => observer.observe(el));
 }
 function initializeGlobalMotion() {
