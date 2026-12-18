@@ -206,17 +206,28 @@ function renderReviews(){
       copy.textContent='Only review wording with an identifiable source is published here. Contact the workshop directly for service information.';
       link.href='/contact/'; link.className='text-link'; link.textContent='CONTACT US ↗'; body.append(title,copy,link); empty.append(mark,body); host.appendChild(empty); return;
     }
-    var list=document.createElement('div'); list.className='review-list';
-    entries.forEach(function(item){
-      if(!item||typeof item!=='object'||!item.quote) return;
-      var card=document.createElement('article'); card.className='review-card';
-      var name=document.createElement('h3'); name.textContent=String(item.name||'Customer');
+    var carousel=document.createElement('section'); carousel.className='review-carousel'; carousel.setAttribute('role','region'); carousel.setAttribute('aria-roledescription','carousel'); carousel.setAttribute('aria-label','Verified workshop reviews'); carousel.tabIndex=0;
+    var viewport=document.createElement('div'); viewport.className='review-viewport'; var track=document.createElement('div'); track.className='review-track';
+    entries.forEach(function(item,index){
+      var card=document.createElement('article'); card.className='review-card'; card.setAttribute('role','group'); card.setAttribute('aria-roledescription','slide'); card.setAttribute('aria-label',(index+1)+' of '+entries.length);
+      var mark=document.createElement('span'); mark.className='review-mark'; mark.setAttribute('aria-hidden','true'); mark.textContent='“';
       var quote=document.createElement('blockquote'); quote.textContent=String(item.quote);
-      card.append(name,quote);
-      if(item.source_url){ try { var url=new URL(item.source_url); if(url.protocol==='https:'||url.protocol==='http:'){ var source=document.createElement('a'); source.href=url.href; source.target='_blank'; source.rel='noopener noreferrer'; source.textContent='View review source ↗'; card.appendChild(source); } } catch(e){} }
-      list.appendChild(card);
+      var meta=document.createElement('div'); meta.className='review-meta'; var name=document.createElement('h3'); name.textContent=String(item.name||'Customer'); meta.appendChild(name);
+      try{var url=new URL(item.source_url);if(url.protocol==='https:'||url.protocol==='http:'){var source=document.createElement('a');source.href=url.href;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Verified source ↗';meta.appendChild(source)}}catch(e){}
+      card.append(mark,quote,meta); track.appendChild(card);
     });
-    host.appendChild(list);
+    viewport.appendChild(track); carousel.appendChild(viewport);
+    if(entries.length>1){
+      var controls=document.createElement('div'); controls.className='review-controls';
+      var prev=document.createElement('button'); prev.type='button'; prev.className='review-arrow'; prev.setAttribute('aria-label','Previous review'); prev.textContent='←';
+      var next=document.createElement('button'); next.type='button'; next.className='review-arrow'; next.setAttribute('aria-label','Next review'); next.textContent='→';
+      var status=document.createElement('span'); status.className='review-count'; status.setAttribute('aria-live','polite'); var dots=document.createElement('div'); dots.className='review-dots'; var current=0;
+      function go(index){current=(index+entries.length)%entries.length;track.style.transform='translateX('+(-100*current)+'%)';status.textContent=String(current+1).padStart(2,'0')+' / '+String(entries.length).padStart(2,'0');Array.prototype.forEach.call(dots.children,function(dot,i){dot.classList.toggle('is-active',i===current);if(i===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')})}
+      entries.forEach(function(_,i){var dot=document.createElement('button');dot.type='button';dot.className='review-dot';dot.setAttribute('aria-label','Show review '+(i+1));dot.addEventListener('click',function(){go(i)});dots.appendChild(dot)});
+      prev.addEventListener('click',function(){go(current-1)});next.addEventListener('click',function(){go(current+1)});controls.append(prev,dots,status,next);carousel.appendChild(controls);go(0);
+      carousel.addEventListener('keydown',function(event){if(event.key==='ArrowLeft'){event.preventDefault();go(current-1)}if(event.key==='ArrowRight'){event.preventDefault();go(current+1)}});
+    }else{track.style.transform='translateX(0)'}
+    host.appendChild(carousel);
   });
 }
 function applyContent(){
