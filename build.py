@@ -252,7 +252,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 </html>'''
 
 def chrome(active, main, admin=False):
-    return '<div class="scroll-progress" aria-hidden="true"></div>' + topbar() + nav(active) + main + footer() + drawer(active)
+    return '<div class="scroll-progress" aria-hidden="true"></div>' + nav(active) + main + footer() + drawer(active)
 
 # ================= PAGES =================
 
