@@ -1296,3 +1296,7 @@ body>.topbar{display:none!important}
 .home-banner-copy[hidden]{display:none}.home-banner-controls{position:absolute;bottom:16px;left:0;right:0;justify-content:center;padding:8px 0;z-index:3}.home-banner-hint{display:none}
 .home-banner-arrow{z-index:4}
 @media(max-width:700px){.home-banner-carousel{margin:0 0 22px}.home-banner-viewport{height:calc(100vh - 86px);height:calc(100svh - 86px);min-height:500px}.home-banner-slide{padding:24px 18px}.home-banner-copy{max-width:90%;padding:16px}.home-banner-controls{bottom:10px}}
+/* Let the hero media meet the navigation with no dead strip above it. */
+.home-banner-carousel{margin-top:-8px}
+.home-banner-viewport{height:calc(100vh - 100px);height:calc(100svh - 100px)}
+@media(max-width:700px){.home-banner-carousel{margin-top:-10px}.home-banner-viewport{height:calc(100vh - 76px);height:calc(100svh - 76px)}}
