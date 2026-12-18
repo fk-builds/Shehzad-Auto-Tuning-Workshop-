@@ -83,16 +83,11 @@ var DEFAULT_CONTENT = {
   m2_bio: "Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.",
   m2_image: "/imgs/tech2.jpg",
   hero_eyebrow: "PERFORMANCE / DIAGNOSTICS / KARACHI",
-  hero_scene_label: "01 / PERFORMANCE SYSTEM",
-  hero_scene_hint: "INTERACTIVE 3D · DRAG TO ROTATE",
-  hero_scene_foot: "DESIGNED FOR PRECISION",
-  hero_scroll_hint: "SCROLL TO EXPLORE",
   hero_cta_services: "EXPLORE SERVICES",
   hero_cta_contact: "CONTACT WORKSHOP",
   marquee_text: "PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳",
   intro_title: "MORE THAN A WORKSHOP.", intro_emphasis: "A COMMITMENT TO PRECISION.", intro_link: "OUR APPROACH",
   services_title: "ENGINEERED", services_emphasis: "AROUND YOUR CAR.", services_link: "ALL SERVICES",
-  engine_title: "THE SCIENCE", engine_emphasis: "OF THE DRIVE.", engine_intro: "Explore an original parametric inline-four 3D assembly with schematic proportions. It is educational, not vehicle-specific, not connected to a car, and does not display live diagnostic data.",
   technology_title: "MEASURE FIRST.", technology_emphasis: "THEN MAKE IT RIGHT.", technology_feature_title: "Clear findings.", technology_feature_emphasis: "Confident decisions.", technology_feature_copy: "Computerized diagnostics help identify reported faults and review live vehicle data before repair decisions are made.", technology_link: "EXPLORE TECHNOLOGY",
   story_label: "05 — HOW WE WORK", story_hint: "SCROLL TO MOVE",
   story1_title: "Start with", story1_emphasis: "the evidence.", story1_copy: "Begin with the concern you bring in and a diagnostic check before parts decisions.",
@@ -265,76 +260,7 @@ function applyContent(){
     if (requested && options.some(function(item){return item.value===requested;})) select.value=requested;
   });
   renderReviews();
-  renderHeroShowcase();
-  renderWorkshopScene();
   renderRouteContent();
-}
-function renderWorkshopScene(){
-  var points = Array.prototype.slice.call(document.querySelectorAll('[data-scene-point]'));
-  if (!points.length) return;
-  var detail = document.querySelector('[data-scene-detail]');
-  var title = document.querySelector('[data-scene-title]');
-  var copy = document.querySelector('[data-scene-copy]');
-  var link = document.querySelector('[data-scene-link]');
-  var notes = document.querySelector('[data-scene-notes]');
-  var serviceForPoint = [0, 2, 1, -1];
-  var destinations = ['machinery.html', 'machinery.html', 'machinery.html', 'packages.html'];
-  var leaveTimer;
-  function contentAt(index, pin){
-    var serviceIndex = serviceForPoint[index];
-    var service = serviceIndex >= 0 ? (C.services || [])[serviceIndex] : null;
-    var name = service ? service.t : (C.pkg3_t || 'Workshop Packages');
-    var description = service ? service.p : (C.pkg3_f || C.sub_packages || 'Explore our workshop service packages.');
-    title.textContent = name;
-    copy.textContent = String(description).replace(/\n/g, ' · ');
-    link.setAttribute('href', destinations[index]);
-    detail.hidden = false;
-    points.forEach(function(point, i){
-      point.classList.toggle('active', i === index);
-      point.setAttribute('aria-expanded', i === index ? 'true' : 'false');
-    });
-    detail.dataset.pinned = pin ? 'true' : 'false';
-  }
-  function hide(){
-    if (detail.dataset.pinned === 'true') return;
-    detail.hidden = true;
-    points.forEach(function(point){ point.classList.remove('active'); point.setAttribute('aria-expanded', 'false'); });
-  }
-  points.forEach(function(point, index){
-    point.addEventListener('pointerenter', function(){ clearTimeout(leaveTimer); contentAt(index, false); });
-    point.addEventListener('focus', function(){ clearTimeout(leaveTimer); contentAt(index, false); });
-    point.addEventListener('click', function(){ contentAt(index, true); });
-    point.addEventListener('pointerleave', function(){ leaveTimer = setTimeout(hide, 260); });
-    point.addEventListener('blur', function(){ if (!detail.matches(':hover')) leaveTimer = setTimeout(hide, 260); });
-  });
-  detail.addEventListener('pointerenter', function(){ clearTimeout(leaveTimer); });
-  detail.addEventListener('pointerleave', function(){ leaveTimer = setTimeout(hide, 260); });
-  document.querySelector('[data-scene-close]').addEventListener('click', function(){ detail.dataset.pinned = 'false'; hide(); });
-  document.addEventListener('keydown', function(event){ if (event.key === 'Escape') { detail.dataset.pinned = 'false'; hide(); } });
-  if (notes) {
-    notes.replaceChildren();
-    for (var i = 0; i < 4; i++) {
-      var service = (C.services || [])[i];
-      var item = document.createElement('article'); item.className = 'scene-note';
-      var heading = document.createElement('h3'); heading.textContent = service ? service.t : (i === 3 ? 'Workshop Packages' : 'Workshop Services');
-      var text = document.createElement('p'); text.textContent = service ? String(service.p || '').split('\n').slice(0, 2).join(' · ') : (C.sub_packages || 'Professional care from experienced technicians.');
-      item.append(heading, text); notes.appendChild(item);
-    }
-  }
-}
-function renderHeroShowcase(){
-  var track = document.querySelector('[data-hero-cards]');
-  if (!track) return;
-  var photos = Array.isArray(C.gallery) ? C.gallery.filter(function(url){ return typeof url === 'string' && url.trim(); }) : [];
-  if (!photos.length && C.hero_image) photos = [C.hero_image];
-  if (!photos.length) return;
-  var loopPhotos = photos.concat(photos);
-  track.innerHTML = loopPhotos.map(function(url, i){
-    return '<div class="hero-card glass-card"><img src="'+String(url).replace(/&/g,'&amp;').replace(/\"/g,'&quot;')+'" alt="Featured workshop car '+(i % photos.length + 1)+'" loading="lazy"><span class="hero-card-shine"></span></div>';
-  }).join('');
-  track.style.setProperty('--reel-duration', Math.max(18, photos.length * 5) + 's');
-  var fallback = document.querySelector('.hero-fallback');
-  if (fallback) fallback.style.display = 'none';
 }
 function saveContent(patch){
   try {
@@ -458,7 +384,7 @@ function initPremiumPointer(){
   var x = -100, y = -100, tx = x, ty = y, raf = 0;
   function frame(){
     x += (tx - x) * .24; y += (ty - y) * .24;
-    cursor.style.transform = 'translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+    cursor.style.transform = 'translate('+x+'px,'+y+'px) translate(-50%,-50%)';
     raf = requestAnimationFrame(frame);
   }
   document.addEventListener('pointermove', function(event){ tx = event.clientX; ty = event.clientY; cursor.classList.add('is-visible'); }, {passive:true});

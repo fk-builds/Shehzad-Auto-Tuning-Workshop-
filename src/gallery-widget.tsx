@@ -1,7 +1,7 @@
 import React from 'react';
 import './widget.css';
 import { createRoot } from 'react-dom/client';
-import HangingGlassGallery, { type GlassImage } from '../components/ui/hanging-glass-gallery';
+import WorkshopGallery, { type WorkshopImage } from '../components/ui/workshop-gallery';
 
 declare global {
   interface Window {
@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-function imagesFromWorkshop(): GlassImage[] {
+function imagesFromWorkshop(): WorkshopImage[] {
   // Remote content can legitimately contain an empty gallery. Keep the page
   // populated from the site's established workshop media until staff add CMS media.
   const cmsUrls = Array.isArray(window.C?.gallery) ? window.C.gallery : [];
@@ -24,7 +24,7 @@ function imagesFromWorkshop(): GlassImage[] {
 }
 
 async function mountWorkshopGallery() {
-  const host = document.querySelector<HTMLElement>('[data-hanging-glass-gallery]');
+  const host = document.querySelector<HTMLElement>('[data-workshop-gallery]');
   if (!host || host.dataset.mounted === 'true') return;
   // Module scripts may run while the document is interactive but before the
   // classic CMS listener has started. Wait for it, then wait for remote CMS data.
@@ -33,13 +33,11 @@ async function mountWorkshopGallery() {
   }
   if (window.SA_READY) await window.SA_READY;
   const root = createRoot(host);
-  root.render(<HangingGlassGallery
+  root.render(<WorkshopGallery
     images={imagesFromWorkshop()}
     eyebrow="SHEHZAD AUTO · WORKSHOP MEDIA"
     title={<>Inside the <em>workshop.</em></>}
-    caption="Drag to explore. Select a pane to reveal another photo from the workshop media library. These images are not presented as verified customer case studies."
-    autoPlay
-    height="100svh"
+    caption="Browse the workshop media library and select any image to view it larger. These images are not presented as verified customer case studies."
   />);
   host.dataset.mounted = 'true';
 }

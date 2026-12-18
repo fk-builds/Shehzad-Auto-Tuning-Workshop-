@@ -1,6 +1,6 @@
 # Shehzad Auto Tuning Workshop
 
-Static multi-page business site built by a Python standard-library generator and progressive browser JavaScript. The 3D scenes use a locally vendored Three.js module and original procedural geometry; there is no third-party vehicle model.
+Static multi-page business site built by a Python standard-library generator and progressive browser JavaScript. Workshop imagery uses existing project assets; the public experience has no WebGL scenes or 3D engine/car models.
 
 ## Build and test
 
@@ -26,11 +26,9 @@ The root Python build has no third-party dependency. `requirements.txt` remains 
 - `site/style.css`: shared responsive design system and motion/accessibility rules.
 - `site/common.js`: CMS rendering, locally vendored Supabase SDK integration, drawer, route data binding, and source-linked review rendering.
 - `site/admin.js`: secure staff sign-in; edit homepage section copy, contact/location/legal-draft fields; add/edit/remove services, process steps, verified-source reviews and gallery media; manage booking/message inbox. Content stays in the existing Supabase `site_content` JSON; no schema migration.
-- Our Work gallery is enhanced by a React + TypeScript + Three.js glass-gallery widget at `components/ui/hanging-glass-gallery.tsx`. It receives the workshop media list from the existing CMS and uses a non-WebGL scrolling fallback; it does not load stock-image URLs.
+- Our Work gallery is a responsive, accessible 2D image grid at `components/ui/workshop-gallery.tsx`. It receives the workshop media list from the existing CMS and opens images in a simple viewer; no WebGL or 3D renderer is used.
 - The static site is assembled for Vercel by `npm run build`; see `WORKSHOP_WEBAPP_SETUP.md` for the React/shadcn-style component directory, Tailwind, TypeScript and build workflow.
-- `site/experience.js`: lazy Three.js import; interactive original parametric inline-four engine assembly with coherent subsystem explosion, piston/crank/valve cycle, component isolation, generic scanner, throttle airflow and injector-cleaning concept; scroll story, reveal, marquee support and image dialog. Engine content is educational, not vehicle-specific CAD or live diagnostics.
-- `site/vendor/gsap.min.js` and `ScrollTrigger.min.js`: locally vendored GSAP 3.15.1 and ScrollTrigger, used for scroll-scrubbed engine assembly (native scroll fallback and reduced-motion support remain available). See `site/vendor/GSAP-LICENSE.txt`.
-- `site/vendor/three.module.min.js` and its `three.core.min.js` dependency: Three.js 0.180.0, licensed MIT.
+- `site/experience.js`: lightweight scroll story, reveal, navigation progress, reduced-motion-aware button movement, image dialog and page-entry helpers. No scene renderer or 3D model code.
 - `site/vendor/supabase.umd.js`: locally hosted `@supabase/supabase-js` 2.120.1 UMD bundle, licensed MIT. Both vendors' adjacent license files and `ASSET_MANIFEST.md` contain provenance.
 - `supabase/migrations/`: existing workshop database and media-storage migrations. No database schema or production data was changed by this work.
 
@@ -55,7 +53,6 @@ See `ASSET_MANIFEST.md`. The owner/source/license provenance of the legacy JPEGs
 
 ## Accessibility and runtime notes
 
-- The car/engine scenes require WebGL; when WebGL or the local module is unavailable, the scene hides and the business information remains readable.
-- Canvas supports drag-to-orbit, keyboard camera controls and wheel zoom; engine wheel zoom uses Ctrl+scroll so regular scroll can scrub the timeline. Mobile has on-screen zoom controls. Component buttons isolate technical 3D geometry.
+- Public pages contain no WebGL canvases or 3D car/engine models. The hero uses a static workshop photo and Our Work uses a responsive 2D media grid.
 - Animations honor `prefers-reduced-motion`; mobile horizontal storytelling switches to touch scroll-snap.
-- Run `node tests/test_engine_assembly.mjs` to instantiate the 3D model and assert component groups/linkages. JSDOM-based accessibility and mocked admin/form checks are run, but browser rendering remains outstanding: the sandbox cannot launch its npm-fetched Chromium because Linux `libnspr4`/`libnss3`/`libnssutil3` shared libraries are absent. Real-device responsiveness, WebGL visual acceptance, touch gestures and rendered contrast need a full browser environment. See `PROJECT_EXECUTION_CHECKLIST.md`.
+- Run `node tests/test_engine_assembly.mjs` to assert that former model/canvas markup is absent and the gallery remains 2D. Build and route checks pass; desktop/mobile browser rendering remains unverified because the available Chromium runtime lacks required Linux shared libraries. See `PROJECT_EXECUTION_CHECKLIST.md`.

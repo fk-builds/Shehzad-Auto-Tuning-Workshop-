@@ -25,9 +25,9 @@
 
 ## Dependency and asset inventory/current changes
 
-- Root generator now uses Python standard library only; Pillow/base64 embedding was removed.
-- Three.js 0.180.0 is vendored locally under `site/vendor/` with its MIT license file. The browser loads the module only on pages containing a 3D canvas. No npm runtime package installation or external model hotlink is required.
-- `site/experience.js` builds original generic low-poly car and engine geometry procedurally; it does not claim to model a named car/engine configuration. This is genuine WebGL geometry, not a static image, but its visual quality and performance have not been browser-tested here.
+- Root generator uses Python standard library only; Pillow/base64 embedding was removed.
+- The public site no longer includes Three.js, GSAP/ScrollTrigger scene dependencies, WebGL canvases, or procedural engine/car model code. The former interactive 3D engine/car sections have been removed from the public routes.
+- `site/experience.js` now contains lightweight scroll-story, reveal, navigation progress, reduced-motion-aware button movement, and image dialog helpers only. The public media gallery is a responsive 2D image grid with a simple image viewer.
 - CSS and shared scripts now load from local files; existing media files are referenced locally instead of embedded repeatedly in every generated document.
 - Existing images: `imgs/car.jpg`, `imgs/hero.jpg`, `imgs/tech1.jpg`, `imgs/tech2.jpg`; logo `logo2.png`. Their source/license provenance is absent from the checkout; see `ASSET_MANIFEST.md`. They are called workshop media, not verified client jobs.
 - Supabase JavaScript SDK remains loaded from its existing jsDelivr URL. This sandbox cannot visually verify the live third-party request.
@@ -36,7 +36,7 @@
 
 - Original legacy `.html` pages remain.
 - Static extensionless route directories are generated for `/`, `/about/`, `/services/`, the six default service slugs, `/technology/`, `/projects/`, four workshop-media detail pages, `/reviews/`, `/contact/`, `/book/`, `/faq/`, `/privacy/`, and `/terms/`.
-- Home now has 13 major sections including lazy Three.js hero/engine, marquee, editorial/services/technology, pinned horizontal story, gallery lightbox, honest review state, contact/area-search, CTA and footer.
+- Home retains its editorial/services/technology sections, 2D workshop photography, horizontal process story, CMS-driven gallery, review state, contact/area-search, CTA and footer; the 3D car/engine scenes are removed.
 - SEO metadata, canonical URLs, Open Graph tags, basic `AutoRepair` JSON-LD, `robots.txt`, and `sitemap.xml` are generated.
 - Reviews and customer-job records are not available in audited content. The output explicitly avoids invented review text, ratings, customer identities, project claims and fake before/after evidence.
 - Google Maps links now use the user-provided short URL `https://maps.app.goo.gl/r11hXGpBVCf7GV2y8` and are labeled as the workshop pin. The URL was provided by the business owner in chat but was not resolved/independently verified in this sandbox.
@@ -44,10 +44,10 @@
 ## Test evidence and limitations
 
 - `python build.py` succeeds and emits all route documents.
-- `python -m unittest discover -s tests -v`: seven static route/asset/metadata/schema-contract tests pass.
-- `node --check` passes for `site/common.js`, `site/admin.js`, `site/experience.js`; `python -m py_compile build.py` and `git diff --check` pass.
-- Local static HTTP server returned HTTP 200 for all top-level routes, sample nested service/project routes, CSS, JS, vendored Three.js, sitemap and robots.
-- No Chromium/Chrome executable is installed in this environment. Actual 3D rendering, viewport screenshots, responsive checks, keyboard/touch behavior, visual overflow, browser console and real Supabase submission remain untested. See `PROJECT_EXECUTION_CHECKLIST.md`.
+- `npm test` rebuilds the static application and runs nine route/content/accessibility contract tests; the dedicated scene-removal check is `node tests/test_engine_assembly.mjs`.
+- `node --check` passes for `site/common.js`, `site/admin.js`, `site/experience.js`; `python -m py_compile build.py` and `git diff --check` are used as static checks.
+- Local static HTTP server route checks and DOM smoke checks were run for the generated homepage and key routes.
+- Chromium/Chrome is unavailable in this environment because required shared libraries are missing. Rendered viewport screenshots and visual overflow review remain unverified. See `PROJECT_EXECUTION_CHECKLIST.md`.
 
 ## Research boundary
 

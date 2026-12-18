@@ -1,5 +1,8 @@
 # Website architecture implementation checklist (2026-12-16)
 
+## Superseding implementation note (2026-12-16)
+The earlier 3D scene/gallery checklist entries below are historical and have been reversed at the user's request. Current source removes the public car/engine WebGL scenes and replaces the gallery with a flat 2D accessible image grid. Three.js/GSAP scene assets and runtime dependencies were removed. Verify current implementation with `npm test` and `node tests/test_engine_assembly.mjs`.
+
 ## Requested public architecture
 - [x] Generator defines the eight primary routes: `/`, `/about/`, `/services/`, `/technology/`, `/pricing/`, `/work/`, `/contact/`, `/book-appointment`.
 - [x] Seven-item ordinary navigation: Home, About, Services, Technology, Pricing, Our Work, Contact; appointment remains a separate CTA.
@@ -21,7 +24,7 @@
 - [x] Added Vercel redirects from retired legacy URLs to their current routes to prevent stale pages/links from breaking.
 
 ## Our Work interactive gallery and frontend build
-- [x] Added the supplied glass-gallery interaction as a reusable React + TypeScript component under `components/ui/hanging-glass-gallery.tsx`, with deterministic shard helpers, responsive canvas sizing, reduced-motion handling, WebGL fallback and cleanup.
+- [x] Historical gallery implementation was replaced at the user's request with the current flat, accessible React + TypeScript image gallery under `components/ui/workshop-gallery.tsx`; no glass-shard or WebGL effect remains.
 - [x] Connected Our Work to the existing workshop media library. No stock portrait URLs are loaded, and captions avoid claiming customer case studies.
 - [x] Added root Vite/React/Three, TypeScript, Tailwind/PostCSS and shadcn-compatible aliases/config; added a static-site assembly step for Vercel.
 - [x] Added `WORKSHOP_WEBAPP_SETUP.md` with component/style paths and repeatable build instructions.

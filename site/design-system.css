@@ -63,18 +63,13 @@ body .experience-hero .hero-copy h1 em{color:#528e52!important}
 body .experience-hero .hero-copy>p{color:var(--muted)!important}
 body .experience-hero .hero-contact{color:var(--copy)!important}
 body .experience-hero .eyebrow,body .experience-home .section-number{color:#528e52!important}
-body .hero-3d-wrap{border:1px solid var(--hairline)!important;border-radius:4px!important;background:radial-gradient(ellipse at 50% 46%,#f1f4f2,#e8eeeb 72%,#e3e8e5)!important;box-shadow:0 22px 60px rgba(18,28,22,.08)!important}
-body .hero-3d-wrap::before{background:linear-gradient(0deg,rgba(237,241,239,.8),transparent 34%,transparent 80%,rgba(237,241,239,.32))!important}
-body .hero-3d-label,body .hero-3d-foot{color:#606b63!important}
-body .hero-3d-wrap .scene-loading{color:#5d675f}
 body .marquee-band{background:var(--bone)!important;border-color:var(--hairline)!important}
 body .marquee-track span{color:var(--copy)!important}
 body .horizontal-story{background:var(--bone)!important;border-color:var(--hairline)!important}
 body .story-rail .story-panel{background:#fff!important;border-color:var(--hairline)!important}
 body .story-panel::before{border-color:#1718180a}
 body .story-panel>span{color:#528e52!important}
-body .engine-controls button{color:var(--ink)!important}
-@media(max-width:720px){body .experience-hero{min-height:0;padding:38px 20px 26px;background:linear-gradient(180deg,#fff,#f7f8f8)!important}body .experience-hero .hero-copy h1{font-size:clamp(38px,10vw,58px)}body .hero-3d-wrap{border-radius:14px!important}}
+@media(max-width:720px){body .experience-hero{min-height:0;padding:38px 20px 26px;background:linear-gradient(180deg,#fff,#f7f8f8)!important}body .experience-hero .hero-copy h1{font-size:clamp(38px,10vw,58px)}}
 
 /* Full-screen home banner and soft photographic treatment. */
 body .home-banner-carousel{width:100%;margin:0 0 0!important;position:relative}
@@ -148,12 +143,6 @@ body .story-panel{background:var(--bone)!important;border-color:var(--hairline)!
 body .story-panel h3{color:var(--ink)!important}
 body .story-panel p{color:var(--muted)!important}
 body .tech-copy{background:#fff!important}
-body .engine-lab,body .engine-stage{background:var(--bone)!important;border-color:var(--hairline)!important}
-body .engine-info{background:#fff!important;color:var(--copy)!important}
-body .engine-info h3{color:var(--ink)!important}
-body .engine-controls button{border-color:var(--hairline)!important;background:#fff!important;color:var(--copy)!important}
-body .engine-controls button:hover,body .engine-controls button[aria-pressed="true"]{border-color:var(--lime)!important;background:var(--lime-soft)!important;color:#315331!important}
-body .engine-help,body .engine-disclaimer{color:var(--muted)!important}
 @media(max-width:700px){
  body .sec{padding:62px 0}
  body .sec .container,body .inner-experience-page{width:calc(100% - 40px)}

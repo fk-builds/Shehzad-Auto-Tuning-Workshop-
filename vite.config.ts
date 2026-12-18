@@ -15,7 +15,7 @@ export default defineConfig({
       entry: resolve(here, 'src/gallery-widget.tsx'),
       name: 'WorkshopGalleryWidget',
       formats: ['iife'],
-      fileName: () => 'hanging-glass-gallery.js',
+      fileName: () => 'workshop-gallery.js',
     },
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
