@@ -313,9 +313,12 @@ function initDrawer(){
   var ov = document.getElementById('overlay'), dr = document.getElementById('drawer');
   if (!ov || !dr) return;
   var trigger = null;
+  var menuToggle = document.querySelector('[data-open-drawer]');
+  var menuCheckbox = menuToggle && menuToggle.querySelector('input[type="checkbox"]');
   dr.inert = true;
   function open(event){
-    trigger = event && event.currentTarget;
+    trigger = menuToggle || (event && event.currentTarget);
+    if (menuCheckbox) menuCheckbox.checked = true;
     dr.inert = false;
     ov.classList.add('show'); dr.classList.add('show'); dr.setAttribute('aria-hidden','false');
     if (trigger) { trigger.setAttribute('aria-expanded','true'); trigger.setAttribute('aria-label','Close site menu'); }
@@ -324,10 +327,16 @@ function initDrawer(){
   }
   function close(){
     ov.classList.remove('show'); dr.classList.remove('show'); dr.setAttribute('aria-hidden','true'); dr.inert = true;
+    if (menuCheckbox) menuCheckbox.checked = false;
     if (trigger) { trigger.setAttribute('aria-expanded','false'); trigger.setAttribute('aria-label','Open site menu'); trigger.focus(); }
     document.body.style.overflow = '';
   }
-  document.querySelectorAll('[data-open-drawer]').forEach(function(b){ b.addEventListener('click', open); });
+  if (menuToggle && menuCheckbox) {
+    menuCheckbox.addEventListener('change', function(){ if (menuCheckbox.checked) open(); else close(); });
+    menuToggle.addEventListener('keydown', function(event){
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); menuCheckbox.checked = !menuCheckbox.checked; menuCheckbox.dispatchEvent(new Event('change', {bubbles:true})); }
+    });
+  } else document.querySelectorAll('[data-open-drawer]').forEach(function(b){ b.addEventListener('click', open); });
   ov.addEventListener('click', close);
   document.querySelectorAll('.d-close').forEach(function(b){ b.addEventListener('click', close); });
   dr.querySelectorAll('a[href]').forEach(function(a){ a.addEventListener('click', close); });

@@ -73,7 +73,10 @@ def nav(active):
   <div class="cta">
     <div class="site-theme-wrap nav-theme"><span>Theme</span><div id="site-theme-control-desktop" data-pull-theme="site" aria-label="Pull to switch website theme"></div></div>
     <a class="btn btn-red nav-appointment" href="/book-appointment">{IC['cal']}<span data-bind="nav_btn">Book an Appointment</span></a>
-    <button class="burger" data-open-drawer aria-label="Open site menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">{IC['burger']}</button>
+    <label class="burger uiverse-menu-button" for="site-menu-toggle" data-open-drawer role="button" tabindex="0" aria-label="Open site menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
+      <input id="site-menu-toggle" type="checkbox" aria-hidden="true" tabindex="-1">
+      <span class="top"></span><span class="mid"></span><span class="bot"></span>
+    </label>
   </div>
 </div></nav>'''
 
@@ -219,6 +222,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/plasma-page-details.css">
 <link rel="stylesheet" href="/site/plasma-reference.css">
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
+{'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">

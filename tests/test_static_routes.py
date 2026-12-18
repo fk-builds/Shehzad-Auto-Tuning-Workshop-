@@ -5,6 +5,20 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 
 class GeneratedWebsiteTests(unittest.TestCase):
+    def test_uiverse_checkbox_menu_replaces_hamburger_accessibly(self):
+        for route in ["index.html", "about/index.html", "contact/index.html"]:
+            html = (ROOT / route).read_text()
+            self.assertIn('class="burger uiverse-menu-button"', html)
+            self.assertIn('id="site-menu-toggle" type="checkbox"', html)
+            self.assertIn('role="button" tabindex="0"', html)
+            self.assertIn('/site/uiverse-menu-checkbox.css', html)
+        css = (ROOT / "site/uiverse-menu-checkbox.css").read_text()
+        self.assertIn("From Uiverse.io by Jack17432", css)
+        self.assertIn(':checked~span.top', css)
+        common = (ROOT / "site/common.js").read_text()
+        self.assertIn("menuCheckbox.addEventListener('change'", common)
+        self.assertIn("event.key === 'Enter' || event.key === ' '", common)
+
     def test_uiverse_send_button_replaces_contact_submit(self):
         for route in ["contact.html", "contact/index.html"]:
             html = (ROOT / route).read_text()
@@ -139,7 +153,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v14", worker)
+        self.assertIn("shehzad-shell-v15", worker)
+        self.assertIn("/site/uiverse-menu-checkbox.css", worker)
         self.assertIn("/site/uiverse-send-button.css", worker)
         self.assertIn("/site/uiverse-play-button.css", worker)
         self.assertIn("/site/plasma-reference.css", worker)
