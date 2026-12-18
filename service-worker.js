@@ -1,5 +1,5 @@
 /* Static shell only: never cache booking/contact POSTs, CMS data, or admin responses. */
-const CACHE_NAME = 'shehzad-shell-v9';
+const CACHE_NAME = 'shehzad-shell-v10';
 const SHELL = [
   '/offline.html',
   '/manifest.webmanifest',
@@ -7,6 +7,7 @@ const SHELL = [
   '/site/design-system.css',
   '/site/page-compositions.css',
   '/site/home-editorial.css',
+  '/site/plasma-workshop.css',
   '/site/common.js',
   '/site/experience.js',
   '/site/icons/app-icon.svg',
