@@ -73,12 +73,12 @@ var DEFAULT_CONTENT = {
   pkg2_t: "Complete EFI & Throttle Service", pkg2_price: "4,500", pkg2_per: "/ vehicle",
   pkg2_f: "All basic computer scan features\nUltrasonic fuel injector bath\nElectronic throttle body decoking\nMAF & MAP sensor chemical cleansing\nTarget idle RPM computer relearn",
   pkg3_t: "7-Step Signature Master Package", pkg3_price: "7,500", pkg3_per: "/ comprehensive",
-  pkg3_f: "Full complete EFI & throttle overhaul\nSpark plugs inspection, clean & re-gap\nCatalytic converter chemical backwash\nFuel pressure regulator & pump telemetry\nUstaad Shahzad dynamic road validation",
-  m1_name: "Shahzad Ustaad", m1_role: "Lead Diagnostician",
+  pkg3_f: "Full complete EFI & throttle overhaul\nSpark plugs inspection, clean & re-gap\nCatalytic converter chemical backwash\nFuel pressure regulator & pump telemetry\nShehzad dynamic road validation",
+  m1_name: "Shehzad", m1_role: "Lead Diagnostician",
   m1_spec: "18+ years · Japanese JDM & Hybrid EFI systems",
   m1_bio: "Master diagnostician specializing in ECU communication protocols, fuel trim recovery, catalytic converter flow calibration, and complex intermittent wiring faults.",
   m1_image: "/imgs/tech1.jpg",
-  m2_name: "Asif Ustaad", m2_role: "Mechanical Tuner",
+  m2_name: "Asif", m2_role: "Mechanical Tuner",
   m2_spec: "16+ years · Engine overhaul & valve calibration",
   m2_bio: "Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.",
   m2_image: "/imgs/tech2.jpg",
@@ -228,7 +228,11 @@ function applyContent(){
     if (!(k in C)) return;
     if (el.tagName === 'UL') { el.replaceChildren(); String(C[k]).split('\n').forEach(function(text){ var li=document.createElement('li'); li.textContent=text; el.appendChild(li); }); }
     else if (/^s[1-4]l$/.test(k)) el.innerHTML = escapeHTML(C[k]).replace(/&lt;br\s*\/?&gt;/gi,'<br>');
-    else el.textContent = String(C[k] == null ? '' : C[k]);
+    else {
+      var value = C[k] == null ? '' : C[k];
+      if (k === 'm1_name' || k === 'm2_name') value = String(value).replace(/\s+Ustaad\b/ig, '');
+      el.textContent = String(value);
+    }
   });
   document.querySelectorAll('[data-bind-img]').forEach(function(el){
     var k = el.getAttribute('data-bind-img');

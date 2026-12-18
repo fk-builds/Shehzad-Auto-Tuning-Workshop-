@@ -21,6 +21,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('href="/book-appointment"', html)
         self.assertIn('aria-label="Primary navigation"', html)
         self.assertIn('aria-current="page"', html)
+        self.assertNotIn('Shahzad Ustaad', html)
+        self.assertNotIn('Asif Ustaad', html)
         self.assertIn('aria-haspopup="dialog"', html)
         self.assertIn('nav.is-scrolled', (ROOT / "site/style.css").read_text())
         self.assertIn('data-open-drawer', html)

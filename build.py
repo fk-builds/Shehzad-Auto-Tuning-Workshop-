@@ -53,8 +53,8 @@ def topbar():
     return f'''<div class="topbar"><div class="container">
   <span class="titem email-t">{IC['mail']}<a data-bind-href="c_email" data-bind="c_email" href="mailto:shehzadautotuningworkshop@gmail.com">shehzadautotuningworkshop@gmail.com</a></span>
   <span style="display:flex;gap:22px">
-    <span class="titem">{IC['phone']}Shehzad Ustaad: <b data-bind="m1_phone">0305-9386182</b></span>
-    <span class="titem phone-2">{IC['phone']}Asif Ustaad: <b data-bind="m2_phone">0345-9387182</b></span>
+    <span class="titem">{IC['phone']}Shehzad: <b data-bind="m1_phone">0305-9386182</b></span>
+    <span class="titem phone-2">{IC['phone']}Asif: <b data-bind="m2_phone">0345-9387182</b></span>
   </span>
 </div></div>'''
 
@@ -149,8 +149,8 @@ def footer():
     <div class="f-col"><h4>Quick Links</h4><ul>{q}</ul></div>
     <div class="f-col"><h4>Contact Info</h4>
       <div class="f-ci">{IC['mail']}<a data-bind-href="c_email" data-bind="c_email" href="mailto:shehzadautotuningworkshop@gmail.com">shehzadautotuningworkshop@gmail.com</a></div>
-      <div class="f-ci">{IC['phone']}<span>Shahzad Ustaad: <b data-bind="m1_phone" style="color:#fff">0305-9386182</b></span></div>
-      <div class="f-ci">{IC['phone']}<span>Asif Ustaad: <b data-bind="m2_phone" style="color:#fff">0345-9387182</b></span></div>
+      <div class="f-ci">{IC['phone']}<span>Shehzad: <b data-bind="m1_phone" style="color:#fff">0305-9386182</b></span></div>
+      <div class="f-ci">{IC['phone']}<span>Asif: <b data-bind="m2_phone" style="color:#fff">0345-9387182</b></span></div>
     </div>
     <div class="f-col"><h4>Information</h4><a class="btn btn-red" style="margin:8px 0" href="/book-appointment">Book an Appointment</a>
       <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/work/">Reviews</a></li></ul>
@@ -164,8 +164,8 @@ def footer():
 def masters_block():
     return f'''<div class="masters-grid">
   <div class="master">
-    <div class="photo"><img data-bind-img="m1_image" alt="Shahzad Ustaad"></div>
-    <h3 data-bind="m1_name">Shahzad Ustaad</h3>
+    <div class="photo"><img data-bind-img="m1_image" alt="Shehzad"></div>
+    <h3 data-bind="m1_name">Shehzad</h3>
     <span class="role" data-bind="m1_role">Lead Diagnostician</span>
     <div class="spec" data-bind="m1_spec">18+ years · Japanese JDM &amp; Hybrid EFI systems</div>
     <p class="bio" data-bind="m1_bio">Master diagnostician specializing in ECU communication protocols, fuel trim recovery, catalytic converter flow calibration, and complex intermittent wiring faults.</p>
@@ -175,8 +175,8 @@ def masters_block():
     </div>
   </div>
   <div class="master">
-    <div class="photo"><img data-bind-img="m2_image" alt="Asif Ustaad"></div>
-    <h3 data-bind="m2_name">Asif Ustaad</h3>
+    <div class="photo"><img data-bind-img="m2_image" alt="Asif"></div>
+    <h3 data-bind="m2_name">Asif</h3>
     <span class="role" data-bind="m2_role">Mechanical Tuner</span>
     <div class="spec" data-bind="m2_spec">16+ years · Engine overhaul &amp; valve calibration</div>
     <p class="bio" data-bind="m2_bio">Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.</p>
