@@ -1,5 +1,5 @@
 /* Static shell only: never cache booking/contact POSTs, CMS data, or admin responses. */
-const CACHE_NAME = 'shehzad-shell-v4';
+const CACHE_NAME = 'shehzad-shell-v5';
 const SHELL = [
   '/offline.html',
   '/manifest.webmanifest',
