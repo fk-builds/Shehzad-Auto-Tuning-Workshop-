@@ -5,6 +5,21 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 
 class GeneratedWebsiteTests(unittest.TestCase):
+    def test_uiverse_pricing_wallet_uses_requested_prices(self):
+        pricing = (ROOT / "pricing/index.html").read_text()
+        common = (ROOT / "site/common.js").read_text()
+        for index, price in enumerate(["1,000", "2,500", "4,000"], 1):
+            self.assertIn(f'data-bind-text="pkg{index}_price"', pricing)
+            self.assertIn(f'pkg{index}_price: "{price}"', common)
+        self.assertEqual(pricing.count('class="uiverse-plan-card'), 3)
+        self.assertEqual(pricing.count('class="uiverse-package-detail"'), 3)
+        self.assertIn('/site/uiverse-pricing-cards.css', pricing)
+        self.assertNotIn('Price not published', pricing)
+        css = (ROOT / "site/uiverse-pricing-cards.css").read_text()
+        self.assertIn("From Uiverse.io by byllzz", css)
+        self.assertIn(".uiverse-wallet:hover .uiverse-plan-efi", css)
+        self.assertIn("@keyframes uv-package-slide-in", css)
+
     def test_uiverse_checkbox_menu_replaces_hamburger_accessibly(self):
         for route in ["index.html", "about/index.html", "contact/index.html"]:
             html = (ROOT / route).read_text()
@@ -153,7 +168,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v15", worker)
+        self.assertIn("shehzad-shell-v16", worker)
+        self.assertIn("/site/uiverse-pricing-cards.css", worker)
         self.assertIn("/site/uiverse-menu-checkbox.css", worker)
         self.assertIn("/site/uiverse-send-button.css", worker)
         self.assertIn("/site/uiverse-play-button.css", worker)
@@ -262,6 +278,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertNotIn('Interactive 3D', home)
         self.assertIn('class="hero-media-card"', home)
         pricing = (ROOT / "pricing/index.html").read_text()
-        self.assertIn('Price not published', pricing)
+        self.assertIn('uiverse-package-grid', pricing)
+        self.assertIn('PKR', pricing)
 
 if __name__ == "__main__": unittest.main()

@@ -224,6 +224,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
 {'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
+{'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -341,8 +342,35 @@ machinery_body = chrome('machinery', f'''
 </div></section>
 ''')
 
-packages_body = chrome('pricing', f'''{page_hero('<span>Clear</span>', 'h_packages_red', 'h_packages_red', 'Service prices are not published. Contact the workshop for a current vehicle-specific quote.')}
-<main class="inner-experience-page container"><section class="price-grid"><article class="price"><div class="tier">SERVICE QUOTE</div><h2>Price not published</h2><p>Ask the workshop to confirm the current price for your vehicle and selected service.</p><a class="btn btn-blue" href="/contact/">ASK FOR A QUOTE</a></article></section></main>''')
+def uiverse_package_cards():
+    cards = []
+    details = []
+    plans = [(1, 'BASE / DIAGNOSTICS', 'uiverse-plan-basic'), (2, 'ENGINE / EFI', 'uiverse-plan-efi'), (3, 'FULL WORKSHOP PACKAGE', 'uiverse-plan-master')]
+    for index, label, class_name in plans:
+        cards.append(f'''<article class="uiverse-plan-card {class_name}">
+  <div class="uiverse-card-inner">
+    <div class="uiverse-card-top"><span>{label}</span><span class="uiverse-chip" aria-hidden="true"></span></div>
+    <div class="uiverse-card-bottom">
+      <div class="uiverse-card-info"><span class="uiverse-label">WORKSHOP PACKAGE</span><span class="uiverse-value" data-bind-text="pkg{index}_t">Package</span></div>
+      <div class="uiverse-card-price"><span class="uiverse-price-currency">PKR</span><span class="uiverse-price-value" data-bind-text="pkg{index}_price">0</span><span class="uiverse-price-unit" data-bind-text="pkg{index}_per">/ vehicle</span></div>
+    </div>
+  </div>
+</article>''')
+        details.append(f'''<article class="uiverse-package-detail"><span class="uiverse-package-index">PACKAGE 0{index}</span><h3 data-bind-text="pkg{index}_t">Workshop package</h3><p class="uiverse-package-amount">PKR <span data-bind-text="pkg{index}_price">0</span> <small data-bind-text="pkg{index}_per">/ vehicle</small></p><ul data-bind="pkg{index}_f"></ul><a class="uiverse-package-link" href="/book-appointment">Request this package <span aria-hidden="true">↗</span></a></article>''')
+    return f'''<section class="uiverse-pricing-section" data-uiverse-pricing>
+  <header class="uiverse-pricing-heading"><span class="section-number">WORKSHOP PRICING / 01</span><h2>Choose a service<br><em>for your vehicle.</em></h2><p>Published workshop package prices in PKR. Confirm vehicle suitability and current availability with the team.</p></header>
+  <div class="uiverse-app-container"><div class="uiverse-wallet" aria-label="Stack of Shehzad Auto workshop package cards">
+    <div class="uiverse-wallet-back" aria-hidden="true"></div>{''.join(cards)}
+    <div class="uiverse-pocket"><svg class="uiverse-pocket-svg" viewBox="0 0 280 160" fill="none" aria-hidden="true"><path d="M 0 20 C 0 10, 5 10, 10 10 C 20 10, 25 25, 40 25 L 240 25 C 255 25, 260 10, 270 10 C 275 10, 280 10, 280 20 L 280 120 C 280 155, 260 160, 240 160 L 40 160 C 20 160, 0 155, 0 120 Z" fill="#1e341e"></path><path d="M 8 22 C 8 16, 12 16, 15 16 C 23 16, 27 29, 40 29 L 240 29 C 253 29, 257 16, 265 16 C 268 16, 272 16, 272 22 L 272 120 C 272 150, 255 152, 240 152 L 40 152 C 25 152, 8 152, 8 120 Z" stroke="#3d5635" stroke-width="1.5" stroke-dasharray="6 4"></path></svg>
+      <div class="uiverse-pocket-content"><div class="uiverse-balance-slot"><div class="uiverse-balance-stars" aria-hidden="true">SATW</div><div class="uiverse-balance-real">3 service packages</div></div><div class="uiverse-balance-label">Workshop packages</div><div class="uiverse-eye-wrap" aria-hidden="true"><svg class="uiverse-eye uiverse-eye-slash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="3" y1="3" x2="21" y2="21"></line></svg><svg class="uiverse-eye uiverse-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+    </div>
+  </div></div>
+  <div class="uiverse-package-grid">{''.join(details)}</div>
+  <div class="uiverse-pricing-note"><p>Need help choosing? Contact the workshop with your vehicle details before booking.</p><a class="btn btn-blue" href="/contact/">Ask the workshop</a></div>
+</section>'''
+
+packages_body = chrome('pricing', f'''{page_hero('<span>Pricing</span>', 'h_packages_red', 'h_packages_red', 'Workshop packages and current prices in Pakistani rupees.')}
+<main class="inner-experience-page container">{uiverse_package_cards()}</main>''')
 
 gallery_body = chrome('gallery', f'''
 {page_hero('<span data-bind="h_gallery">Workshop</span>', 'h_gallery_red', 'h_gallery_red', 'Inside our workshop — bays, bench, machinery and the cars that come through the door.')}
