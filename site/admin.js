@@ -53,7 +53,7 @@ function renderApp(){
   document.getElementById('a-who').textContent = who();
   document.querySelectorAll('.a-tab').forEach(function(t){ t.addEventListener('click', function(){ setTab(t.getAttribute('data-tab')); }); });
   bindAdminTools();
-  renderSvcMgr(); renderStepMgr(); renderGalMgr(); renderReviewMgr();
+  renderSvcMgr(); renderStepMgr(); renderGalMgr(); renderReviewMgr(); renderBannerMgr();
   setTab('dash');
 }
 function setTab(name){
@@ -122,6 +122,28 @@ function buildContentEditor(){
       toast('Saved: ' + key);
     });
   });
+}
+
+/* HOMEPAGE BANNERS — dynamic image/video, copy, audio, timing */
+function renderBannerMgr(){
+  var host=document.getElementById('banner-mgr');if(!host)return;
+  var slides=Array.isArray(C.bannerSlides)?C.bannerSlides:[];
+  var html='<div class="a-card"><h3>Homepage Banners — Add / Edit / Remove</h3><div class="cd">Add any number of image or video banners. Use a direct media URL or an uploaded media link. Videos autoplay muted by default; sound can be enabled, though browsers may require a tap before audio plays.</div>';
+  slides.forEach(function(x,i){html+='<div class="m-item"><h4>Banner '+(i+1)+'</h4><div class="form-grid">'
+    +'<div class="field"><label>Media type</label><select data-ban-type="'+i+'"><option value="image"'+(x.type!=='video'?' selected':'')+'>Image</option><option value="video"'+(x.type==='video'?' selected':'')+'>Video</option></select></div>'
+    +'<div class="field"><label>Image / video URL</label><input type="url" placeholder="/imgs/banner.mp4 or https://…" data-ban-media="'+i+'" value="'+esc(x.media||'')+'"></div>'
+    +'<div class="field"><label>Video poster image (optional)</label><input type="url" data-ban-poster="'+i+'" value="'+esc(x.poster||'')+'"></div>'
+    +'<div class="field"><label>Small line</label><input data-ban-kicker="'+i+'" value="'+esc(x.kicker||'')+'"></div>'
+    +'<div class="field"><label>Banner text</label><input data-ban-title="'+i+'" value="'+esc(x.title||'')+'"></div>'
+    +'<div class="field"><label>Button label (optional)</label><input data-ban-button="'+i+'" value="'+esc(x.button||'')+'"></div>'
+    +'<div class="field"><label>Button link (optional)</label><input data-ban-href="'+i+'" value="'+esc(x.href||'')+'"></div>'
+    +'<div class="field"><label><input type="checkbox" data-ban-showtext="'+i+'" '+(x.showText===false?'':'checked')+'> Show banner text</label><label><input type="checkbox" data-ban-audio="'+i+'" '+(x.audio?'checked':'')+'> Enable video audio</label></div>'
+    +'</div><button type="button" class="a-del" data-rmbanner="'+i+'">Remove banner '+(i+1)+'</button></div>';});
+  html+='<button type="button" class="btn btn-ghost" id="add-banner">+ Add banner</button></div>';host.innerHTML=html;
+  function bind(attr,key,transform){host.querySelectorAll('['+attr+']').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute(attr),v=transform?transform(el):el.value;C.bannerSlides[i][key]=v;saveContent({bannerSlides:C.bannerSlides});toast('Banner saved');});});}
+  bind('data-ban-type','type');bind('data-ban-media','media');bind('data-ban-poster','poster');bind('data-ban-kicker','kicker');bind('data-ban-title','title');bind('data-ban-button','button');bind('data-ban-href','href');bind('data-ban-showtext','showText',function(e){return e.checked;});bind('data-ban-audio','audio',function(e){return e.checked;});
+  host.querySelectorAll('[data-rmbanner]').forEach(function(b){b.onclick=function(){var i=+b.dataset.rmbanner;if(confirm('Remove this homepage banner?')){C.bannerSlides.splice(i,1);saveContent({bannerSlides:C.bannerSlides});renderBannerMgr();}};});
+  host.querySelector('#add-banner').onclick=function(){C.bannerSlides.push({type:'image',media:'',poster:'',kicker:'',title:'',button:'',href:'',showText:false,audio:false});saveContent({bannerSlides:C.bannerSlides});renderBannerMgr();};
 }
 
 /* SERVICES — add / edit / remove */

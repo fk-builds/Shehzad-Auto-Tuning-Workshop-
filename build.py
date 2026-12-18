@@ -252,24 +252,9 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 </html>'''
 
 def home_banner():
-    slides = [
-        ('/imgs/car.jpg', 'COMPUTERIZED DIAGNOSTICS', 'A clearer picture of what your vehicle needs.', 'Explore diagnostics', '/services/obd-diagnostics/'),
-        ('/imgs/hero.jpg', 'ENGINE TUNING', 'Thoughtful tuning support for everyday driving.', 'View tuning service', '/services/computer-engine-tuning/'),
-        ('/imgs/tech1.jpg', 'WORKSHOP PROCESS', 'Talk through symptoms, findings and service options.', 'Our approach', '/about/'),
-        ('/imgs/tech2.jpg', 'PLAN YOUR VISIT', 'Contact the workshop to discuss your vehicle and next steps.', 'Book an appointment', '/book-appointment'),
-    ]
-    items = ''
-    for index, (image, eyebrow, title, label, href) in enumerate(slides):
-        active = ' is-active' if index == 0 else ''
-        hidden = '' if index == 0 else ' hidden'
-        items += f'''<article class="home-banner-slide{active}" data-banner-slide role="group" aria-roledescription="slide" aria-label="{index + 1} of 4" style="--banner-image:url('{image}')"{hidden}>
-  <div class="home-banner-copy"><span class="home-banner-kicker"><i></i>{eyebrow}</span><h2>{title}</h2><a class="btn btn-blue" href="{href}">{label} <span aria-hidden="true">↗</span></a></div>
-  <span class="home-banner-index">0{index + 1} <i>/</i> 04</span>
-</article>'''
-    dots = ''.join(f'<button type="button" class="home-banner-dot{" is-active" if index == 0 else ""}" data-banner-to="{index}" aria-label="Show banner {index + 1}" aria-current="{"true" if index == 0 else "false"}"></button>' for index in range(4))
-    return f'''<section class="home-banner-carousel" data-banner-carousel aria-label="Featured workshop banners" aria-roledescription="carousel">
-  <div class="home-banner-viewport">{items}<button type="button" class="home-banner-arrow home-banner-prev" data-banner-prev aria-label="Previous banner">‹</button><button type="button" class="home-banner-arrow home-banner-next" data-banner-next aria-label="Next banner">›</button></div>
-  <div class="home-banner-controls">{dots}<span class="home-banner-hint">FEATURED / WORKSHOP</span></div>
+    return '''<section class="home-banner-carousel" data-banner-carousel aria-label="Featured workshop banners" aria-roledescription="carousel">
+  <div class="home-banner-viewport" data-banner-viewport><noscript><div class="home-banner-slide" style="background-image:linear-gradient(90deg,#08111d99,#08111d33),url('/imgs/car.jpg')"><div class="home-banner-copy"><h2>Workshop video and updates</h2></div></div></noscript><button type="button" class="home-banner-arrow home-banner-prev" data-banner-prev aria-label="Previous banner">‹</button><button type="button" class="home-banner-arrow home-banner-next" data-banner-next aria-label="Next banner">›</button></div>
+  <div class="home-banner-controls" data-banner-controls></div>
 </section>'''
 
 def chrome(active, main, admin=False):
@@ -446,6 +431,7 @@ ADMIN_BODY = f'''<div id="login-view" style="display:none">
       <div class="a-pane" id="pane-content" style="display:none">
         <h2>Content &amp; Text</h2><p class="desc">Edit any text on the website — save on change, applies across all pages instantly.</p>
         <div id="content-editor"></div>
+        <div id="banner-mgr"></div>
         <div id="svc-mgr"></div>
         <div id="step-mgr"></div>
         <div id="review-mgr"></div>
