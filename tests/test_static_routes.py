@@ -5,6 +5,35 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 
 class GeneratedWebsiteTests(unittest.TestCase):
+    def test_uiverse_send_button_replaces_contact_submit(self):
+        for route in ["contact.html", "contact/index.html"]:
+            html = (ROOT / route).read_text()
+            self.assertEqual(html.count('class="uiverse-send-button btn"'), 1)
+            self.assertIn('type="submit" aria-label="Send message"', html)
+            self.assertIn('/site/uiverse-send-button.css', html)
+            self.assertIn('class="uiverse-send-state uiverse-send-state--sent"', html)
+        css = (ROOT / "site/uiverse-send-button.css").read_text()
+        self.assertIn("From Uiverse.io by marcelodolza", css)
+        self.assertIn("@keyframes uv-send-spin", css)
+        self.assertIn("@keyframes uv-send-takeoff", css)
+        self.assertIn("uiverse-send-button:focus .uiverse-send-state--sent", css)
+        common = (ROOT / "site/common.js").read_text()
+        self.assertIn("submit.classList.contains('uiverse-send-button')", common)
+
+    def test_uiverse_play_button_on_public_pages(self):
+        public_routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html", "faq/index.html", "reviews/index.html", "privacy/index.html", "terms/index.html"]
+        for route in public_routes:
+            with self.subTest(route=route):
+                html = (ROOT / route).read_text()
+                self.assertIn('class="uiverse-play-button"', html)
+                self.assertIn('type="button"', html)
+                self.assertIn('/site/uiverse-play-button.css', html)
+        admin = (ROOT / "admin.html").read_text()
+        self.assertNotIn('class="uiverse-play-button"', admin)
+        css = (ROOT / "site/uiverse-play-button.css").read_text()
+        self.assertIn('From Uiverse.io by barisdogansutcu', css)
+        self.assertIn('.uiverse-play-button:hover::before', css)
+
     def test_eight_primary_routes_and_sitemap(self):
         routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html"]
         for route in routes:
@@ -110,7 +139,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v12", worker)
+        self.assertIn("shehzad-shell-v14", worker)
+        self.assertIn("/site/uiverse-send-button.css", worker)
+        self.assertIn("/site/uiverse-play-button.css", worker)
         self.assertIn("/site/plasma-reference.css", worker)
         self.assertIn("/site/plasma-reference.css", (ROOT / "build.py").read_text())
         self.assertIn("/site/plasma-workshop.css", worker)

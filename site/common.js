@@ -372,7 +372,7 @@ function bindForms(){
         payload = { customer_name:d.name.slice(0,120), phone:d.phone ? d.phone.slice(0,32) : null, email:d.email ? d.email.slice(0,254) : null, subject:null, message:(d.message || '').slice(0,5000), status:'new' };
       }
       f.dataset.submitting = 'true';
-      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; submit.textContent = 'SENDING…'; }
+      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; if (submit.classList.contains('uiverse-send-button')) submit.setAttribute('aria-busy', 'true'); else submit.textContent = 'SENDING…'; }
       report('Sending your request…', false);
       try {
         var result = await db.from(table).insert(payload);
@@ -380,7 +380,7 @@ function bindForms(){
         report(f.getAttribute('data-form') === 'booking' ? 'Request received. The workshop will contact you to confirm a time.' : 'Message sent. Thank you for contacting the workshop.', false);
         f.reset();
       } catch(error) { console.error('Form submission failed:', error); report('Connection issue. Please call the workshop instead.', true); }
-      finally { f.dataset.submitting = 'false'; if (submit) { submit.disabled = false; submit.textContent = submit.dataset.originalText || 'Submit'; } }
+      finally { f.dataset.submitting = 'false'; if (submit) { submit.disabled = false; if (submit.classList.contains('uiverse-send-button')) submit.removeAttribute('aria-busy'); else submit.textContent = submit.dataset.originalText || 'Submit'; } }
     });
   });
 }
