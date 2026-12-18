@@ -1306,3 +1306,10 @@ body .home-banner-viewport{height:calc(100svh - 74px)}
 @media(max-width:700px){body .home-banner-carousel{margin-top:-38px!important}body .home-banner-viewport{height:calc(100svh - 48px)}}
 /* Raise the hero media farther into the navbar zone on compact screens. */
 @media(max-width:700px){body .home-banner-carousel{margin-top:-82px!important}body .home-banner-viewport{height:calc(100svh - 4px)}}
+
+/* Homepage hero starts at the top edge; the floating navigation overlays it. */
+body:has(.home-banner-carousel) nav.nav{position:absolute;top:0;left:0;right:0;margin:0 auto}
+body:has(.home-banner-carousel) .home-banner-carousel{margin:0 0 30px!important}
+body:has(.home-banner-carousel) .home-banner-viewport{height:100vh;height:100svh;min-height:520px}
+body:has(.home-banner-carousel) .home-banner-slide{height:100%;min-height:0}
+@media(max-width:700px){body:has(.home-banner-carousel) nav.nav{top:0}body:has(.home-banner-carousel) .home-banner-carousel{margin:0 0 22px!important}body:has(.home-banner-carousel) .home-banner-viewport{height:100vh;height:100svh;min-height:500px}}
