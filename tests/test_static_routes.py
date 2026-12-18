@@ -116,6 +116,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("html[data-site-theme=\"dark\"] body", css)
         self.assertIn("body #drawer.show{transform:translateX(0)}", css)
         self.assertIn("@media(prefers-reduced-motion:reduce){body nav.nav", css)
+        self.assertIn("@keyframes liquid-metal-rotate", css)
+        self.assertIn("conic-gradient(from var(--liquid-metal-angle)", css)
         self.assertIn("#app-view.admin-app .admin-shortcuts button", css)
         self.assertNotIn("#edff39", css)
         self.assertNotIn("#edff39", css)
