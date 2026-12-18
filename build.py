@@ -255,7 +255,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 
 def home_banner():
     return '''<section class="home-banner-carousel" data-banner-carousel aria-label="Featured workshop banners" aria-roledescription="carousel">
-  <div class="home-banner-viewport" data-banner-viewport><noscript><div class="home-banner-slide" style="background-image:linear-gradient(90deg,#08111d99,#08111d33),url('/imgs/car.jpg')"><div class="home-banner-copy"><h2>Workshop video and updates</h2></div></div></noscript><button type="button" class="home-banner-arrow home-banner-prev" data-banner-prev aria-label="Previous banner">‹</button><button type="button" class="home-banner-arrow home-banner-next" data-banner-next aria-label="Next banner">›</button></div>
+  <div class="home-banner-viewport" data-banner-viewport><article class="home-banner-slide is-active" data-banner-slide role="group" aria-label="1 of 4" style="--banner-image:url('/imgs/hero.jpg')"><div class="home-banner-copy"><span class="home-banner-kicker">COMPUTERIZED DIAGNOSTICS</span><h2>A clearer picture of what your vehicle needs.</h2><a class="btn btn-blue" href="/services/obd-diagnostics/">Explore diagnostics</a></div></article><noscript><div class="home-banner-slide" style="background-image:linear-gradient(90deg,#08111d99,#08111d33),url('/imgs/car.jpg')"><div class="home-banner-copy"><h2>Workshop video and updates</h2></div></div></noscript><button type="button" class="home-banner-arrow home-banner-prev" data-banner-prev aria-label="Previous banner">‹</button><button type="button" class="home-banner-arrow home-banner-next" data-banner-next aria-label="Next banner">›</button></div>
   <div class="home-banner-controls" data-banner-controls></div>
 </section>'''
 

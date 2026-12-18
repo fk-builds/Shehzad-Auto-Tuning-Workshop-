@@ -120,7 +120,7 @@ var DEFAULT_CONTENT = {
     { t: "Agree next steps", d: "Confirm price, availability and the work to be done with the workshop before authorizing service.", n: "Contact the workshop" }
   ],
   bannerSlides: [
-    {type:"image",media:"/imgs/car.jpg",kicker:"COMPUTERIZED DIAGNOSTICS",title:"A clearer picture of what your vehicle needs.",button:"Explore diagnostics",href:"/services/obd-diagnostics/",showText:true,audio:false},
+    {type:"image",media:"/imgs/hero.jpg",kicker:"COMPUTERIZED DIAGNOSTICS",title:"A clearer picture of what your vehicle needs.",button:"Explore diagnostics",href:"/services/obd-diagnostics/",showText:true,audio:false},
     {type:"image",media:"/imgs/hero.jpg",kicker:"ENGINE TUNING",title:"Thoughtful tuning support for everyday driving.",button:"View tuning service",href:"/services/computer-engine-tuning/",showText:true,audio:false},
     {type:"image",media:"/imgs/tech1.jpg",kicker:"WORKSHOP PROCESS",title:"Talk through symptoms, findings and service options.",button:"Our approach",href:"/about/",showText:true,audio:false},
     {type:"image",media:"/imgs/tech2.jpg",kicker:"PLAN YOUR VISIT",title:"Contact the workshop to discuss next steps.",button:"Book an appointment",href:"/book-appointment",showText:true,audio:false}
@@ -498,11 +498,13 @@ function initHomeBanners(){
   if(!slides.length){if(prev)prev.hidden=true;if(next)next.hidden=true;return;}
   if(prev)prev.hidden=slides.length<2;if(next)next.hidden=slides.length<2;
   var current=0,timer=0;
+  if(carousel._bannerTimer)clearInterval(carousel._bannerTimer);
+  if(carousel._bannerVisibilityHandler)document.removeEventListener('visibilitychange',carousel._bannerVisibilityHandler);
   function show(n){current=(n+slides.length)%slides.length;slides.forEach(function(x,i){x.hidden=i!==current;x.classList.toggle('is-active',i===current);var v=x.querySelector('video');if(v){if(i===current){v.play().catch(function(){});}else v.pause();}});dots.forEach(function(x,i){x.classList.toggle('is-active',i===current);x.setAttribute('aria-current',i===current?'true':'false');});}
-  function start(){clearInterval(timer);if(slides.length>1&&!document.hidden)timer=setInterval(function(){show(current+1);},7500);}
+  function start(){clearInterval(timer);if(slides.length>1&&!document.hidden)timer=setInterval(function(){show(current+1);},7500);carousel._bannerTimer=timer;}
   if(prev)prev.onclick=function(){show(current-1);start();};if(next)next.onclick=function(){show(current+1);start();};
   dots.forEach(function(x){x.onclick=function(){show(Number(x.dataset.bannerTo));start();};});
-  carousel.onmouseenter=function(){clearInterval(timer);};carousel.onmouseleave=start;document.addEventListener('visibilitychange',start);show(0);start();
+  carousel.onmouseenter=function(){clearInterval(timer);};carousel.onmouseleave=start;carousel._bannerVisibilityHandler=start;document.addEventListener('visibilitychange',start);show(0);start();
 }
 
 function initPWA(){
@@ -530,6 +532,8 @@ document.addEventListener('DOMContentLoaded', function(){
   initPWA();
   initPremiumPointer();
   loadContent();
+  applyContent();
+  renderHomeBanners();
   window.SA_READY = (async function(){
     initSupabaseClient();
     await loadRemoteContent();
