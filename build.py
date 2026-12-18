@@ -232,6 +232,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 {robots}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/site/design-system.css">
 {'<link rel="stylesheet" href="/site/generated/style.css">' if 'data-hanging-glass-gallery' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
