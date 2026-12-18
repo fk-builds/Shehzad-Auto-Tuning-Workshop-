@@ -214,6 +214,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/design-system.css">
 <link rel="stylesheet" href="/site/page-compositions.css">
 <link rel="stylesheet" href="/site/home-editorial.css">
+<link rel="stylesheet" href="/site/plasma-workshop.css">
 {'<link rel="stylesheet" href="/site/generated/style.css">' if 'data-workshop-gallery' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
@@ -250,8 +251,9 @@ home_body = chrome('home', f'''
 <main class="experience-home">
 <section class="experience-hero" id="top">
   <div class="hero-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PERFORMANCE / DIAGNOSTICS / KARACHI</span></span><h1><span data-bind="hero_l1">Full Computerized</span><br><em data-bind="hero_l2">Tuning</em><br><span data-bind="hero_l3">&amp; EFI Specialist</span></h1><p data-bind="h_services_sub">Expert care for your vehicle's performance, efficiency and reliability.</p><div class="hero-cta"><a class="btn btn-blue magnetic" href="/book-appointment"><span data-bind-text="hero_cta_services">EXPLORE SERVICES</span> <span>↗</span></a><a class="hero-contact" href="/contact/"><span data-bind-text="hero_cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div>
-  <figure class="hero-media-card"><img src="/imgs/tech1.jpg" data-bind-img="m1_image" alt="Workshop technician using diagnostic equipment"><figcaption><span>DIAGNOSTIC TECHNOLOGY</span><span>MEASURE · UNDERSTAND · REPAIR</span></figcaption></figure>
+  <figure class="hero-media-card"><img src="/imgs/hero.jpg" data-bind-img="m1_image" alt="Workshop technician using diagnostic equipment"><figcaption><span>DIAGNOSTIC TECHNOLOGY</span><span>MEASURE · UNDERSTAND · REPAIR</span></figcaption></figure>
 </section>
+<section class="home-proof-strip" aria-label="Workshop highlights"><article><strong>18+</strong><span>Years of diagnostic<br>experience</span></article><article><strong>X431</strong><span>Computerized<br>diagnostic tools</span></article><article><strong>Karachi</strong><span>Local workshop<br>direct service</span></article></section>
 {home_banner()}
 <section class="marquee-band" aria-label="Workshop capabilities"><div class="marquee-track"><span data-bind-text="marquee_text">PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳</span><span aria-hidden="true" data-bind-text="marquee_text">PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳</span></div></section>
 <section class="editorial-intro reveal-section" id="about-intro"><div class="section-number">01 — THE WORKSHOP</div><div class="editorial-copy"><h2><span data-bind-text="intro_title">MORE THAN A WORKSHOP.</span><br><em data-bind-text="intro_emphasis">A COMMITMENT TO PRECISION.</em></h2><p data-bind="sub_about">A workshop where every claim is backed by scanner data and every job ends with a clean zero-fault report.</p><a class="text-link" href="/about/"><span data-bind-text="intro_link">OUR APPROACH</span> <span>↗</span></a></div><div class="editorial-photo"><img data-bind-img="hero_image" alt="Workshop vehicle and diagnostic environment"><span>VISUALIZATION · WORKSHOP MEDIA</span></div></section>
