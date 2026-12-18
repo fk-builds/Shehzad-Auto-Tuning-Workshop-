@@ -54,7 +54,7 @@ def topbar():
   <span class="titem email-t">{IC['mail']}<a data-bind-href="c_email" data-bind="c_email" href="mailto:shehzadautotuningworkshop@gmail.com">shehzadautotuningworkshop@gmail.com</a></span>
   <span style="display:flex;gap:22px">
     <span class="titem">{IC['phone']}Shehzad: <b data-bind="m1_phone">0305-9386182</b></span>
-    <span class="titem phone-2">{IC['phone']}Asif: <b data-bind="m2_phone">0345-9387182</b></span>
+    <span class="titem phone-2">{IC['phone']}Asif: <b data-bind="m2_phone">0345-9387412</b></span>
   </span>
 </div></div>'''
 
@@ -132,7 +132,7 @@ def footer():
     <div class="f-col"><h4>Contact Info</h4>
       <div class="f-ci">{IC['mail']}<a data-bind-href="c_email" data-bind="c_email" href="mailto:shehzadautotuningworkshop@gmail.com">shehzadautotuningworkshop@gmail.com</a></div>
       <div class="f-ci">{IC['phone']}<span>Shehzad: <b data-bind="m1_phone" style="color:#fff">0305-9386182</b></span></div>
-      <div class="f-ci">{IC['phone']}<span>Asif: <b data-bind="m2_phone" style="color:#fff">0345-9387182</b></span></div>
+      <div class="f-ci">{IC['phone']}<span>Asif: <b data-bind="m2_phone" style="color:#fff">0345-9387412</b></span></div>
     </div>
     <div class="f-col"><h4>Information</h4><a class="btn btn-red" style="margin:8px 0" href="/book-appointment">Book an Appointment</a>
       <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/work/">Reviews</a></li></ul>
@@ -161,8 +161,8 @@ def masters_block():
     <div class="uiverse-person-spec" data-bind="m2_spec">16+ years · Engine overhaul &amp; valve calibration</div>
     <p class="bio uiverse-person-bio" data-bind="m2_bio">Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.</p>
     <div class="uiverse-team-actions">
-      <a class="uiverse-team-action uiverse-call-action" data-bind-href="m2_phone" href="tel:03459387182" aria-label="Call Asif">{IC['phone']}</a>
-      <a class="uiverse-team-action uiverse-whatsapp-action" data-bind-href="m2_wa" data-wa-message="Hello Asif, I would like to contact the workshop team." href="https://wa.me/923459387182" target="_blank" rel="noopener" aria-label="WhatsApp Asif">{IC['wa']}</a>
+      <a class="uiverse-team-action uiverse-call-action" data-bind-href="m2_phone" href="tel:03459387412" aria-label="Call Asif">{IC['phone']}</a>
+      <a class="uiverse-team-action uiverse-whatsapp-action" data-bind-href="m2_wa" data-wa-message="Hello Asif, I would like to contact the workshop team." href="https://wa.me/923459387412" target="_blank" rel="noopener" aria-label="WhatsApp Asif">{IC['wa']}</a>
     </div>
   </article>
 </div>'''
@@ -224,6 +224,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-team-cards.css">' if 'uiverse-team-card' in body else ''}
+{'<link rel="stylesheet" href="/site/uiverse-print-receipt.css">' if 'data-uiverse-receipt' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -366,6 +367,24 @@ def uiverse_package_cards():
   </div></div>
   <div class="uiverse-package-grid">{''.join(details)}</div>
   <div class="uiverse-pricing-note"><p>Need help choosing? Contact the workshop with your vehicle details before booking.</p><a class="btn btn-blue" href="/contact/">Ask the workshop</a></div>
+  <div class="uiverse-receipt-caption">Preview the current package rates on a workshop-style receipt. This is a price-list preview, not a paid invoice.</div>
+  <div class="uiverse-receipt" data-uiverse-receipt>
+    <div class="uiverse-receipt-printer" aria-hidden="true"></div>
+    <div class="uiverse-receipt-display" aria-live="polite"><span class="uiverse-receipt-message">Click to print</span><div class="uiverse-receipt-letters" aria-hidden="true"><span class="uiverse-receipt-letter">P</span><span class="uiverse-receipt-letter">r</span><span class="uiverse-receipt-letter">i</span><span class="uiverse-receipt-letter">n</span><span class="uiverse-receipt-letter">t</span><span class="uiverse-receipt-letter">i</span><span class="uiverse-receipt-letter">n</span><span class="uiverse-receipt-letter">g</span><span class="uiverse-receipt-letter">.</span><span class="uiverse-receipt-letter">.</span><span class="uiverse-receipt-letter">.</span></div></div>
+    <button class="uiverse-receipt-button" type="button" aria-label="Print workshop package price preview">🖨</button>
+    <div class="uiverse-receipt-paper-wrap" aria-hidden="true"><div class="uiverse-receipt-paper">
+      <div class="uiverse-receipt-header"><span><b data-bind="brand_top">Shehzad</b> Auto Tuning<br><span data-bind="c_addr">Sector 11, North Karachi</span><br>PACKAGE PRICE PREVIEW</span><div class="uiverse-receipt-logo" aria-hidden="true">🚘</div></div>
+      <div class="uiverse-receipt-subheader">Workshop rate list<br>PKR · Please confirm before service</div>
+      <table class="uiverse-receipt-table"><tbody>
+        <tr><th>Package</th><th>Qty</th><th>Price</th></tr>
+        <tr><td data-bind-text="pkg1_t">Diagnostics</td><td>1 x</td><td data-bind-text="pkg1_price">1,000</td></tr>
+        <tr><td data-bind-text="pkg2_t">EFI Service</td><td>1 x</td><td data-bind-text="pkg2_price">2,500</td></tr>
+        <tr><td data-bind-text="pkg3_t">Full Package</td><td>1 x</td><td data-bind-text="pkg3_price">4,000</td></tr>
+        <tr class="uiverse-receipt-total"><td colspan="2">Rate-list sum*</td><td data-receipt-total>7,500</td></tr>
+      </tbody></table>
+      <div class="uiverse-receipt-thanks">*Not an invoice or final quote. Thank you!</div>
+    </div></div>
+  </div>
 </section>'''
 
 packages_body = chrome('pricing', f'''{page_hero('<span>Pricing</span>', 'h_packages_red', 'h_packages_red', 'Workshop packages and current prices in Pakistani rupees.')}

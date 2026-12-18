@@ -13,9 +13,9 @@ var DEFAULT_CONTENT = {
   brand_sub: "Auto Tuning Workshop",
   c_email: "shehzadautotuningworkshop@gmail.com",
   m1_phone: "0305-9386182",
-  m2_phone: "0345-9387182",
+  m2_phone: "0345-9387412",
   m1_wa: "923059386182",
-  m2_wa: "923459387182",
+  m2_wa: "923459387412",
   nav_btn: "Book an Appointment",
   hero_image: "/imgs/car.jpg",
   hero_badge: "Japanese & Local Cars Specialist",
@@ -381,7 +381,7 @@ function bindForms(){
         payload = { customer_name:d.name.slice(0,120), phone:d.phone ? d.phone.slice(0,32) : null, email:d.email ? d.email.slice(0,254) : null, subject:null, message:(d.message || '').slice(0,5000), status:'new' };
       }
       f.dataset.submitting = 'true';
-      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; if (submit.classList.contains('uiverse-send-button')) submit.setAttribute('aria-busy', 'true'); else submit.textContent = 'SENDING…'; }
+      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; if (submit.classList.contains('uiverse-send-button')) { submit.setAttribute('aria-busy', 'true'); submit.classList.add('is-sending'); } else submit.textContent = 'SENDING…'; }
       report('Sending your request…', false);
       try {
         var result = await db.from(table).insert(payload);
@@ -389,7 +389,7 @@ function bindForms(){
         report(f.getAttribute('data-form') === 'booking' ? 'Request received. The workshop will contact you to confirm a time.' : 'Message sent. Thank you for contacting the workshop.', false);
         f.reset();
       } catch(error) { console.error('Form submission failed:', error); report('Connection issue. Please call the workshop instead.', true); }
-      finally { f.dataset.submitting = 'false'; if (submit) { submit.disabled = false; if (submit.classList.contains('uiverse-send-button')) submit.removeAttribute('aria-busy'); else submit.textContent = submit.dataset.originalText || 'Submit'; } }
+      finally { f.dataset.submitting = 'false'; if (submit) { submit.disabled = false; if (submit.classList.contains('uiverse-send-button')) { submit.removeAttribute('aria-busy'); submit.classList.remove('is-sending'); } else submit.textContent = submit.dataset.originalText || 'Submit'; } }
     });
   });
 }
@@ -437,6 +437,34 @@ function renderHomeBanners(){
   slides.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.className='home-banner-dot'+(i===0?' is-active':'');b.dataset.bannerTo=String(i);b.setAttribute('aria-label','Show banner '+(i+1));b.setAttribute('aria-current',i===0?'true':'false');controls.appendChild(b);});
   initHomeBanners();
 }
+function initUiverseReceipts(){
+  document.querySelectorAll('[data-uiverse-receipt]').forEach(function(card){
+    if(card.dataset.receiptReady==='true')return;
+    card.dataset.receiptReady='true';
+    var button=card.querySelector('.uiverse-receipt-button');
+    var total=card.querySelector('[data-receipt-total]');
+    function updateTotal(){
+      var sum=0;
+      ['pkg1_price','pkg2_price','pkg3_price'].forEach(function(key){
+        var value=card.querySelector('[data-bind-text="'+key+'"]');
+        var amount=value?Number(value.textContent.replace(/[^0-9.]/g,'')):0;
+        if(Number.isFinite(amount))sum+=amount;
+      });
+      if(total)total.textContent=sum.toLocaleString('en-US');
+    }
+    updateTotal();
+    if(window.MutationObserver){
+      var observer=new MutationObserver(updateTotal);
+      ['pkg1_price','pkg2_price','pkg3_price'].forEach(function(key){var value=card.querySelector('[data-bind-text="'+key+'"]');if(value)observer.observe(value,{childList:true,characterData:true,subtree:true});});
+    }
+    if(button)button.addEventListener('click',function(){
+      card.classList.remove('is-printing');
+      void card.offsetWidth;
+      card.classList.add('is-printing');
+    });
+  });
+}
+
 function initHomeBanners(){
   var carousel=document.querySelector('[data-banner-carousel]');if(!carousel)return;
   var slides=Array.from(carousel.querySelectorAll('[data-banner-slide]')),dots=Array.from(carousel.querySelectorAll('[data-banner-to]'));
@@ -479,6 +507,7 @@ document.addEventListener('DOMContentLoaded', function(){
   initPremiumPointer();
   loadContent();
   applyContent();
+  initUiverseReceipts();
   renderHomeBanners();
   window.SA_READY = (async function(){
     initSupabaseClient();
