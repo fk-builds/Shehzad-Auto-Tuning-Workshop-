@@ -1226,3 +1226,35 @@ html[data-site-theme="dark"] body :is(a.btn,button.btn,.hero-button,.nav-appoint
 @media(prefers-reduced-motion:reduce){body :is(a.btn,button.btn,.hero-button,.nav-appointment,.drawer-booking,.pwa-install,.hero-cta>a){animation:none!important;transition:none!important}}
 body nav.nav .cta>.nav-appointment,body #drawer .drawer-booking{--lm-fill:#f7f8fa;border:3px solid transparent!important;border-radius:999px!important;background:linear-gradient(var(--lm-fill),var(--lm-fill)) padding-box,conic-gradient(from var(--liquid-metal-angle),#72777d 0deg,#fff 48deg,#aeb4bb 100deg,#353a40 155deg,#fff 210deg,#747a81 270deg,#d9dde1 320deg,#72777d 360deg) border-box!important;color:#171a1f!important;box-shadow:0 16px 38px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.95)!important;animation:liquid-metal-rotate 7s linear infinite}
 html[data-site-theme="dark"] body nav.nav .cta>.nav-appointment,html[data-site-theme="dark"] body #drawer .drawer-booking{--lm-fill:#181c22;color:#f5f7fa!important;box-shadow:0 16px 40px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)!important}
+
+/* Plasma-inspired site-wide product layout: airy surfaces, soft violet/blue light and rounded dashboard cards. */
+:root{--plasma-canvas:#f5f6fa;--plasma-panel:rgba(255,255,255,.88);--plasma-line:#e4e7ef;--plasma-ink:#202432;--plasma-muted:#657083;--plasma-glow:#ecebff}
+body{background:radial-gradient(ellipse at 50% -16%,#fff 0,transparent 54%),linear-gradient(180deg,#f7f8fb,#f1f3f8)!important;color:var(--plasma-muted)!important}
+body .experience-home{background:var(--plasma-canvas)!important;color:var(--plasma-muted)!important}
+body .experience-hero{background:radial-gradient(ellipse at 68% 24%,rgba(199,195,255,.68),transparent 46%),radial-gradient(ellipse at 15% 100%,rgba(211,234,255,.76),transparent 52%),linear-gradient(135deg,#f9f8ff,#edf2fb 72%,#f6f7fa)!important;color:var(--plasma-ink)}
+body .experience-hero:before{opacity:.11;background-image:linear-gradient(90deg,transparent 49.8%,#7772ad 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#7772ad 50%,transparent 50.2%)}
+body .experience-hero .hero-copy h1{color:#202432}
+body .experience-hero .hero-copy>p{color:#667085}
+body .experience-hero .hero-contact{color:#40485a}
+body .hero-3d-wrap{border:1px solid rgba(255,255,255,.68);border-radius:28px;background:radial-gradient(ellipse at 50% 48%,#33455e,#172333 62%,#111821);box-shadow:0 28px 70px rgba(50,57,89,.2),inset 0 1px 0 rgba(255,255,255,.5)}
+body .marquee-band{background:#fff;border-color:#e8eaf0}
+body .marquee-band .marquee-track span{color:#434b5b}
+body .experience-home :is(.editorial-intro,.interactive-services,.technology-section,.projects-section,.proof-section,.reviews-section,.location-section,.final-cta,.review-honesty,.faq-list,.horizontal-story){color:var(--plasma-muted)}
+body .experience-home :is(.editorial-copy h2,.section-heading h2,.engine-lab h2,.proof-layout h2,.review-honesty h2,.final-cta h2,.story-panel h3){color:var(--plasma-ink)}
+body .experience-home :is(.editorial-copy>p,.section-heading p,.proof-layout p,.review-honesty p,.final-cta-copy>p,.story-panel p,.review-card blockquote){color:#657083}
+body .experience-home :is(.service-experience-grid .svc,.review-card,.feature-panel,.technology-panels article,.story-panel,.project-detail,.faq-list details,.review-honesty,.location-section,.final-cta){background:var(--plasma-panel)!important;border-color:var(--plasma-line)!important;color:var(--plasma-muted)!important;box-shadow:0 16px 40px rgba(35,43,70,.065),inset 0 1px 0 #fff!important;border-radius:22px}
+body .experience-home :is(.service-experience-grid .svc h3,.review-card h3,.technology-panels article h3,.faq-list summary,.location-section h2,.final-cta h2,.story-panel h3){color:var(--plasma-ink)!important}
+body .experience-home .technology-feature{background:linear-gradient(130deg,#ecebff,#f8f9fc 65%)!important;border:1px solid var(--plasma-line);border-radius:24px;overflow:hidden}
+body .experience-home .engine-lab{background:#f7f8fb;border-color:#e3e7ef}
+body .experience-home .engine-lab-heading h2,body .experience-home .engine-lab-heading p{color:var(--plasma-ink)}
+body .experience-home .engine-stage{border-color:#dfe4ed;background:#fff;box-shadow:0 18px 46px rgba(35,43,70,.08)}
+body .experience-home .engine-info{background:#fff;color:var(--plasma-muted)}
+body .experience-home .engine-info h3{color:var(--plasma-ink)}
+body .experience-home .engine-controls button{background:#f3f4f8;border-color:#dfe3eb;color:#485164}
+body .experience-home .engine-controls button:hover,body .experience-home .engine-controls button[aria-pressed="true"]{background:#ebe9ff;border-color:#c7c2f6;color:#5149a5}
+body .experience-home .engine-help,body .experience-home .engine-disclaimer{color:#758094}
+body .experience-home .engine-sequence-list{color:#697487}
+body .experience-home .location-section{background:#fff!important}
+body .experience-home .final-cta{background:linear-gradient(135deg,#f1efff,#fff 70%)!important}
+body :is(.page-hero,.inner-experience-page,.booking-route,.booking-intro,.tech-route,.contact-strip,.location-section,.faq-list,.privacy-content,.terms-content){color:var(--plasma-muted)}
+@media(max-width:720px){body .experience-hero{background:radial-gradient(ellipse at 70% 15%,rgba(199,195,255,.58),transparent 48%),linear-gradient(180deg,#f9f8ff,#eff3f9)!important}body .experience-home :is(.review-card,.service-experience-grid .svc,.final-cta,.review-honesty,.technology-feature){border-radius:18px}}
