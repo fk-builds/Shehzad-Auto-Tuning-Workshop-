@@ -1282,3 +1282,8 @@ body>.topbar{display:none!important}
 .home-banner-controls{justify-content:center;gap:9px;padding-top:14px}
 .home-banner-hint{position:absolute;right:clamp(20px,5vw,72px)}
 @media(max-width:700px){.home-banner-carousel{width:100%;margin:12px 0 22px}.home-banner-viewport,.home-banner-slide{min-height:clamp(390px,66svh,520px);border-radius:0}.home-banner-slide{padding:26px 20px 34px}.home-banner-copy{max-width:88%}.home-banner-kicker{font-size:9px}.home-banner-slide h2{font-size:clamp(36px,10vw,55px);max-width:12ch;margin-bottom:22px}.home-banner-slide .btn{min-height:46px;padding:0 17px;font-size:12px}.home-banner-index{right:17px;bottom:17px}.home-banner-hint{display:none}}
+
+/* Full-height hero banners: occupy the usable viewport below the floating navigation. */
+.home-banner-viewport{height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:560px;max-height:900px}
+.home-banner-slide{height:100%;min-height:0}
+@media(max-width:700px){.home-banner-viewport{height:calc(100vh - 92px);height:calc(100svh - 92px);min-height:520px;max-height:none}.home-banner-slide{height:100%;min-height:0}}

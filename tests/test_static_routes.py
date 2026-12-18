@@ -75,6 +75,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('/imgs/hero.jpg', html)
         self.assertIn('/imgs/tech1.jpg', html)
         self.assertIn('/imgs/tech2.jpg', html)
+        css = (ROOT / "site/style.css").read_text()
+        self.assertIn("height:calc(100svh - 112px)", css)
+        self.assertIn("height:calc(100svh - 92px)", css)
 
     def test_pwa_shell_and_device_fallbacks(self):
         import json
