@@ -5,6 +5,25 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 
 class GeneratedWebsiteTests(unittest.TestCase):
+    def test_uiverse_team_cards_have_admin_managed_photos_and_contacts(self):
+        about = (ROOT / "about/index.html").read_text()
+        self.assertEqual(about.count('class="master uiverse-team-card"'), 2)
+        self.assertIn('data-bind-img="m1_image"', about)
+        self.assertIn('data-bind-img="m2_image"', about)
+        self.assertIn('data-bind-href="m1_phone"', about)
+        self.assertIn('data-bind-href="m2_phone"', about)
+        self.assertIn('data-bind-href="m1_wa"', about)
+        self.assertIn('data-bind-href="m2_wa"', about)
+        self.assertIn('aria-label="WhatsApp Shehzad"', about)
+        self.assertIn('aria-label="WhatsApp Asif"', about)
+        self.assertNotIn('class="wa"', about)
+        css = (ROOT / "site/uiverse-team-cards.css").read_text()
+        self.assertIn("From Uiverse.io by htwarriors108", css)
+        self.assertIn("@keyframes uiverse-team-ring", css)
+        admin = (ROOT / "site/admin.js").read_text()
+        self.assertIn("Shehzad profile photo", admin)
+        self.assertIn("Asif profile photo", admin)
+
     def test_uiverse_pricing_wallet_uses_requested_prices(self):
         pricing = (ROOT / "pricing/index.html").read_text()
         common = (ROOT / "site/common.js").read_text()
@@ -168,7 +187,8 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v16", worker)
+        self.assertIn("shehzad-shell-v17", worker)
+        self.assertIn("/site/uiverse-team-cards.css", worker)
         self.assertIn("/site/uiverse-pricing-cards.css", worker)
         self.assertIn("/site/uiverse-menu-checkbox.css", worker)
         self.assertIn("/site/uiverse-send-button.css", worker)

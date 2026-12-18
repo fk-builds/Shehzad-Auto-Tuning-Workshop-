@@ -144,29 +144,27 @@ def footer():
 <a class="fab" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{IC['wa']}</a>'''
 
 def masters_block():
-    return f'''<div class="masters-grid">
-  <div class="master">
-    <div class="photo"><img data-bind-img="m1_image" alt="Shehzad"></div>
-    <h3 data-bind="m1_name">Shehzad</h3>
-    <span class="role" data-bind="m1_role">Lead Diagnostician</span>
-    <div class="spec" data-bind="m1_spec">18+ years · Japanese JDM &amp; Hybrid EFI systems</div>
-    <p class="bio" data-bind="m1_bio">Master diagnostician specializing in ECU communication protocols, fuel trim recovery, catalytic converter flow calibration, and complex intermittent wiring faults.</p>
-    <div class="contact">
-      <a class="num" data-bind-href="m1_phone" data-bind="m1_phone" href="tel:03059386182">0305-9386182</a>
-      <a class="wa" data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener">WhatsApp</a>
+    return f'''<div class="masters-grid uiverse-team-grid">
+  <article class="master uiverse-team-card">
+    <div class="photo uiverse-person-imgBox"><img data-bind-img="m1_image" alt="Shehzad profile photo"></div>
+    <div class="uiverse-person-name"><h3 data-bind="m1_name">Shehzad</h3><p class="uiverse-person-role" data-bind="m1_role">Lead Diagnostician</p></div>
+    <div class="uiverse-person-spec" data-bind="m1_spec">18+ years · Japanese JDM &amp; Hybrid EFI systems</div>
+    <p class="bio uiverse-person-bio" data-bind="m1_bio">Master diagnostician specializing in ECU communication protocols, fuel trim recovery, catalytic converter flow calibration, and complex intermittent wiring faults.</p>
+    <div class="uiverse-team-actions">
+      <a class="uiverse-team-action uiverse-call-action" data-bind-href="m1_phone" href="tel:03059386182" aria-label="Call Shehzad">{IC['phone']}</a>
+      <a class="uiverse-team-action uiverse-whatsapp-action" data-bind-href="m1_wa" data-wa-message="Hello Shehzad, I would like to ask about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener" aria-label="WhatsApp Shehzad">{IC['wa']}</a>
     </div>
-  </div>
-  <div class="master">
-    <div class="photo"><img data-bind-img="m2_image" alt="Asif"></div>
-    <h3 data-bind="m2_name">Asif</h3>
-    <span class="role" data-bind="m2_role">Mechanical Tuner</span>
-    <div class="spec" data-bind="m2_spec">16+ years · Engine overhaul &amp; valve calibration</div>
-    <p class="bio" data-bind="m2_bio">Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.</p>
-    <div class="contact">
-      <a class="num" data-bind-href="m2_phone" data-bind="m2_phone" href="tel:03459387182">0345-9387182</a>
-      <a class="wa" data-bind-href="m2_wa" data-wa-message="Hello, I would like to contact the workshop team." href="https://wa.me/923459387182" target="_blank" rel="noopener">WhatsApp</a>
+  </article>
+  <article class="master uiverse-team-card">
+    <div class="photo uiverse-person-imgBox"><img data-bind-img="m2_image" alt="Asif profile photo"></div>
+    <div class="uiverse-person-name"><h3 data-bind="m2_name">Asif</h3><p class="uiverse-person-role" data-bind="m2_role">Mechanical Tuner</p></div>
+    <div class="uiverse-person-spec" data-bind="m2_spec">16+ years · Engine overhaul &amp; valve calibration</div>
+    <p class="bio uiverse-person-bio" data-bind="m2_bio">Expert mechanical specialist in throttle actuation assemblies, intake manifold decoking, spark gap indexing, and deep valvetrain knock prevention.</p>
+    <div class="uiverse-team-actions">
+      <a class="uiverse-team-action uiverse-call-action" data-bind-href="m2_phone" href="tel:03459387182" aria-label="Call Asif">{IC['phone']}</a>
+      <a class="uiverse-team-action uiverse-whatsapp-action" data-bind-href="m2_wa" data-wa-message="Hello Asif, I would like to contact the workshop team." href="https://wa.me/923459387182" target="_blank" rel="noopener" aria-label="WhatsApp Asif">{IC['wa']}</a>
     </div>
-  </div>
+  </article>
 </div>'''
 
 def stats_block():
@@ -225,6 +223,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 {'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
+{'<link rel="stylesheet" href="/site/uiverse-team-cards.css">' if 'uiverse-team-card' in body else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#07090C">
 <meta name="mobile-web-app-capable" content="yes">
