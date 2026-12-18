@@ -460,6 +460,46 @@ function initPremiumPointer(){
   window.addEventListener('pagehide', function(){ cancelAnimationFrame(raf); cursor.remove(); }, {once:true});
 }
 
+function initHomeBanners(){
+  var carousel = document.querySelector('[data-banner-carousel]');
+  if (!carousel) return;
+  var slides = Array.from(carousel.querySelectorAll('[data-banner-slide]'));
+  var dots = Array.from(carousel.querySelectorAll('[data-banner-to]'));
+  if (slides.length < 2) return;
+  var current = 0;
+  var timer = 0;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(index){
+    current = (index + slides.length) % slides.length;
+    slides.forEach(function(slide, i){
+      var active = i === current;
+      slide.hidden = !active;
+      slide.classList.toggle('is-active', active);
+    });
+    dots.forEach(function(dot, i){
+      var active = i === current;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+  function stop(){ if(timer){ window.clearInterval(timer); timer = 0; } }
+  function start(){
+    stop();
+    if(!reducedMotion && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)){
+      timer = window.setInterval(function(){ show(current + 1); }, 6500);
+    }
+  }
+  carousel.querySelector('[data-banner-prev]')?.addEventListener('click', function(){ show(current - 1); start(); });
+  carousel.querySelector('[data-banner-next]')?.addEventListener('click', function(){ show(current + 1); start(); });
+  dots.forEach(function(dot){ dot.addEventListener('click', function(){ show(Number(dot.dataset.bannerTo)); start(); }); });
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', function(event){ if(!carousel.contains(event.relatedTarget)) start(); });
+  document.addEventListener('visibilitychange', start);
+  show(0); start();
+}
+
 function initPWA(){
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('/service-worker.js', {scope:'/'}).catch(function(error){ console.warn('Offline shell registration unavailable:', error); });
@@ -481,6 +521,7 @@ function initPWA(){
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+  initHomeBanners();
   initPWA();
   initPremiumPointer();
   loadContent();

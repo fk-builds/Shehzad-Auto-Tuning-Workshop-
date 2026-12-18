@@ -1246,3 +1246,26 @@ body .experience-home .final-cta{background:linear-gradient(135deg,#f1efff,#fff 
 body :is(.page-hero,.inner-experience-page,.booking-route,.booking-intro,.tech-route,.contact-strip,.location-section,.faq-list,.privacy-content,.terms-content){color:var(--plasma-muted)}
 @media(max-width:720px){body .experience-hero{background:radial-gradient(ellipse at 70% 15%,rgba(199,195,255,.58),transparent 48%),linear-gradient(180deg,#f9f8ff,#eff3f9)!important}body .experience-home :is(.review-card,.service-experience-grid .svc,.final-cta,.review-honesty,.technology-feature){border-radius:18px}}
 body>.topbar{display:none!important}
+
+/* Four-slide homepage feature banner carousel. */
+.home-banner-carousel{width:min(calc(100% - 36px),1180px);margin:22px auto 24px}
+.home-banner-viewport{position:relative;min-height:300px;overflow:hidden;border:1px solid rgba(255,255,255,.75);border-radius:26px;background:#111923;box-shadow:0 22px 54px rgba(31,42,65,.17),inset 0 1px 0 rgba(255,255,255,.45)}
+.home-banner-slide{position:relative;display:flex;align-items:flex-end;min-height:300px;padding:clamp(24px,4vw,48px);isolation:isolate;background-image:linear-gradient(90deg,rgba(6,10,16,.88) 0%,rgba(7,12,20,.66) 42%,rgba(8,13,20,.08) 100%),linear-gradient(0deg,rgba(5,9,14,.42),transparent 45%),var(--banner-image);background-position:center;background-size:cover;color:#fff;animation:home-banner-enter .5s cubic-bezier(.2,.75,.2,1) both}
+.home-banner-slide[hidden]{display:none}
+.home-banner-copy{position:relative;z-index:1;max-width:min(620px,78%)}
+.home-banner-kicker{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:#d6e7f6;font-size:10px;font-weight:750;letter-spacing:.17em}
+.home-banner-kicker i{width:7px;height:7px;border-radius:50%;background:#a9c5dc;box-shadow:0 0 12px #a9c5dc}
+.home-banner-slide h2{max-width:16ch;margin:0 0 22px;color:#fff;font-size:clamp(29px,4vw,52px);line-height:.98;letter-spacing:-.055em}
+.home-banner-slide .btn{min-height:42px;padding:0 18px;gap:11px}
+.home-banner-index{position:absolute;right:30px;bottom:28px;color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em}
+.home-banner-index i{padding:0 5px;color:#a9c5dc;font-style:normal}
+.home-banner-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:42px;height:42px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(13,19,28,.5);color:#fff;font-size:29px;line-height:1;backdrop-filter:blur(12px);transition:background .18s,transform .18s}
+.home-banner-arrow:hover{transform:translateY(-50%) scale(1.06);background:rgba(13,19,28,.82)}
+.home-banner-prev{right:62px}.home-banner-next{right:12px}
+.home-banner-controls{display:flex;align-items:center;gap:7px;min-height:30px;padding:10px 4px 0}
+.home-banner-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#c6cbd5;transition:width .25s,background .25s}
+.home-banner-dot.is-active{width:23px;background:#6675a8}
+.home-banner-hint{margin-left:auto;color:#7b8493;font-size:8px;font-weight:700;letter-spacing:.14em}
+@keyframes home-banner-enter{from{opacity:.25;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+@media(max-width:700px){.home-banner-carousel{width:calc(100% - 24px);margin:14px auto 18px}.home-banner-viewport,.home-banner-slide{min-height:250px;border-radius:20px}.home-banner-slide{padding:23px 20px;background-image:linear-gradient(90deg,rgba(6,10,16,.82),rgba(7,12,20,.4) 70%,rgba(8,13,20,.16)),linear-gradient(0deg,rgba(5,9,14,.35),transparent 48%),var(--banner-image);background-position:center}.home-banner-copy{max-width:85%}.home-banner-kicker{font-size:8px;letter-spacing:.12em}.home-banner-slide h2{font-size:clamp(27px,8vw,40px);margin-bottom:17px}.home-banner-slide .btn{min-height:40px;padding:0 14px;font-size:11px}.home-banner-index{right:16px;bottom:17px;font-size:10px}.home-banner-arrow{top:18px;width:34px;height:34px;transform:none;font-size:24px}.home-banner-arrow:hover{transform:scale(1.05)}.home-banner-prev{right:54px}.home-banner-next{right:12px}}
+@media(prefers-reduced-motion:reduce){.home-banner-slide{animation:none!important}}

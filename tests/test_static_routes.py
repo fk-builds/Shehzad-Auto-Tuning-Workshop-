@@ -61,6 +61,21 @@ class GeneratedWebsiteTests(unittest.TestCase):
             self.assertIn(field, booking)
         self.assertIn('not confirm an appointment', booking)
 
+    def test_homepage_has_four_accessible_banners(self):
+        html = (ROOT / "index.html").read_text()
+        self.assertEqual(html.count('data-banner-slide'), 4)
+        self.assertEqual(html.count('data-banner-to='), 4)
+        self.assertIn('aria-label="Featured workshop banners"', html)
+        self.assertIn('data-banner-prev', html)
+        self.assertIn('data-banner-next', html)
+        script = (ROOT / "site/common.js").read_text()
+        self.assertIn('function initHomeBanners()', script)
+        self.assertIn("prefers-reduced-motion: reduce", script)
+        self.assertIn('/imgs/car.jpg', html)
+        self.assertIn('/imgs/hero.jpg', html)
+        self.assertIn('/imgs/tech1.jpg', html)
+        self.assertIn('/imgs/tech2.jpg', html)
+
     def test_pwa_shell_and_device_fallbacks(self):
         import json
         manifest = json.loads((ROOT / "manifest.webmanifest").read_text())
