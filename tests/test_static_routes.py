@@ -48,7 +48,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("function initUiverseReceipts()", common)
         self.assertIn("card.classList.add('is-printing')", common)
         worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn("shehzad-shell-v19", worker)
+        self.assertIn("shehzad-shell-v20", worker)
         self.assertIn("/site/uiverse-print-receipt.css", worker)
 
     def test_uiverse_checkbox_menu_replaces_hamburger_accessibly(self):
@@ -120,7 +120,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         nav_start = html.index('<nav class="nav"')
         nav_end = html.index('</nav>', nav_start)
         nav_markup = html[nav_start:nav_end]
-        ordered_labels = ['Home', 'About', 'Technology', 'Services', 'Pricing', 'Gallery', 'Contact']
+        ordered_labels = ['Home', 'Services', 'Pricing', 'Technology', 'Gallery', 'About', 'Contact']
         positions = [nav_markup.index(f'>{label}</a>') for label in ordered_labels]
         self.assertEqual(positions, sorted(positions))
         self.assertIn('class="btn btn-red nav-appointment" href="/book-appointment"', nav_markup)
@@ -128,6 +128,11 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('id="site-theme-control-desktop" data-pull-theme="site"', nav_markup)
         self.assertIn('id="site-theme-control-mobile" data-pull-theme="site"', html)
         self.assertIn('class="drawer-theme"', html)
+        self.assertIn('/site/landing-refinement.css', html)
+        self.assertIn('LOGO = \'/logo2.png\'', (ROOT / "build.py").read_text())
+        self.assertIn('aria-label="Workshop services"', html)
+        self.assertIn('Computerized diagnostics and EFI service for your vehicle.', html)
+        self.assertNotIn('<strong>18+</strong>', html)
         css = (ROOT / "site/style.css").read_text()
         self.assertIn('--nav-accent:#aff33e', css)
         self.assertIn('grid-template-columns:minmax(190px,1fr) auto minmax(190px,1fr)', css)
@@ -201,9 +206,10 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v19", worker)
+        self.assertIn("shehzad-shell-v20", worker)
         self.assertIn("/site/icons/app-icon-192.png", worker)
         self.assertIn("/site/icons/app-icon-512.png", worker)
+        self.assertIn("/site/landing-refinement.css", worker)
         self.assertIn("LOGO = '/logo2.png'", (ROOT / "build.py").read_text())
         self.assertIn('href="/logo2.png"', (ROOT / "index.html").read_text())
         self.assertIn("/site/uiverse-team-cards.css", worker)
