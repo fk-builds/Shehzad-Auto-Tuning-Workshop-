@@ -88,7 +88,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
             with self.subTest(route=route):
                 html = (ROOT / route).read_text()
                 self.assertIn('class="uiverse-play-button"', html)
-                self.assertIn('type="button"', html)
+                self.assertIn('href="/work/" aria-label="View workshop gallery"', html)
                 self.assertIn('/site/uiverse-play-button.css', html)
         admin = (ROOT / "admin.html").read_text()
         self.assertNotIn('class="uiverse-play-button"', admin)
