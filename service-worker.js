@@ -1,5 +1,5 @@
 /* Static shell only: never cache booking/contact POSTs, CMS data, or admin responses. */
-const CACHE_NAME = 'shehzad-shell-v18';
+const CACHE_NAME = 'shehzad-shell-v19';
 const SHELL = [
   '/offline.html',
   '/manifest.webmanifest',
@@ -18,6 +18,7 @@ const SHELL = [
   '/site/uiverse-print-receipt.css',
   '/site/common.js',
   '/site/experience.js',
+  '/site/icons/brand-mark.svg',
   '/site/icons/app-icon.svg',
   '/site/icons/app-icon-192.png',
   '/site/icons/app-icon-512.png',

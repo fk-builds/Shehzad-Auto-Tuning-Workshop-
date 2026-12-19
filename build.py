@@ -4,7 +4,7 @@ import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-LOGO = '/logo2.png'
+LOGO = '/site/icons/brand-mark.svg'
 
 # icons
 IC = {
@@ -234,7 +234,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="192x192" href="/site/icons/app-icon-192.png">
 <title>{title}</title>
-<link rel="icon" type="image/png" href="{LOGO}">
+<link rel="icon" type="image/svg+xml" href="{LOGO}">
 <script type="application/ld+json">{schema}</script>
 </head>
 <body>

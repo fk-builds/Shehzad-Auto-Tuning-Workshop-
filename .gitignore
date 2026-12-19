@@ -5,6 +5,12 @@ __pycache__/
 !.env.example
 .vercel/
 node_modules/
+
+# Local agent skills installed with the skills CLI (kept out of application builds)
+.agents/
+.claude/skills/
+agent/skills/
+skills-lock.json
 dist/
 
 .DS_Store
