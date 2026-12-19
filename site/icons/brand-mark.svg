@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
-  <title id="title">Shehzad Auto Tuning Workshop</title>
-  <desc id="desc">A precision S monogram with a red tuning mark.</desc>
-  <rect x="2" y="2" width="96" height="96" rx="22" fill="#0b0d11"/>
-  <path d="M75 23H41c-12 0-19 6.5-19 16s7 16 19 16h18c12 0 19 6.5 19 16s-7 16-19 16H25" fill="none" stroke="#e7e4dc" stroke-width="8" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M74 16h11M18 84h11" fill="none" stroke="#f04a4f" stroke-width="4" stroke-linecap="round"/>
-</svg>

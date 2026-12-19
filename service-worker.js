@@ -18,7 +18,6 @@ const SHELL = [
   '/site/uiverse-print-receipt.css',
   '/site/common.js',
   '/site/experience.js',
-  '/site/icons/brand-mark.svg',
   '/site/icons/app-icon.svg',
   '/site/icons/app-icon-192.png',
   '/site/icons/app-icon-512.png',
