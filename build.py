@@ -221,6 +221,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/plasma-reference.css">
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
 <link rel="stylesheet" href="/site/landing-refinement.css">
+<link rel="stylesheet" href="/site/monochrome-redesign.css">
 {'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
