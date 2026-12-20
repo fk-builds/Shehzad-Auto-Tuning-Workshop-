@@ -48,7 +48,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("function initUiverseReceipts()", common)
         self.assertIn("card.classList.add('is-printing')", common)
         worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn("shehzad-shell-v20", worker)
+        self.assertIn("shehzad-shell-v21", worker)
         self.assertIn("/site/uiverse-print-receipt.css", worker)
 
     def test_uiverse_checkbox_menu_replaces_hamburger_accessibly(self):
@@ -131,7 +131,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('/site/landing-refinement.css', html)
         self.assertIn('LOGO = \'/logo2.png\'', (ROOT / "build.py").read_text())
         self.assertIn('aria-label="Workshop services"', html)
-        self.assertIn('Computerized diagnostics and EFI service for your vehicle.', html)
+        self.assertIn('Computerized checks and EFI service for your vehicle.', html)
         self.assertNotIn('<strong>18+</strong>', html)
         css = (ROOT / "site/style.css").read_text()
         self.assertIn('--nav-accent:#aff33e', css)
@@ -206,7 +206,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v20", worker)
+        self.assertIn("shehzad-shell-v21", worker)
         self.assertIn("/site/icons/app-icon-192.png", worker)
         self.assertIn("/site/icons/app-icon-512.png", worker)
         self.assertIn("/site/landing-refinement.css", worker)
