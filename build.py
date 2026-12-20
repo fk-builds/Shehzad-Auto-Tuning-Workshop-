@@ -202,7 +202,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     canonical = 'https://shehzad-auto-tuning-workshop.vercel.app' + route
     schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
-    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
+    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '') + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -221,7 +221,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/plasma-reference.css">
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
 <link rel="stylesheet" href="/site/landing-refinement.css">
-<link rel="stylesheet" href="/site/monochrome-redesign.css">
+<link rel="stylesheet" href="/site/monochrome-redesign.css">{'<link rel="stylesheet" href="/site/workshop-selector.css">' if 'data-workshop-selector' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
@@ -282,11 +282,14 @@ def chrome(active, main, admin=False):
 
 home_body = chrome('home', f'''
 <main class="experience-home">
-<section class="experience-hero" id="top">
-  <figure class="hero-media-card"><img src="/imgs/hero-sports-coupe-transparent.png" alt="Silver sports coupe photographed in a bright studio"></figure>
-  <nav class="hero-index" aria-label="Jump to homepage sections"><a href="#services">Services</a><a href="#technology">Diagnostics</a><a href="#location">Visit us</a></nav>
-  <div class="hero-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PRECISION AUTOMOTIVE TECHNOLOGY</span></span><h1><span data-bind="hero_l1">Your Car Deserves</span><br><em data-bind="hero_l2">Precision Performance.</em></h1><p data-bind="homepage_hero_copy">Experience advanced computerized engine diagnostics and professional tuning solutions designed to keep your vehicle performing at its best.</p><div class="hero-cta"><a class="btn btn-blue magnetic" href="/book-appointment/"><span data-bind-text="hero_cta_services">BOOK AN APPOINTMENT</span></a><a class="hero-contact" href="/services/"><span data-bind-text="hero_cta_contact">EXPLORE OUR SERVICES</span></a></div></div>
-  <div class="hero-footer"><span>COMPUTERIZED DIAGNOSTICS · ENGINE PERFORMANCE</span><a href="#services">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
+<section class="workshop-selector" id="top" data-workshop-selector aria-roledescription="carousel" aria-label="Workshop services">
+  <div class="workshop-stage-meta"><span class="section-number">SHEHZAD AUTO / WORKSHOP SERVICES</span><span>COMPUTERIZED DIAGNOSTICS · CLEANING SERVICES</span></div>
+  <div class="workshop-stage-layout">
+    <div class="workshop-stage-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PRECISION AUTOMOTIVE TECHNOLOGY</span></span><h1><span data-bind="hero_l1">Your Car Deserves</span><br><em data-bind="hero_l2">Precision Performance.</em></h1><p class="workshop-stage-intro" data-bind="homepage_hero_copy">Experience advanced computerized engine diagnostics and professional tuning solutions designed to keep your vehicle performing at its best.</p><div class="workshop-selected-service"><span>SELECTED SERVICE</span><h2 data-stage-title>Computerized Vehicle Diagnostics</h2><p data-stage-copy>Computerized scan · Review available fault information · Discuss findings</p></div><div class="workshop-stage-ctas"><a class="btn btn-red" data-stage-book href="/book-appointment?service=Computerized%20Vehicle%20Diagnostics"><span data-bind-text="hero_cta_services">BOOK AN APPOINTMENT</span><span aria-hidden="true">↗</span></a><a class="hero-contact" href="/services/"><span data-bind-text="hero_cta_contact">EXPLORE OUR SERVICES</span><span aria-hidden="true">↗</span></a></div></div>
+    <div class="workshop-stage-art" aria-hidden="true"><span class="workshop-ghost" data-stage-ghost>DIAGNOSTICS</span><div class="workshop-icon-cutout" data-stage-icon></div><span class="workshop-stage-index"><b data-stage-number>01</b><span> / <span data-stage-total>06</span></span></span></div>
+  </div>
+  <div class="workshop-picker-row"><button class="workshop-picker-arrow" data-workshop-prev type="button" aria-label="Previous service">←</button><div class="workshop-card-track" data-workshop-cards role="group" aria-label="Choose a workshop service"></div><button class="workshop-picker-arrow" data-workshop-next type="button" aria-label="Next service">→</button></div>
+  <div class="workshop-stage-footer"><span data-stage-hint>Use arrow keys or scroll to browse services</span><a href="#services">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="home-proof-strip" aria-label="Workshop services"><article><strong>Advanced Diagnostics</strong><span>Computerized engine checks</span></article><article><strong>Engine Performance</strong><span>Computerized tuning</span></article><article><strong>Injector Cleaning</strong><span>EFI service</span></article><article><strong>Throttle Body</strong><span>Cleaning service</span></article><article><strong>Precision Tuning</strong><span>Ask about your vehicle</span></article></section>
 {home_banner()}
