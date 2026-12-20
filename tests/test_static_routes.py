@@ -101,6 +101,10 @@ class GeneratedWebsiteTests(unittest.TestCase):
         subprocess.run(["python3", "scripts/assemble_dist.py"], cwd=ROOT, check=True, capture_output=True, text=True)
         pages = sorted((ROOT / "dist").rglob("*.html"))
         self.assertGreaterEqual(len(pages), 20)
+        theme_css = (ROOT / "site/monochrome-redesign.css").read_text(encoding="utf-8")
+        self.assertIn("html body :is(a.btn,button.btn", theme_css)
+        self.assertIn("background:#111!important;color:#fff!important", theme_css)
+        self.assertIn("uiverse-send-button::before", theme_css)
         for page in pages:
             with self.subTest(page=page.relative_to(ROOT / "dist")):
                 self.assertIn('/site/monochrome-redesign.css', page.read_text(encoding="utf-8"))
