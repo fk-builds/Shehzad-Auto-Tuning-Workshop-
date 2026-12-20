@@ -13,12 +13,22 @@ for path in ROOT.rglob("*.html"):
         continue
     target = DEST / relative
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(path, target)
+    if path.suffix.lower() == ".html":
+        html = path.read_text(encoding="utf-8")
+        theme_link = '<link rel="stylesheet" href="/site/monochrome-redesign.css">'
+        if theme_link not in html:
+            if "</head>" in html:
+                html = html.replace("</head>", f"{theme_link}\n</head>", 1)
+            else:
+                html = f"{theme_link}\n{html}"
+        target.write_text(html, encoding="utf-8")
+    else:
+        shutil.copy2(path, target)
 
 for name in ("site", "imgs"):
     source = ROOT / name
     if source.exists(): shutil.copytree(source, DEST / name, dirs_exist_ok=True)
-for name in ("logo2.png", "manifest.webmanifest", "offline.html", "service-worker.js", "robots.txt", "sitemap.xml"):
+for name in ("logo2.png", "manifest.webmanifest", "service-worker.js", "robots.txt", "sitemap.xml"):
     source = ROOT / name
     if source.exists(): shutil.copy2(source, DEST / name)
 print(f"Assembled static application: {DEST}")

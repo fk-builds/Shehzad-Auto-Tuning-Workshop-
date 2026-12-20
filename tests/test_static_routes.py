@@ -96,6 +96,15 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('From Uiverse.io by barisdogansutcu', css)
         self.assertIn('.uiverse-play-button:hover::before', css)
 
+    def test_every_deployed_html_page_loads_monochrome_theme(self):
+        import subprocess
+        subprocess.run(["python3", "scripts/assemble_dist.py"], cwd=ROOT, check=True, capture_output=True, text=True)
+        pages = sorted((ROOT / "dist").rglob("*.html"))
+        self.assertGreaterEqual(len(pages), 20)
+        for page in pages:
+            with self.subTest(page=page.relative_to(ROOT / "dist")):
+                self.assertIn('/site/monochrome-redesign.css', page.read_text(encoding="utf-8"))
+
     def test_eight_primary_routes_and_sitemap(self):
         routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html"]
         for route in routes:
