@@ -282,7 +282,7 @@ def chrome(active, main, admin=False):
 home_body = chrome('home', f'''
 <main class="experience-home">
 <section class="experience-hero" id="top">
-  <figure class="hero-media-card"><img src="/imgs/hero-sports-coupe.jpg" alt="Silver sports coupe photographed in a bright studio"></figure>
+  <figure class="hero-media-card"><img src="/imgs/hero-sports-coupe-transparent.png" alt="Silver sports coupe photographed in a bright studio"></figure>
   <nav class="hero-index" aria-label="Jump to homepage sections"><a href="#services">Services</a><a href="#technology">Diagnostics</a><a href="#location">Visit us</a></nav>
   <div class="hero-copy"><span class="eyebrow"><i></i> <span data-bind-text="hero_eyebrow">PRECISION AUTOMOTIVE TECHNOLOGY</span></span><h1><span data-bind="hero_l1">Your Car Deserves</span><br><em data-bind="hero_l2">Precision Performance.</em></h1><p data-bind="homepage_hero_copy">Experience advanced computerized engine diagnostics and professional tuning solutions designed to keep your vehicle performing at its best.</p><div class="hero-cta"><a class="btn btn-blue magnetic" href="/book-appointment/"><span data-bind-text="hero_cta_services">BOOK AN APPOINTMENT</span></a><a class="hero-contact" href="/services/"><span data-bind-text="hero_cta_contact">EXPLORE OUR SERVICES</span></a></div></div>
   <div class="hero-footer"><span>COMPUTERIZED DIAGNOSTICS · ENGINE PERFORMANCE</span><a href="#services">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
