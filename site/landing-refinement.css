@@ -159,3 +159,38 @@ body:has(.experience-home) .home-banner-carousel{margin-top:34px!important}
  body:has(.experience-home) .experience-hero .hero-cta{flex-direction:column;align-items:center}
  body:has(.experience-home) .experience-hero .hero-cta .btn,body:has(.experience-home) .experience-hero .hero-contact{width:auto}
 }
+
+/* Full-viewport desktop composition; mobile uses its own stacked crop and spacing. */
+body:has(.experience-home){background:#fff!important;color:#17191c!important}
+body:has(.experience-home) nav.nav{top:16px!important;left:50%!important;width:min(calc(100% - 48px),1500px)!important;max-width:none!important;border-radius:10px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 5px 24px rgba(0,0,0,.035)!important}
+body:has(.experience-home) .experience-home{width:100%;max-width:none;margin:0 auto;overflow:visible;border:0;border-radius:0;background:#fff}
+body:has(.experience-home) .experience-hero{width:100%;min-height:100svh;height:auto;padding:clamp(118px,15vh,154px) clamp(18px,4vw,64px) 24px;border:0;border-radius:0;background:#fff!important;overflow:hidden}
+body:has(.experience-home) .experience-hero .hero-media-card{inset:auto 0 38px;width:100%;height:auto;max-height:none;overflow:visible;background:transparent}
+body:has(.experience-home) .experience-hero .hero-media-card img{display:block;width:min(100%,1700px);height:auto;max-height:none;margin:0 auto;object-fit:contain;object-position:center bottom}
+body:has(.experience-home) .experience-hero .hero-copy{max-width:960px}
+body:has(.experience-home) .experience-hero h1{font-size:clamp(44px,5.4vw,76px)}
+body:has(.experience-home) .experience-hero .hero-footer{margin-top:auto}
+body:has(.experience-home) .home-proof-strip{width:100%;max-width:1500px;margin-inline:auto}
+@media(max-width:1120px){
+ body:has(.experience-home) nav.nav{top:12px!important;width:calc(100% - 32px)!important}
+ body:has(.experience-home) .experience-home{width:100%;margin-top:0;border:0;border-radius:0}
+ body:has(.experience-home) .experience-hero{min-height:100svh;padding-top:112px}
+ body:has(.experience-home) .experience-hero .hero-media-card{inset:auto 0 34px;width:100%;height:auto}
+ body:has(.experience-home) .experience-hero .hero-media-card img{width:min(100%,1500px);height:auto}
+}
+@media(max-width:760px){
+ body:has(.experience-home) nav.nav{top:8px!important;width:calc(100% - 16px)!important;border-radius:8px!important}
+ body:has(.experience-home) .experience-home{width:100%;margin:0;border:0;border-radius:0;overflow:visible}
+ body:has(.experience-home) .experience-hero{grid-template-rows:auto minmax(180px,1fr) auto;min-height:max(690px,100svh);padding:96px 16px 15px}
+ body:has(.experience-home) .experience-hero .hero-media-card{inset:auto -18% 42px;width:136%;height:auto;overflow:visible}
+ body:has(.experience-home) .experience-hero .hero-media-card img{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center bottom}
+ body:has(.experience-home) .experience-hero h1{max-width:17ch;font-size:clamp(36px,9vw,56px)}
+ body:has(.experience-home) .experience-hero .hero-copy>p{max-width:38ch;margin-top:12px;font-size:12px}
+ body:has(.experience-home) .experience-hero .hero-cta{margin-top:14px}
+ body:has(.experience-home) .experience-hero .hero-footer{margin-top:0}
+}
+@media(max-width:390px){
+ body:has(.experience-home) .experience-hero{min-height:max(660px,100svh);padding-top:91px}
+ body:has(.experience-home) .experience-hero .hero-media-card{inset:auto -25% 44px;width:150%}
+ body:has(.experience-home) .experience-hero h1{font-size:clamp(33px,8.7vw,39px)}
+}
