@@ -220,8 +220,14 @@ body:has(.experience-home) .home-banner-carousel{margin-top:34px!important}
 
 /* Mobile-only spacing and banner content fit; desktop compositions remain unchanged. */
 @media(max-width:760px){
- body:has(.experience-home) .momentum-slider{padding-bottom:36px!important;margin-bottom:0!important}
- body:has(.experience-home) .interactive-services{padding-top:34px!important;margin-top:0!important}
- body:has(.experience-home) .momentum-carousel-area{padding-bottom:26px!important}
- body:has(.experience-home) .momentum-carousel{overflow:visible}
+ /* The home-proof strip and banner carousel are consecutive siblings. Give the strip
+    real internal breathing room and offset the carousel below it; this avoids relying
+    on margins that collapse/are overridden by legacy banner rules. */
+ body:has(.experience-home) .home-proof-strip{box-sizing:border-box;padding-bottom:26px!important;margin-bottom:0!important}
+ body:has(.experience-home) .experience-home>.home-banner-carousel{box-sizing:border-box;clear:both;position:relative;z-index:1;margin:26px auto 32px!important;padding-top:0!important}
+ body:has(.experience-home) .home-banner-viewport{position:relative;overflow:hidden}
+ body:has(.experience-home) .home-banner-slide{min-height:100%;box-sizing:border-box}
+ body:has(.experience-home) .home-banner-copy{max-width:min(100%,520px);box-sizing:border-box}
+ body:has(.experience-home) .home-banner-controls{z-index:5;bottom:14px}
+ body:has(.experience-home) .home-banner-arrow{z-index:6}
 }
