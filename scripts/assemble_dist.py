@@ -32,12 +32,3 @@ for name in ("logo2.png", "manifest.webmanifest", "service-worker.js", "robots.t
     source = ROOT / name
     if source.exists(): shutil.copy2(source, DEST / name)
 print(f"Assembled static application: {DEST}")
-
-# The redesigned React landing page is built separately so the established static
-# workshop routes (including the existing pricing page) remain available alongside it.
-SPA = ROOT / "spa-dist"
-if (SPA / "landing.html").exists():
-    source = SPA / "assets"
-    if source.exists(): shutil.copytree(source, DEST / "assets", dirs_exist_ok=True)
-    shutil.copy2(SPA / "landing.html", DEST / "index.html")
-    print("Installed redesigned React landing page at /")

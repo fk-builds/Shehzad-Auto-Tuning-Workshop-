@@ -107,12 +107,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("uiverse-send-button::before", theme_css)
         for page in pages:
             with self.subTest(page=page.relative_to(ROOT / "dist")):
-                html = page.read_text(encoding="utf-8")
-                if page == ROOT / "dist/index.html":
-                    self.assertIn('/assets/landing-', html)
-                    self.assertTrue((ROOT / "dist/pricing/index.html").is_file())
-                else:
-                    self.assertIn('/site/monochrome-redesign.css', html)
+                self.assertIn('/site/monochrome-redesign.css', page.read_text(encoding="utf-8"))
 
     def test_eight_primary_routes_and_sitemap(self):
         routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html"]
