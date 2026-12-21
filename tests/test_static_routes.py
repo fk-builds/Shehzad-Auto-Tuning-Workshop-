@@ -218,35 +218,23 @@ class GeneratedWebsiteTests(unittest.TestCase):
     def test_homepage_copy_and_section_sequence_are_refined(self):
         html = (ROOT / "index.html").read_text()
         common = (ROOT / "site/common.js").read_text()
-        for phrase in ["A CAREFUL LOOK AT", "WORKSHOP SERVICES", "CLEAR FINDINGS.", "CUSTOMER</span>", "READY TO BOOK?"]:
+        for phrase in ["A CAREFUL LOOK AT", "WORKSHOP SERVICES", "CUSTOMER</span>", "READY TO BOOK?"]:
             self.assertIn(phrase, html)
         self.assertNotIn("NO MADE-UP REVIEWS", html)
-        for number in ["01 — THE WORKSHOP", "02 — WHAT WE DO", "03 — DIAGNOSTIC TECHNOLOGY", "04 — HOW WE WORK", "05 — WORKSHOP GALLERY", "06 — WHY SHEHZAD AUTO", "07 — CUSTOMER FEEDBACK", "08 — VISIT US", "09 — YOUR NEXT STEP"]:
+        for number in ["01 — THE WORKSHOP", "02 — WHAT WE DO", "03 — DIAGNOSTIC TECHNOLOGY", "04 — HOW WE WORK", "05 — WORKSHOP GALLERY", "06 — CUSTOMER FEEDBACK", "07 — VISIT US", "08 — YOUR NEXT STEP"]:
             self.assertIn(number, html)
         self.assertIn('reviews_emphasis: "FEEDBACK."', common)
 
-    def test_homepage_has_four_accessible_banners(self):
+    def test_homepage_removes_redundant_promo_sections(self):
         html = (ROOT / "index.html").read_text()
-        self.assertIn('data-banner-viewport', html)
-        self.assertIn('data-banner-controls', html)
-        self.assertIn('aria-label="Featured workshop banners"', html)
-        self.assertIn('data-banner-prev', html)
-        self.assertIn('data-banner-next', html)
-        self.assertIn('data-banner-slide', html)
-        self.assertIn("--banner-image:url('/imgs/hero.jpg')", html)
-        script = (ROOT / "site/common.js").read_text()
-        self.assertIn('function initHomeBanners()', script)
-        self.assertIn("prefers-reduced-motion: reduce", script)
-        self.assertIn("pointerdown", script)
-        self.assertIn("pointermove", script)
-        self.assertIn("Math.abs(dx)>40", script)
-        self.assertIn("!reduceMotion", script)
-        self.assertIn('bannerSlides: [', script)
-        self.assertIn('function renderHomeBanners()', script)
-        self.assertIn('item.type===\'video\'', script)
-        css = (ROOT / "site/style.css").read_text()
-        self.assertIn("height:calc(100svh - 112px)", css)
-        self.assertIn("height:calc(100svh - 92px)", css)
+        self.assertIn('data-trailmark-carousel', html)
+        self.assertIn('data-trailmark-next', html)
+        self.assertIn('data-trailmark-thumb="0"', html)
+        self.assertNotIn('class="home-banner-carousel"', html)
+        self.assertNotIn('class="home-proof-strip"', html)
+        self.assertNotIn('class="proof-section', html)
+        self.assertIn('class="loop-strip-band"', html)
+        self.assertIn('data-drag-gallery', html)
 
     def test_pwa_shell_and_device_fallbacks(self):
         import json
