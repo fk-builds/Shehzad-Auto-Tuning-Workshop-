@@ -99,7 +99,7 @@ var DEFAULT_CONTENT = {
   gallery_title: "INSIDE THE", gallery_emphasis: "WORKSHOP.", gallery_link: "VIEW GALLERY", gallery_disclaimer: "Workshop imagery from the current site media library. Not presented as individually verified customer projects.",
   proof_title: "CLEAR FINDINGS.", proof_emphasis: "INFORMED NEXT STEPS.", proof_copy: "Talk with the workshop team, review the findings, and discuss your options before work begins.", proof_link: "MEET THE WORKSHOP",
   proof1_title: "Service list", proof1_copy: "Review the services currently published by the workshop.", proof2_title: "Evidence-led request", proof2_copy: "Share vehicle details and symptoms before the workshop follows up.", proof3_title: "Direct contact", proof3_copy: "Use the published phone and WhatsApp links to speak with the team.",
-  reviews_title: "CUSTOMER", reviews_emphasis: "FEEDBACK.", reviews_link: "ASK ABOUT REVIEWS",
+  reviews_title: "CUSTOMER", reviews_emphasis: "REVIEWS.", reviews_link: "ASK ABOUT REVIEWS",
   cta_title: "READY TO BOOK?", cta_emphasis: "OR HAVE A QUESTION?", cta_copy: "Tell us what your vehicle needs. We’ll help you choose the next step.", cta_button: "BOOK AN APPOINTMENT", cta_contact: "CONTACT WORKSHOP",
   services: [
     { t: "Computerized Vehicle Diagnostics", p: "Computerized scan\nReview available fault information\nDiscuss findings", ic: "scan" },
@@ -207,7 +207,7 @@ function renderReviews(){
       copy.textContent='Only review wording with an identifiable source is published here. Contact the workshop directly for service information.';
       link.href='/contact/'; link.className='text-link'; link.textContent='CONTACT US ↗'; body.append(title,copy,link); empty.append(mark,body); host.appendChild(empty); return;
     }
-    var carousel=document.createElement('section'); carousel.className='review-carousel'; carousel.setAttribute('role','region'); carousel.setAttribute('aria-roledescription','carousel'); carousel.setAttribute('aria-label','Verified workshop reviews'); carousel.tabIndex=0;
+    var carousel=document.createElement('section'); carousel.className='review-carousel'; carousel.setAttribute('role','region'); carousel.setAttribute('aria-roledescription','carousel'); carousel.setAttribute('aria-label','Customer reviews'); carousel.tabIndex=0;
     var viewport=document.createElement('div'); viewport.className='review-viewport'; var track=document.createElement('div'); track.className='review-track';
     entries.forEach(function(item,index){
       var card=document.createElement('article'); card.className='review-card'; card.setAttribute('role','group'); card.setAttribute('aria-roledescription','slide'); card.setAttribute('aria-label',(index+1)+' of '+entries.length);

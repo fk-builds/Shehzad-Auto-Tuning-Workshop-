@@ -221,9 +221,12 @@ class GeneratedWebsiteTests(unittest.TestCase):
         for phrase in ["A CAREFUL LOOK AT", "WORKSHOP SERVICES", "CUSTOMER</span>", "READY TO BOOK?"]:
             self.assertIn(phrase, html)
         self.assertNotIn("NO MADE-UP REVIEWS", html)
-        for number in ["01 — THE WORKSHOP", "02 — WHAT WE DO", "03 — DIAGNOSTIC TECHNOLOGY", "04 — HOW WE WORK", "05 — WORKSHOP GALLERY", "06 — CUSTOMER FEEDBACK", "07 — VISIT US", "08 — YOUR NEXT STEP"]:
+        for number in ["01 — THE WORKSHOP", "02 — WHAT WE DO", "03 — DIAGNOSTIC TECHNOLOGY", "04 — HOW WE WORK", "05 — WORKSHOP GALLERY", "06 — CUSTOMER REVIEWS", "07 — VISIT US", "08 — YOUR NEXT STEP"]:
             self.assertIn(number, html)
-        self.assertIn('reviews_emphasis: "FEEDBACK."', common)
+        self.assertIn('reviews_emphasis: "REVIEWS."', common)
+        self.assertIn('data-reviews', html)
+        self.assertIn('site/review-arc.js', html)
+        self.assertIn('CUSTOMER REVIEWS', html)
 
     def test_homepage_removes_redundant_promo_sections(self):
         html = (ROOT / "index.html").read_text()
