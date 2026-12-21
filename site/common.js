@@ -86,7 +86,7 @@ var DEFAULT_CONTENT = {
   hero_eyebrow: "PRECISION AUTOMOTIVE TECHNOLOGY",
   hero_cta_services: "BOOK AN APPOINTMENT",
   hero_cta_contact: "EXPLORE OUR SERVICES",
-  marquee_text: "PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳",
+  marquee_text: "COMPUTERIZED DIAGNOSTICS　·　ENGINE TUNING　·　EFI SERVICE　·　INJECTOR CLEANING　·　",
   intro_title: "A CAREFUL LOOK AT", intro_emphasis: "WHAT YOUR CAR NEEDS.", intro_link: "OUR APPROACH",
   services_title: "WORKSHOP SERVICES", services_emphasis: "FOR YOUR VEHICLE.", services_link: "ALL SERVICES",
   technology_title: "REVIEW THE DATA.", technology_emphasis: "DISCUSS NEXT STEPS.", technology_feature_title: "Clear findings.", technology_feature_emphasis: "Confident decisions.", technology_feature_copy: "Computerized checks help review fault codes and available live data before repair options are discussed.", technology_link: "EXPLORE TECHNOLOGY",
