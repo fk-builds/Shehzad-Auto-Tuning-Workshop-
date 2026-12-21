@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="/site/design-system.css">
 <link rel="stylesheet" href="/site/page-compositions.css">
 <link rel="stylesheet" href="/site/home-editorial.css">
-<link rel="stylesheet" href="/site/generated/style.css">
+
 <link rel="stylesheet" href="/site/plasma-workshop.css">
 <link rel="stylesheet" href="/site/plasma-page-details.css">
 <link rel="stylesheet" href="/site/plasma-reference.css">
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
 <link rel="stylesheet" href="/site/landing-refinement.css">
-<link rel="stylesheet" href="/site/monochrome-redesign.css">
+<link rel="stylesheet" href="/site/monochrome-redesign.css"><link rel="stylesheet" href="/site/drag-gallery.css">
 <link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">
 
 
@@ -54,7 +54,7 @@
   <h1><span>Workshop</span> <span class="red" data-bind="h_gallery_red"></span></h1>
   <p class="lead">Images currently managed in the workshop media library. No individual customer-job claims are made.</p>
 </div></div><span class="uiverse-play-wrap"><a class="uiverse-play-button" href="/work/" aria-label="View workshop gallery"><span>VIEW GALLERY</span></a></span>
-<main class="inner-experience-page"><section class="work-media-wrap"><div class="container"><div class="section-heading"><div><span class="section-number">MEDIA LIBRARY</span><h1>Workshop <em>gallery.</em></h1></div></div><p class="disclaimer-note">Workshop imagery only. The gallery does not identify customers or claim verified repair outcomes.</p></div><div data-workshop-gallery></div><noscript><div class="container"><p>Enable JavaScript to use the interactive gallery.</p><div class="experience-gallery"><figure><img src="/imgs/car.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/hero.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech1.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech2.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure></div></div></noscript></section></main>
+<main class="inner-experience-page"><section class="work-media-wrap"><div class="container"><p class="disclaimer-note">Workshop imagery only. Photos come from the current site media library and are not presented as verified customer outcomes.</p><div class="drag-gallery" data-drag-gallery></div></div><noscript><div class="container"><p>Enable JavaScript to use the interactive gallery.</p><div class="experience-gallery"><figure><img src="/imgs/car.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/hero.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech1.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech2.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure></div></div></noscript></section></main>
 <footer><div class="container">
   <div class="foot-grid">
     <div class="f-brand">
@@ -98,7 +98,7 @@
 </aside>
 <script src="/site/vendor/supabase.umd.js"></script>
 <script src="/site/common.js"></script>
-<script type="module" src="/site/generated/workshop-gallery.js"></script>
+<script src="/site/drag-gallery.js"></script>
 <script src="/site/generated/admin-theme.js"></script>
 <script type="module" src="/site/experience.js"></script>
 </body>
