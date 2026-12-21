@@ -202,7 +202,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     canonical = 'https://shehzad-auto-tuning-workshop.vercel.app' + route
     schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
-    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
+    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/visionaries.js"></script>' if 'data-visionaries' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -221,7 +221,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/plasma-reference.css">
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
 <link rel="stylesheet" href="/site/landing-refinement.css">
-<link rel="stylesheet" href="/site/monochrome-redesign.css">{'<link rel="stylesheet" href="/site/workshop-selector.css">' if 'data-workshop-selector' in body else ''}{'<link rel="stylesheet" href="/site/momentum-slider.css">' if 'data-momentum-slider' in body else ''}{'<link rel="stylesheet" href="/site/drag-gallery.css">' if 'data-drag-gallery' in body else ''}
+<link rel="stylesheet" href="/site/monochrome-redesign.css">{'<link rel="stylesheet" href="/site/workshop-selector.css">' if 'data-workshop-selector' in body else ''}{'<link rel="stylesheet" href="/site/momentum-slider.css">' if 'data-momentum-slider' in body else ''}{'<link rel="stylesheet" href="/site/drag-gallery.css">' if 'data-drag-gallery' in body else ''}{'<link rel="stylesheet" href="/site/visionaries.css">' if 'data-visionaries' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
@@ -255,7 +255,7 @@ def chrome(active, main, admin=False):
     # Keep the primary hero and interactive car scene first; the featured carousel follows it
     # as an editorial media break instead of displacing the actual homepage introduction.
     # The decorative Uiverse play shape links to the actual workshop gallery (no dead action).
-    if not admin:
+    if not admin and active != 'projects':
         play_button = '<span class="uiverse-play-wrap"><a class="uiverse-play-button" href="/work/" aria-label="View workshop gallery"><span>VIEW GALLERY</span></a></span>'
         cta_at = main.find('class="hero-cta"')
         if cta_at >= 0:
@@ -569,9 +569,8 @@ technology_body = chrome('technology', f'''
 ''')
 
 
-projects_body = chrome('projects', f'''
-{page_hero('<span>Workshop</span>', 'h_gallery_red', 'h_gallery_red', 'Images currently managed in the workshop media library. No individual customer-job claims are made.')}
-<main class="inner-experience-page"><section class="work-media-wrap"><div class="container"><p class="disclaimer-note">Workshop imagery only. Photos come from the current site media library and are not presented as verified customer outcomes.</p><div class="drag-gallery" data-drag-gallery></div></div><noscript><div class="container"><p>Enable JavaScript to use the interactive gallery.</p><div class="experience-gallery"><figure><img src="/imgs/car.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/hero.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech1.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure><figure><img src="/imgs/tech2.jpg" alt="Workshop image"><figcaption>Workshop media</figcaption></figure></div></div></noscript></section></main>
+projects_body = chrome('projects', '''
+<main class="visionaries-page"><section class="vis-root" data-visionaries tabindex="0" aria-label="Interactive workshop gallery"></section></main>
 ''')
 
 def project_detail_body(index):
