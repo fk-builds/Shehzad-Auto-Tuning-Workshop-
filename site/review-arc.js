@@ -6,7 +6,7 @@
   if(!cards.length)return;
   var arc=document.createElement('div');arc.className='review-arc-selectors';arc.setAttribute('role','group');arc.setAttribute('aria-label','Choose a customer review');
   var buttons=cards.map(function(card,i){
-   var name=card.querySelector('.review-meta h3')?.textContent.trim()||'Customer';var button=document.createElement('button');button.type='button';button.className='review-arc-avatar';button.textContent=(name.match(/[A-Za-z0-9]/)||['?'])[0].toUpperCase();button.title='Read review from '+name;button.setAttribute('aria-label','Show review from '+name);button.setAttribute('aria-current',i===0?'true':'false');
+   var name=card.querySelector('.review-meta h3')?.textContent.trim()||'Customer';var button=document.createElement('button');button.type='button';button.className='review-arc-avatar';button.textContent=(name.match(/[A-Za-z0-9]/)||['?'])[0].toUpperCase();var avatar=card.querySelector('.review-avatar-image');if(avatar){var image=document.createElement('img');image.src=avatar.src;image.alt='';image.setAttribute('aria-hidden','true');button.classList.add('has-avatar');button.appendChild(image)}button.title='Read review from '+name;button.setAttribute('aria-label','Show review from '+name);button.setAttribute('aria-current',i===0?'true':'false');
    button.addEventListener('click',function(){var dot=carousel.querySelectorAll('.review-dot')[i];if(dot)dot.click();else{cards.forEach(function(c,j){c.hidden=j!==i;});setActive(i);}});arc.appendChild(button);return button;
   });
   function setActive(i){buttons.forEach(function(b,j){b.setAttribute('aria-current',i===j?'true':'false');});}

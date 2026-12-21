@@ -217,6 +217,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/page-compositions.css">
 <link rel="stylesheet" href="/site/home-editorial.css">
 <link rel="stylesheet" href="/site/review-responsive.css">
+<link rel="stylesheet" href="/site/review-avatars.css">
 {'<link rel="stylesheet" href="/site/generated/style.css">' if 'data-workshop-gallery' in body else ''}
 <link rel="stylesheet" href="/site/plasma-workshop.css">
 <link rel="stylesheet" href="/site/plasma-page-details.css">

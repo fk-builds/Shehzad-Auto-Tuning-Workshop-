@@ -226,17 +226,17 @@ function renderStepMgr(){
 function renderReviewMgr(){
   var host=document.getElementById('review-mgr'); if(!host)return;
   var arr=Array.isArray(C.reviews)?C.reviews:[];
-  var html='<div class="a-card"><h3>Verified Reviews — Add / Edit / Remove</h3><p class="cd">Publish only real wording with a public source URL. Never add invented names, quotes or ratings.</p>';
+  var html='<div class="a-card"><h3>Customer Reviews — Add / Edit / Remove</h3><p class="cd">Publish only customer-provided wording. Add a public source URL when available; workshop-shared reviews are labeled as such and are not presented as Google reviews without a Google source link.</p>';
   arr.forEach(function(item,i){
     item=item||{};
-    html+='<div class="m-item"><div class="form-grid"><div class="field"><label>Reviewer name as shown by source</label><input data-rname="'+i+'" value="'+esc(item.name||'')+'"></div><div class="field"><label>Public source URL</label><input type="url" data-rurl="'+i+'" value="'+esc(item.source_url||'')+'"></div><div class="field full"><label>Exact review wording</label><textarea data-rquote="'+i+'" rows="3">'+esc(item.quote||'')+'</textarea></div><div class="full"><button type="button" class="a-del" data-rmreview="'+i+'">Remove review</button></div></div></div>';
+    html+='<div class="m-item"><div class="form-grid"><div class="field"><label>Reviewer name as shown by source</label><input data-rname="'+i+'" value="'+esc(item.name||'')+'"></div><div class="field"><label>Public source URL (optional)</label><input type="url" data-rurl="'+i+'" value="'+esc(item.source_url||'')+'"></div><div class="field full"><label>Exact review wording</label><textarea data-rquote="'+i+'" rows="3">'+esc(item.quote||'')+'</textarea></div><div class="full"><button type="button" class="a-del" data-rmreview="'+i+'">Remove review</button></div></div></div>';
   });
-  html+='<button type="button" class="btn btn-ghost" id="add-review">+ Add Verified Review</button></div>';
+  html+='<button type="button" class="btn btn-ghost" id="add-review">+ Add Customer Review</button></div>';
   host.innerHTML=html;
   function bind(attr,key){host.querySelectorAll('['+attr+']').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute(attr),value=el.value.trim();if(key==='source_url'&&value){try{var u=new URL(value);if(u.protocol!=='https:'&&u.protocol!=='http:')throw new Error('url');}catch(e){toast('Review source must be a valid http or https URL');el.value=arr[i][key]||'';return;}}arr[i][key]=value;C.reviews=arr;saveArr('reviews');});});}
   bind('data-rname','name');bind('data-rquote','quote');bind('data-rurl','source_url');
   host.querySelectorAll('[data-rmreview]').forEach(function(btn){btn.addEventListener('click',function(){var i=+btn.getAttribute('data-rmreview');if(!confirm('Remove this review from the website?'))return;arr.splice(i,1);C.reviews=arr;saveArr('reviews');renderReviewMgr();});});
-  document.getElementById('add-review').addEventListener('click',function(){arr.push({name:'',quote:'',source_url:''});C.reviews=arr;saveArr('reviews');renderReviewMgr();});
+  document.getElementById('add-review').addEventListener('click',function(){arr.push({name:'',quote:'',source_url:'',source_type:'workshop-provided',source_label:'Customer feedback shared by workshop'});C.reviews=arr;saveArr('reviews');renderReviewMgr();});
 }
 
 async function uploadMedia(file){

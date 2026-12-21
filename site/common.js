@@ -42,7 +42,14 @@ var DEFAULT_CONTENT = {
   map_link: "https://maps.app.goo.gl/TxmLZivNFYGbmN946",
   privacy_notice: "When you submit an appointment or contact form, the information you enter is sent to the workshop’s existing Supabase service to process your request. Booking records use the existing booking table; contact requests use the existing message table. Do not submit sensitive financial, medical or account credentials through these forms. The workshop team uses submitted details to respond to your request. Existing administrator access and database row-level security remain in place. For a correction or deletion request, contact the workshop using the details on the Contact page. This plain-language notice is a draft for business review, not legal advice.",
   terms_notice: "Website information is provided to help visitors contact Shehzad Auto Tuning Workshop. Service availability, pricing, diagnosis and appointment timing must be confirmed directly with the workshop. Submitting a form sends a request only; it is not an appointment confirmation or a guarantee that a particular repair, part or outcome is available. Do not use this website for emergencies. This concise site notice is a draft for business review, not formal legal advice.",
-  reviews: [],
+  reviews: [
+    {name:"Ahmad Khan",quote:"Excellent service! They diagnosed my car's issue accurately and provided the right solution. Highly recommended.",source_type:"workshop-provided",source_label:"Customer feedback shared by workshop · illustrative avatar (not customer photo)",avatar_url:"/site/assets/reviews/webp/avatar-ahmad.webp"},
+    {name:"Usman Ali",quote:"Very professional and friendly staff. Great computerized car diagnostics service. Will definitely visit again.",source_type:"workshop-provided",source_label:"Customer feedback shared by workshop · illustrative avatar (not customer photo)",avatar_url:"/site/assets/reviews/webp/avatar-usman.webp"},
+    {name:"Bilal Ahmad",quote:"Great experience! My car is running much better after injector cleaning. Good service and reasonable prices.",source_type:"workshop-provided",source_label:"Customer feedback shared by workshop · illustrative avatar (not customer photo)",avatar_url:"/site/assets/reviews/webp/avatar-bilal.webp"},
+    {name:"Hamza Shah",quote:"Highly satisfied with their work. They explain problems clearly and provide professional service.",source_type:"workshop-provided",source_label:"Customer feedback shared by workshop · illustrative avatar (not customer photo)",avatar_url:"/site/assets/reviews/webp/avatar-hamza.webp"},
+    {name:"Faisal Khan",quote:"One of the best places for computerized car diagnostics in Peshawar. Professional service and good customer care.",source_type:"workshop-provided",source_label:"Customer feedback shared by workshop · illustrative avatar (not customer photo)",avatar_url:"/site/assets/reviews/webp/avatar-faisal.webp"},
+    {name:"Zeeshan Ahmad",quote:"Excellent workshop! Got my throttle body and spark plugs cleaned. Very happy with the service.",source_type:"workshop-provided",source_label:"Customer feedback shared by workshop · illustrative avatar (not customer photo)",avatar_url:"/site/assets/reviews/webp/avatar-zeeshan.webp"}
+  ],
   visit_title: "Visit Our Workshop",
   visit_sub: "Professional service, trusted by car owners in the region.",
   visit_i1: "All Japanese & Local Cars",
@@ -198,7 +205,7 @@ function renderRouteContent(){
 function renderReviews(){
   document.querySelectorAll('[data-reviews]').forEach(function(host){
     host.replaceChildren();
-    var entries=Array.isArray(C.reviews)?C.reviews.filter(function(item){if(!item||!item.quote||!item.source_url)return false;try{var u=new URL(item.source_url);return u.protocol==='https:'||u.protocol==='http:';}catch(e){return false;}}):[];
+    var entries=Array.isArray(C.reviews)?C.reviews.filter(function(item){if(!item||!item.quote)return false;if(item.source_type==='workshop-provided')return true;if(!item.source_url)return false;try{var u=new URL(item.source_url);return u.protocol==='https:'||u.protocol==='http:';}catch(e){return false;}}):[];
     if(!entries.length){
       var empty=document.createElement('article'); empty.className='review-honesty';
       var mark=document.createElement('span'); mark.className='review-mark'; mark.setAttribute('aria-hidden','true'); mark.textContent='“';
@@ -228,9 +235,11 @@ function renderReviews(){
       var card=document.createElement('article'); card.className='review-card'; card.setAttribute('role','group'); card.setAttribute('aria-roledescription','slide'); card.setAttribute('aria-label',(index+1)+' of '+entries.length);
       var mark=document.createElement('span'); mark.className='review-mark'; mark.setAttribute('aria-hidden','true'); mark.textContent='“';
       var quote=document.createElement('blockquote'); quote.textContent=String(item.quote);
-      var meta=document.createElement('div'); meta.className='review-meta'; var name=document.createElement('h3'); name.textContent=String(item.name||'Customer'); meta.appendChild(name);
+      var meta=document.createElement('div'); meta.className='review-meta';
+      if(item.avatar_url){var avatar=document.createElement('img');avatar.className='review-avatar-image';avatar.src=String(item.avatar_url);avatar.alt='Illustrative avatar for '+String(item.name||'customer')+'; not a customer photograph';avatar.loading='lazy';meta.appendChild(avatar)}
+      var name=document.createElement('h3'); name.textContent=String(item.name||'Customer'); meta.appendChild(name);
       if(Number.isFinite(Number(item.rating)) && Number(item.rating)>0){var rating=document.createElement('span');rating.className='review-rating';rating.setAttribute('aria-label',Number(item.rating)+' out of 5 stars');rating.textContent='★'.repeat(Math.min(5,Math.max(1,Math.round(Number(item.rating)))));meta.appendChild(rating)}
-      try{var url=new URL(item.source_url);if(url.protocol==='https:'||url.protocol==='http:'){var source=document.createElement('a');source.href=url.href;source.target='_blank';source.rel='noopener noreferrer';source.textContent=String(item.source_label||'Verified source ↗');meta.appendChild(source)}}catch(e){}
+      try{if(item.source_url){var url=new URL(item.source_url);if(url.protocol==='https:'||url.protocol==='http:'){var source=document.createElement('a');source.href=url.href;source.target='_blank';source.rel='noopener noreferrer';source.textContent=String(item.source_label||'Verified source ↗');meta.appendChild(source)}}else if(item.source_type==='workshop-provided'&&item.source_label){var sourceNote=document.createElement('span');sourceNote.className='review-source-note';sourceNote.textContent=String(item.source_label);meta.appendChild(sourceNote)}}catch(e){}
       card.append(mark,quote,meta); track.appendChild(card);
     });
     viewport.appendChild(track); carousel.appendChild(viewport);

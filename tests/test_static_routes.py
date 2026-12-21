@@ -405,5 +405,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("Google Maps review", endpoint)
         self.assertIn("for(var previewIndex=1;previewIndex<=6;previewIndex++)", common)
         self.assertIn("not customer reviews", common)
+        for name in ("Ahmad Khan", "Usman Ali", "Bilal Ahmad", "Hamza Shah", "Faisal Khan", "Zeeshan Ahmad"):
+            self.assertIn(name, common)
+        self.assertIn("Illustrative avatar", common)
+        self.assertIn("review-avatars.css", (ROOT / "index.html").read_text())
 
 if __name__ == "__main__": unittest.main()
