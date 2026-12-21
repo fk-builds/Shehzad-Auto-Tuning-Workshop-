@@ -49,9 +49,10 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("function initUiverseReceipts()", common)
         self.assertIn("card.classList.add('is-printing')", common)
         worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn("shehzad-shell-v22", worker)
+        self.assertIn("shehzad-shell-v23", worker)
         self.assertIn("/site/uiverse-print-receipt.css", worker)
         self.assertIn("/site/review-arc.js", worker)
+        self.assertIn("/site/google-reviews.js", worker)
 
     def test_uiverse_checkbox_menu_replaces_hamburger_accessibly(self):
         for route in ["index.html", "about/index.html", "contact/index.html"]:
@@ -259,7 +260,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v22", worker)
+        self.assertIn("shehzad-shell-v23", worker)
         self.assertIn("/site/icons/app-icon-192.png", worker)
         self.assertIn("/site/icons/app-icon-512.png", worker)
         self.assertIn("/site/landing-refinement.css", worker)
@@ -282,6 +283,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("loadContent();\n  applyContent();\n  initUiverseReceipts();\n  renderHomeBanners();", common)
         self.assertIn("/site/uiverse-print-receipt.css", worker)
         self.assertIn("/site/review-arc.js", worker)
+        self.assertIn("/site/google-reviews.js", worker)
         css = (ROOT / "site/style.css").read_text()
         self.assertIn("@media(max-width:760px)", css)
         self.assertIn("grid-template-columns:minmax(0,1fr)!important", css)
@@ -387,5 +389,19 @@ class GeneratedWebsiteTests(unittest.TestCase):
         pricing = (ROOT / "pricing/index.html").read_text()
         self.assertIn('uiverse-package-grid', pricing)
         self.assertIn('PKR', pricing)
+
+    def test_user_map_pin_and_google_reviews_sync_wiring(self):
+        build = (ROOT / "build.py").read_text()
+        common = (ROOT / "site/common.js").read_text()
+        home = (ROOT / "index.html").read_text()
+        self.assertIn("https://maps.app.goo.gl/TxmLZivNFYGbmN946", build)
+        self.assertIn("Tool Plaza, Peshawar Ring Rd.", common)
+        self.assertNotIn("r11hXGpBVCf7GV2y8", build)
+        self.assertIn("/site/google-reviews.js", home)
+        self.assertIn("/api/google-reviews", (ROOT / "site/google-reviews.js").read_text())
+        endpoint = (ROOT / "api/google-reviews.js").read_text()
+        self.assertIn("GOOGLE_PLACES_API_KEY", endpoint)
+        self.assertIn("GOOGLE_PLACE_ID", endpoint)
+        self.assertIn("Google Maps review", endpoint)
 
 if __name__ == "__main__": unittest.main()

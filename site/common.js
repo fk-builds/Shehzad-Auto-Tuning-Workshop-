@@ -39,7 +39,7 @@ var DEFAULT_CONTENT = {
   loc_title_red: "Location",
   loc_sub: "Open the workshop map pin and call ahead to confirm availability before visiting.",
   loc_btn: "Open Workshop Map Pin",
-  map_link: "https://maps.app.goo.gl/r11hXGpBVCf7GV2y8",
+  map_link: "https://maps.app.goo.gl/TxmLZivNFYGbmN946",
   privacy_notice: "When you submit an appointment or contact form, the information you enter is sent to the workshop’s existing Supabase service to process your request. Booking records use the existing booking table; contact requests use the existing message table. Do not submit sensitive financial, medical or account credentials through these forms. The workshop team uses submitted details to respond to your request. Existing administrator access and database row-level security remain in place. For a correction or deletion request, contact the workshop using the details on the Contact page. This plain-language notice is a draft for business review, not legal advice.",
   terms_notice: "Website information is provided to help visitors contact Shehzad Auto Tuning Workshop. Service availability, pricing, diagnosis and appointment timing must be confirmed directly with the workshop. Submitting a form sends a request only; it is not an appointment confirmation or a guarantee that a particular repair, part or outcome is available. Do not use this website for emergencies. This concise site notice is a draft for business review, not formal legal advice.",
   reviews: [],
@@ -66,8 +66,8 @@ var DEFAULT_CONTENT = {
   h_protocol: "The 4-Step",
   h_protocol_red: "Protocol",
   s1n: "15+", s1l: "Years of<br>Experience", s2n: "X431", s2l: "Launch &<br>ASNU Tech", s3n: "100%", s3l: "Genuine<br>Diagnosis", s4n: "24h", s4l: "Same-Day<br>Delivery",
-  c_addr: "Main Auto Workshop District, Sector 11, North Karachi / Central Auto Hub, Karachi, Pakistan.",
-  c_hours: "Monday – Saturday: 9:00 AM – 9:00 PM (Sunday closed for maintenance).",
+  c_addr: "Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar",
+  c_hours: "Daily · 9:30 AM–7:00 PM (holiday hours may differ; check the map pin before visiting).",
   c_amen: "Air-conditioned customer waiting lounge with Wi-Fi, 6-vehicle secure parking zone, and hydraulic lifts.",
   pkg1_t: "Basic Computer Scan", pkg1_price: "1,000", pkg1_per: "/ inspection",
   pkg1_f: "Full OBD-II ECU system scan\nDTC fault code reading & erase\nEngine check light diagnosis\nLive sensor health consultation",
@@ -220,7 +220,8 @@ function renderReviews(){
       var mark=document.createElement('span'); mark.className='review-mark'; mark.setAttribute('aria-hidden','true'); mark.textContent='“';
       var quote=document.createElement('blockquote'); quote.textContent=String(item.quote);
       var meta=document.createElement('div'); meta.className='review-meta'; var name=document.createElement('h3'); name.textContent=String(item.name||'Customer'); meta.appendChild(name);
-      try{var url=new URL(item.source_url);if(url.protocol==='https:'||url.protocol==='http:'){var source=document.createElement('a');source.href=url.href;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Verified source ↗';meta.appendChild(source)}}catch(e){}
+      if(Number.isFinite(Number(item.rating)) && Number(item.rating)>0){var rating=document.createElement('span');rating.className='review-rating';rating.setAttribute('aria-label',Number(item.rating)+' out of 5 stars');rating.textContent='★'.repeat(Math.min(5,Math.max(1,Math.round(Number(item.rating)))));meta.appendChild(rating)}
+      try{var url=new URL(item.source_url);if(url.protocol==='https:'||url.protocol==='http:'){var source=document.createElement('a');source.href=url.href;source.target='_blank';source.rel='noopener noreferrer';source.textContent=String(item.source_label||'Verified source ↗');meta.appendChild(source)}}catch(e){}
       card.append(mark,quote,meta); track.appendChild(card);
     });
     viewport.appendChild(track); carousel.appendChild(viewport);
@@ -237,7 +238,18 @@ function renderReviews(){
     host.appendChild(carousel);
   });
 }
+window.SA_SET_REVIEWS = function(items){
+  if (!Array.isArray(items)) return;
+  C.reviews = items;
+  renderReviews();
+};
+function normalizeKnownWorkshopDetails(){
+  if (C.map_link === 'https://maps.app.goo.gl/r11hXGpBVCf7GV2y8') C.map_link = DEFAULT_CONTENT.map_link;
+  if (String(C.c_addr || '').includes('North Karachi') || String(C.c_addr || '').includes('Central Auto Hub')) C.c_addr = DEFAULT_CONTENT.c_addr;
+  if (String(C.c_hours || '').includes('9:00 AM – 9:00 PM') || String(C.c_hours || '').includes('9:00–21:00') || String(C.c_hours || '').includes('Sunday closed for maintenance')) C.c_hours = DEFAULT_CONTENT.c_hours;
+}
 function applyContent(){
+  normalizeKnownWorkshopDetails();
   document.querySelectorAll('[data-bind-text]').forEach(function(el){
     var key=el.getAttribute('data-bind-text');
     if (Object.prototype.hasOwnProperty.call(C,key)) el.textContent=String(C[key] == null ? '' : C[key]);

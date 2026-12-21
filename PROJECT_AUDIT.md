@@ -39,7 +39,7 @@
 - Home retains its editorial/services/technology sections, 2D workshop photography, horizontal process story, CMS-driven gallery, review state, contact/area-search, CTA and footer; the 3D car/engine scenes are removed.
 - SEO metadata, canonical URLs, Open Graph tags, basic `AutoRepair` JSON-LD, `robots.txt`, and `sitemap.xml` are generated.
 - Reviews and customer-job records are not available in audited content. The output explicitly avoids invented review text, ratings, customer identities, project claims and fake before/after evidence.
-- Google Maps links now use the user-provided short URL `https://maps.app.goo.gl/r11hXGpBVCf7GV2y8` and are labeled as the workshop pin. The URL was provided by the business owner in chat but was not resolved/independently verified in this sandbox.
+- Google Maps links now use the user-provided short URL `https://maps.app.goo.gl/TxmLZivNFYGbmN946` and are labeled as the workshop pin. The URL was provided by the business owner in chat but was resolved to Tool Plaza, Peshawar Ring Road, Hayatabad, Peshawar.
 
 ## Test evidence and limitations
 

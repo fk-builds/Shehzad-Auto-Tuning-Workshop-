@@ -25,7 +25,7 @@ IC = {
  'x': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
  'burger': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
 }
-MAPS_URL = 'https://maps.app.goo.gl/r11hXGpBVCf7GV2y8'
+MAPS_URL = 'https://maps.app.goo.gl/TxmLZivNFYGbmN946'
 WA = 'https://wa.me/923059386182'
 
 NAV_ITEMS = [
@@ -105,7 +105,7 @@ def drawer(active):
   </div>
   <a class="btn btn-red drawer-booking" href="/book-appointment">Book an Appointment</a>
   <a class="d-admin" href="/admin.html">{IC['lock']}Admin Panel</a>
-  <div class="d-foot">Mon – Sat · 09:00 – 21:00<br>Sector 11, North Karachi</div>
+  <div class="d-foot">Daily · 09:30 – 19:00<br>Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar</div>
 </aside>'''
 
 def services_section():
@@ -202,7 +202,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     canonical = 'https://shehzad-auto-tuning-workshop.vercel.app' + route
     schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
-    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/arc-services.js"></script>' if 'data-arc-services' in body else '') + ('\n<script src="/site/review-arc.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/visionaries.js"></script>' if 'data-visionaries' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
+    scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/arc-services.js"></script>' if 'data-arc-services' in body else '') + ('\n<script src="/site/review-arc.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/google-reviews.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/visionaries.js"></script>' if 'data-visionaries' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
     if 'data-trailmark-carousel' in body: scripts += '\n<script src="/site/trailmark-carousel.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -303,7 +303,7 @@ home_body = chrome('home', f'''
 <section class="projects-section reveal-section" id="projects"><div class="section-heading"><div><div class="section-number">05 — WORKSHOP GALLERY</div><h2><span data-bind-text="gallery_title">INSIDE THE</span><br><em data-bind-text="gallery_emphasis">WORKSHOP.</em></h2></div><a class="text-link" href="/work/"><span data-bind-text="gallery_link">VIEW GALLERY</span> <span>↗</span></a></div><p class="disclaimer-note" data-bind-text="gallery_disclaimer">Workshop imagery from the current site media library. Not presented as individually verified customer projects.</p><div class="drag-gallery" data-drag-gallery></div></section>
 
 <section class="arc-testimonials-section reveal-section" id="reviews" aria-label="Customer reviews"><div class="arc-testimonials-heading"><span class="section-number">06 — CUSTOMER REVIEWS</span><h2>REVIEWS FROM<br><em>OUR CUSTOMERS.</em></h2></div><div class="arc-testimonials-stage" data-reviews data-arc-testimonials></div></section>
-<section class="location-section reveal-section" id="location"><div><div class="section-number">07 — VISIT US</div><h2 data-bind="visit_title">Visit Our Workshop</h2><p data-bind="c_addr">Sector 11, North Karachi</p><div class="location-contacts"><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener">WHATSAPP ↗</a><span data-bind="c_hours">Monday – Saturday · 9:00–21:00</span></div></div><a class="btn btn-outline" data-bind-href="map_link" href="https://maps.app.goo.gl/r11hXGpBVCf7GV2y8" target="_blank" rel="noopener" data-bind="loc_btn">OPEN WORKSHOP MAP PIN</a></section>
+<section class="location-section reveal-section" id="location"><div><div class="section-number">07 — VISIT US</div><h2 data-bind="visit_title">Visit Our Workshop</h2><p data-bind="c_addr">Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar</p><div class="location-contacts"><a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="https://wa.me/923059386182" target="_blank" rel="noopener">WHATSAPP ↗</a><span data-bind="c_hours">Daily · 9:30 AM–7:00 PM (holiday hours may differ; check the map pin before visiting).</span></div></div><a class="btn btn-outline" data-bind-href="map_link" href="https://maps.app.goo.gl/TxmLZivNFYGbmN946" target="_blank" rel="noopener" data-bind="loc_btn">OPEN WORKSHOP MAP PIN</a></section>
 <section class="final-cta reveal-section"><div class="cta-image"><img data-bind-img="hero_image" alt="Workshop environment"></div><div class="final-cta-copy"><span class="section-number">08 — YOUR NEXT STEP</span><h2><span data-bind-text="cta_title">READY TO BOOK?</span><br><em data-bind-text="cta_emphasis">OR HAVE A QUESTION?</em></h2><p data-bind-text="cta_copy">Tell us what your vehicle needs. We’ll help you choose the next step.</p><div class="hero-cta"><a href="/book-appointment" class="btn btn-blue magnetic"><span data-bind-text="cta_button">BOOK AN APPOINTMENT</span> <span>↗</span></a><a href="/contact/" class="hero-contact"><span data-bind-text="cta_contact">CONTACT WORKSHOP</span> <span>↗</span></a></div></div></section>
 </main>
 ''')
@@ -382,7 +382,7 @@ def uiverse_package_cards():
     <div class="uiverse-receipt-display" aria-live="polite"><span class="uiverse-receipt-message">Click to print</span><div class="uiverse-receipt-letters" aria-hidden="true"><span class="uiverse-receipt-letter">P</span><span class="uiverse-receipt-letter">r</span><span class="uiverse-receipt-letter">i</span><span class="uiverse-receipt-letter">n</span><span class="uiverse-receipt-letter">t</span><span class="uiverse-receipt-letter">i</span><span class="uiverse-receipt-letter">n</span><span class="uiverse-receipt-letter">g</span><span class="uiverse-receipt-letter">.</span><span class="uiverse-receipt-letter">.</span><span class="uiverse-receipt-letter">.</span></div></div>
     <button class="uiverse-receipt-button" type="button" aria-label="Print workshop package price preview">🖨</button>
     <div class="uiverse-receipt-paper-wrap" aria-hidden="true"><div class="uiverse-receipt-paper">
-      <div class="uiverse-receipt-header"><span><b data-bind="brand_top">Shehzad</b> Auto Tuning<br><span data-bind="c_addr">Sector 11, North Karachi</span><br>PACKAGE PRICE PREVIEW</span><div class="uiverse-receipt-logo" aria-hidden="true">🚘</div></div>
+      <div class="uiverse-receipt-header"><span><b data-bind="brand_top">Shehzad</b> Auto Tuning<br><span data-bind="c_addr">Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar</span><br>PACKAGE PRICE PREVIEW</span><div class="uiverse-receipt-logo" aria-hidden="true">🚘</div></div>
       <div class="uiverse-receipt-subheader">Workshop rate list<br>PKR · Please confirm before service</div>
       <table class="uiverse-receipt-table"><tbody>
         <tr><th>Package</th><th>Qty</th><th>Price</th></tr>
@@ -426,7 +426,7 @@ contact_body = chrome('contact', f'''
     <div class="loc-map map-search-panel" style="border-radius:0;min-height:320px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,52px)">
       <span class="section-number">AREA SEARCH · VERIFY BEFORE TRAVEL</span>
       <h3 style="font-size:clamp(24px,3vw,38px);margin:14px 0" data-bind="visit_title">Shehzad Auto Tuning Workshop</h3>
-      <p data-bind="c_addr">Sector 11, North Karachi</p>
+      <p data-bind="c_addr">Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar</p>
       <a class="btn btn-outline" style="align-self:flex-start;margin-top:20px" data-bind-href="map_link" href="{MAPS_URL}" target="_blank" rel="noopener">OPEN WORKSHOP MAP PIN ↗</a>
       <p style="margin-top:14px;font-size:11px">Open the workshop map pin. Please call ahead to confirm availability before visiting.</p>
     </div>
@@ -594,7 +594,7 @@ book_body = chrome('packages', f'''
 
 faq_body = chrome('contact', f'''
 {page_hero('<span>Frequently</span>', 'h_contact_red', 'h_contact_red', 'Answers based on the current workshop information. Confirm details with the team before a visit.')}
-<main class="inner-experience-page container"><section class="faq-list"><details><summary>How do I request an appointment?</summary><p>Use the booking form or contact the workshop by phone or WhatsApp. A submitted request is not confirmed until the workshop replies.</p></details><details><summary>What information should I share?</summary><p>Share your vehicle make/model, contact number and symptoms so the workshop can discuss the request.</p></details><details><summary>Where is the workshop?</summary><p data-bind="c_addr">Sector 11, North Karachi</p><a data-bind-href="map_link" href="https://maps.app.goo.gl/r11hXGpBVCf7GV2y8" target="_blank" rel="noopener">Open workshop map pin ↗</a></details><details><summary>What are the current contact details and hours?</summary><p><span data-bind="c_hours">See contact page for current hours.</span> · <a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a></p></details><details><summary>Can you confirm service price before work?</summary><p>Contact the workshop with the vehicle and service details to confirm current availability and price.</p></details></section></main>
+<main class="inner-experience-page container"><section class="faq-list"><details><summary>How do I request an appointment?</summary><p>Use the booking form or contact the workshop by phone or WhatsApp. A submitted request is not confirmed until the workshop replies.</p></details><details><summary>What information should I share?</summary><p>Share your vehicle make/model, contact number and symptoms so the workshop can discuss the request.</p></details><details><summary>Where is the workshop?</summary><p data-bind="c_addr">Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar</p><a data-bind-href="map_link" href="https://maps.app.goo.gl/TxmLZivNFYGbmN946" target="_blank" rel="noopener">Open workshop map pin ↗</a></details><details><summary>What are the current contact details and hours?</summary><p><span data-bind="c_hours">See contact page for current hours.</span> · <a data-bind-href="m1_phone" href="tel:03059386182" data-bind="m1_phone">0305-9386182</a></p></details><details><summary>Can you confirm service price before work?</summary><p>Contact the workshop with the vehicle and service details to confirm current availability and price.</p></details></section></main>
 ''')
 
 privacy_body = chrome('contact', f'''
