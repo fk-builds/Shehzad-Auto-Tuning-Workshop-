@@ -83,7 +83,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("submit.classList.contains('uiverse-send-button')", common)
 
     def test_uiverse_play_button_on_public_pages(self):
-        public_routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html", "faq/index.html", "reviews/index.html", "privacy/index.html", "terms/index.html"]
+        public_routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "contact/index.html", "book-appointment/index.html", "faq/index.html", "reviews/index.html", "privacy/index.html", "terms/index.html"]
         for route in public_routes:
             with self.subTest(route=route):
                 html = (ROOT / route).read_text()
@@ -211,6 +211,16 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn(".editorial-reveal", motion)
         self.assertNotIn("data-engine-explode", (ROOT / "technology/index.html").read_text())
 
+    def test_homepage_copy_and_section_sequence_are_refined(self):
+        html = (ROOT / "index.html").read_text()
+        common = (ROOT / "site/common.js").read_text()
+        for phrase in ["A CAREFUL LOOK AT", "WORKSHOP SERVICES", "CLEAR FINDINGS.", "CUSTOMER</span>", "READY TO BOOK?"]:
+            self.assertIn(phrase, html)
+        self.assertNotIn("NO MADE-UP REVIEWS", html)
+        for number in ["01 — THE WORKSHOP", "02 — WHAT WE DO", "03 — DIAGNOSTIC TECHNOLOGY", "04 — HOW WE WORK", "05 — WORKSHOP GALLERY", "06 — WHY SHEHZAD AUTO", "07 — CUSTOMER FEEDBACK", "08 — VISIT US", "09 — YOUR NEXT STEP"]:
+            self.assertIn(number, html)
+        self.assertIn('reviews_emphasis: "FEEDBACK."', common)
+
     def test_homepage_has_four_accessible_banners(self):
         html = (ROOT / "index.html").read_text()
         self.assertIn('data-banner-viewport', html)
@@ -223,6 +233,10 @@ class GeneratedWebsiteTests(unittest.TestCase):
         script = (ROOT / "site/common.js").read_text()
         self.assertIn('function initHomeBanners()', script)
         self.assertIn("prefers-reduced-motion: reduce", script)
+        self.assertIn("pointerdown", script)
+        self.assertIn("pointermove", script)
+        self.assertIn("Math.abs(dx)>40", script)
+        self.assertIn("!reduceMotion", script)
         self.assertIn('bannerSlides: [', script)
         self.assertIn('function renderHomeBanners()', script)
         self.assertIn('item.type===\'video\'', script)
@@ -285,13 +299,16 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertNotIn("#fb923c", gallery_css)
         home = (ROOT / "index.html").read_text()
         work = (ROOT / "work/index.html").read_text()
-        for page in (home, work):
-            self.assertIn('data-drag-gallery', page)
-            self.assertIn('/site/drag-gallery.css', page)
-            self.assertIn('/site/drag-gallery.js', page)
+        self.assertIn('data-drag-gallery', home)
+        self.assertIn('/site/drag-gallery.css', home)
+        self.assertIn('/site/drag-gallery.js', home)
+        # /work/ intentionally uses its separate full-screen Visionaries gallery.
+        self.assertIn('data-visionaries', work)
+        self.assertIn('/site/visionaries.css', work)
+        self.assertIn('/site/visionaries.js', work)
         self.assertNotIn('data-workshop-gallery', work)
         self.assertTrue((ROOT / "dist/work/index.html").is_file())
-        self.assertIn('data-drag-gallery', (ROOT / "dist/work/index.html").read_text())
+        self.assertIn('data-visionaries', (ROOT / "dist/work/index.html").read_text())
         scene = (ROOT / "site/experience.js").read_text()
         self.assertNotIn("WebGLRenderer", scene)
         self.assertNotIn("initialize3D", scene)

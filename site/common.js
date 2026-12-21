@@ -87,20 +87,20 @@ var DEFAULT_CONTENT = {
   hero_cta_services: "BOOK AN APPOINTMENT",
   hero_cta_contact: "EXPLORE OUR SERVICES",
   marquee_text: "PRECISION ✳ PERFORMANCE ✳ TECHNOLOGY ✳ DIAGNOSTICS ✳ AUTOMOTIVE EXCELLENCE ✳",
-  intro_title: "MORE THAN A WORKSHOP.", intro_emphasis: "A COMMITMENT TO PRECISION.", intro_link: "OUR APPROACH",
-  services_title: "ENGINEERED", services_emphasis: "AROUND YOUR CAR.", services_link: "ALL SERVICES",
+  intro_title: "A CAREFUL LOOK AT", intro_emphasis: "WHAT YOUR CAR NEEDS.", intro_link: "OUR APPROACH",
+  services_title: "WORKSHOP SERVICES", services_emphasis: "FOR YOUR VEHICLE.", services_link: "ALL SERVICES",
   technology_title: "MEASURE FIRST.", technology_emphasis: "THEN MAKE IT RIGHT.", technology_feature_title: "Clear findings.", technology_feature_emphasis: "Confident decisions.", technology_feature_copy: "Computerized diagnostics help identify reported faults and review live vehicle data before repair decisions are made.", technology_link: "EXPLORE TECHNOLOGY",
-  story_label: "05 — HOW WE WORK", story_hint: "SCROLL TO MOVE",
+  story_label: "04 — HOW WE WORK", story_hint: "SCROLL TO MOVE",
   story1_title: "Start with", story1_emphasis: "the evidence.", story1_copy: "Begin with the concern you bring in and a diagnostic check before parts decisions.",
   story2_title: "Read the", story2_emphasis: "vehicle data.", story2_copy: "Inspect fault codes and live readings with the available diagnostic setup.",
   story3_title: "Use the", story3_emphasis: "right tools.", story3_copy: "Computerized testing and workshop equipment support a measured process.",
   story4_title: "Repair with", story4_emphasis: "purpose.", story4_copy: "Discuss findings and service options before moving forward with the work.",
   story5_title: "Verify before", story5_emphasis: "handover.", story5_copy: "Recheck the reported concern and explain the work completed.",
   gallery_title: "INSIDE THE", gallery_emphasis: "WORKSHOP.", gallery_link: "VIEW GALLERY", gallery_disclaimer: "Workshop imagery from the current site media library. Not presented as individually verified customer projects.",
-  proof_title: "LESS GUESSWORK.", proof_emphasis: "MORE CLARITY.", proof_copy: "Talk directly with the workshop team, review the findings, and understand the options before work begins.", proof_link: "MEET THE WORKSHOP",
+  proof_title: "CLEAR FINDINGS.", proof_emphasis: "INFORMED NEXT STEPS.", proof_copy: "Talk with the workshop team, review the findings, and discuss your options before work begins.", proof_link: "MEET THE WORKSHOP",
   proof1_title: "Service list", proof1_copy: "Review the services currently published by the workshop.", proof2_title: "Evidence-led request", proof2_copy: "Share vehicle details and symptoms before the workshop follows up.", proof3_title: "Direct contact", proof3_copy: "Use the published phone and WhatsApp links to speak with the team.",
-  reviews_title: "REAL WORDS.", reviews_emphasis: "NO MADE-UP REVIEWS.", reviews_link: "REVIEWS INFORMATION",
-  cta_title: "YOUR VEHICLE.", cta_emphasis: "OUR PRECISION.", cta_copy: "Tell us what your vehicle needs. We’ll help you choose the next step.", cta_button: "BOOK AN APPOINTMENT", cta_contact: "CONTACT WORKSHOP",
+  reviews_title: "CUSTOMER", reviews_emphasis: "FEEDBACK.", reviews_link: "ASK ABOUT REVIEWS",
+  cta_title: "READY TO BOOK?", cta_emphasis: "OR HAVE A QUESTION?", cta_copy: "Tell us what your vehicle needs. We’ll help you choose the next step.", cta_button: "BOOK AN APPOINTMENT", cta_contact: "CONTACT WORKSHOP",
   services: [
     { t: "Computerized Vehicle Diagnostics", p: "Computerized scan\nReview available fault information\nDiscuss findings", ic: "scan" },
     { t: "Engine Tune-Up", p: "Discuss reported concern\nConfirm service scope\nVehicle-specific approach", ic: "piston" },
@@ -468,20 +468,35 @@ function initUiverseReceipts(){
 
 function initHomeBanners(){
   var carousel=document.querySelector('[data-banner-carousel]');if(!carousel)return;
+  var viewport=carousel.querySelector('[data-banner-viewport]');
   var slides=Array.from(carousel.querySelectorAll('[data-banner-slide]')),dots=Array.from(carousel.querySelectorAll('[data-banner-to]'));
   var prev=carousel.querySelector('[data-banner-prev]'),next=carousel.querySelector('[data-banner-next]');
   if(!slides.length){if(prev)prev.hidden=true;if(next)next.hidden=true;return;}
   if(prev)prev.hidden=slides.length<2;if(next)next.hidden=slides.length<2;
-  var current=0,timer=0;
+  var current=0,timer=0,reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(carousel._bannerController)carousel._bannerController.abort();
+  var controller=new AbortController(),opts={signal:controller.signal};carousel._bannerController=controller;
+  var pointer=null,axis=null,startX=0,startY=0,suppressClick=false;
   if(carousel._bannerTimer)clearInterval(carousel._bannerTimer);
   if(carousel._bannerVisibilityHandler)document.removeEventListener('visibilitychange',carousel._bannerVisibilityHandler);
   function show(n){current=(n+slides.length)%slides.length;slides.forEach(function(x,i){x.hidden=i!==current;x.classList.toggle('is-active',i===current);var v=x.querySelector('video');if(v){if(i===current){v.play().catch(function(){});}else v.pause();}});dots.forEach(function(x,i){x.classList.toggle('is-active',i===current);x.setAttribute('aria-current',i===current?'true':'false');});}
-  function start(){clearInterval(timer);if(slides.length>1&&!document.hidden)timer=setInterval(function(){show(current+1);},7500);carousel._bannerTimer=timer;}
-  if(prev)prev.onclick=function(){show(current-1);start();};if(next)next.onclick=function(){show(current+1);start();};
+  function start(){clearInterval(timer);if(slides.length>1&&!document.hidden&&!reduceMotion&&!carousel.matches(':hover,:focus-within'))timer=setInterval(function(){show(current+1);},7500);carousel._bannerTimer=timer;}
+  function step(direction){show(current+direction);start();}
+  if(prev)prev.onclick=function(){step(-1);};if(next)next.onclick=function(){step(1);};
   dots.forEach(function(x){x.onclick=function(){show(Number(x.dataset.bannerTo));start();};});
-  carousel.onmouseenter=function(){clearInterval(timer);};carousel.onmouseleave=start;carousel._bannerVisibilityHandler=start;document.addEventListener('visibilitychange',start);show(0);start();
+  carousel.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}else if(e.key==='ArrowRight'){e.preventDefault();step(1);}else if(e.key==='Home'){e.preventDefault();show(0);start();}else if(e.key==='End'){e.preventDefault();show(slides.length-1);start();}},opts);
+  viewport.addEventListener('pointerdown',function(e){if((e.button!==undefined&&e.button!==0)||e.target.closest('a,button,video'))return;clearInterval(timer);pointer=e.pointerId;axis=null;startX=e.clientX;startY=e.clientY;},opts);
+  viewport.addEventListener('pointermove',function(e){if(pointer!==e.pointerId)return;var dx=e.clientX-startX,dy=e.clientY-startY;if(!axis&&Math.hypot(dx,dy)>8){axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y';if(axis==='x'&&viewport.setPointerCapture)try{viewport.setPointerCapture(pointer);}catch(_){}}if(axis==='x'&&e.cancelable)e.preventDefault();},opts);
+  function endGesture(e){if(pointer!==e.pointerId)return;var dx=e.clientX-startX;if(axis==='x'&&Math.abs(dx)>40){suppressClick=true;step(dx<0?1:-1);setTimeout(function(){suppressClick=false;},0);}pointer=null;axis=null;start();}
+  viewport.addEventListener('pointerup',endGesture,opts);viewport.addEventListener('pointercancel',function(e){if(pointer===e.pointerId){pointer=null;axis=null;start();}},opts);
+  carousel.addEventListener('click',function(e){if(!suppressClick)return;if(e.target.closest('a')){e.preventDefault();e.stopPropagation();}},{capture:true,signal:controller.signal});
+  carousel.onmouseenter=function(){clearInterval(timer);};carousel.onmouseleave=start;
+  carousel.addEventListener('focusin',function(){clearInterval(timer);},opts);carousel.addEventListener('focusout',function(e){if(!carousel.contains(e.relatedTarget))start();},opts);
+  carousel._bannerVisibilityHandler=start;document.addEventListener('visibilitychange',start);
+  var motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+  if(motionQuery.addEventListener)motionQuery.addEventListener('change',function(e){reduceMotion=e.matches;start();},{signal:controller.signal});
+  show(0);start();
 }
-
 function initPWA(){
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('/service-worker.js', {scope:'/'}).catch(function(error){ console.warn('Offline shell registration unavailable:', error); });
