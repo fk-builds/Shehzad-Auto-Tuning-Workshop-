@@ -15,3 +15,12 @@
 @media(min-width:640px) and (max-width:1023px){.momentum-card{width:290px;height:390px}.momentum-carousel-area,.momentum-carousel{min-height:430px}}
 @media(min-width:1024px){.momentum-card{width:340px;height:420px}.momentum-carousel-area,.momentum-carousel{min-height:440px}}
 @media(max-width:639px){.momentum-card{width:min(82vw,320px);height:min(104vw,410px)}.momentum-carousel-area,.momentum-carousel{min-height:max(380px,106vw)}.momentum-hero h1{font-size:clamp(2.6rem,11vw,4.2rem)!important}.momentum-intro{max-width:430px;font-size:13px!important;line-height:1.7!important}.momentum-pill{width:min(460px,calc(100vw - 28px));min-height:50px;padding-left:15px!important;gap:10px}.pill-copy{font-size:11px}.pill-button{min-height:40px;padding-inline:14px;font-size:10px}.momentum-caption{font-size:8px!important;letter-spacing:.13em!important}.momentum-card-info{padding:20px}.momentum-card-info h2{font-size:1.35rem!important}.momentum-card-info p{font-size:11px!important;line-height:1.55!important}.momentum-card-action{font-size:9px}}
+
+/* On phones keep the service cards directly below their introduction. The previous
+   min-height + flex:1 + auto top margin distributed spare viewport height above the
+   carousel, creating a conspicuous empty band before the cards. Desktop is untouched. */
+@media(max-width:639px){
+ .momentum-slider{min-height:0!important;height:auto!important}
+ .momentum-carousel-area{flex:0 0 auto!important;min-height:max(380px,106vw);margin-top:24px!important}
+ .momentum-carousel{min-height:max(380px,106vw)}
+}
