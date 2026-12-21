@@ -36,7 +36,7 @@
     document.querySelectorAll('.momentum-hero [data-reveal]').forEach(function(el,i){if(reduced)return;el.animate([{opacity:0,transform:'translateY(24px) scale(.97)',filter:'blur(5px)'},{opacity:1,transform:'translateY(0) scale(1)',filter:'blur(0)'}],{duration:900,delay:360+i*115,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});});
     setupInteraction();frame=requestAnimationFrame(tick);
   }
-  function dimensions(){var w=innerWidth;return {width:w<640?250:w<1024?290:340,gap:22,small:w<640};}
+  function dimensions(){var w=innerWidth;return {width:w<640?Math.min(w*.82,320):w<1024?290:340,gap:22,small:w<640};}
   function tick(now){
     var dt=Math.min(40,now-(s.lastFrame||now));s.lastFrame=now;
     var d=dimensions(),stride=d.width+d.gap,total=stride*slides.length;
