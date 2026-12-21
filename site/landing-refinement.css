@@ -220,11 +220,11 @@ body:has(.experience-home) .home-banner-carousel{margin-top:34px!important}
 
 /* Mobile-only spacing and banner content fit; desktop compositions remain unchanged. */
 @media(max-width:760px){
- /* The home-proof strip and banner carousel are consecutive siblings. Give the strip
-    real internal breathing room and offset the carousel below it; this avoids relying
-    on margins that collapse/are overridden by legacy banner rules. */
- body:has(.experience-home) .experience-home>.home-proof-strip{box-sizing:border-box;padding-bottom:30px!important;margin-bottom:0!important}
- body:has(.experience-home) .experience-home>.home-proof-strip+.home-banner-carousel{box-sizing:border-box;clear:both;position:relative;z-index:1;margin:0 auto 32px!important;padding:26px 0 0!important;background:transparent!important}
+ /* The carousel is the next direct sibling of the service strip. Earlier mobile
+    banner rules in style.css apply negative top margins; set the real inter-section
+    margin explicitly and keep the gap outside both section boxes. */
+ body:has(.experience-home) .experience-home>.home-proof-strip{margin-bottom:0!important}
+ body:has(.experience-home) .experience-home>.home-proof-strip+.home-banner-carousel{box-sizing:border-box;position:relative;z-index:1;margin:100px auto 32px!important;padding-top:0!important;background:transparent!important}
  body:has(.experience-home) .home-banner-viewport{position:relative;overflow:hidden}
  body:has(.experience-home) .home-banner-slide{min-height:100%;box-sizing:border-box}
  body:has(.experience-home) .home-banner-copy{max-width:min(100%,520px);box-sizing:border-box}
