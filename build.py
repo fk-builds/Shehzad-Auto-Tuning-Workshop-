@@ -135,7 +135,7 @@ def footer():
       <div class="f-ci">{IC['phone']}<span>Asif: <b data-bind="m2_phone" style="color:#fff">0345-9387412</b></span></div>
     </div>
     <div class="f-col"><h4>Information</h4><a class="btn btn-red" style="margin:8px 0" href="/book-appointment">Book an Appointment</a>
-      <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/work/">Reviews</a></li></ul>
+      <ul><li><a href="/faq/">FAQs</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/reviews/">Reviews</a></li></ul>
       <div class="f-ci"><a data-bind-href="m1_wa" data-wa-message="Hello, I would like information about workshop services." href="{WA}" target="_blank" rel="noopener">WhatsApp the workshop ↗</a></div>
     </div>
   </div>
@@ -580,9 +580,11 @@ def project_detail_body(index):
 <main class="inner-experience-page"><section class="project-detail container" data-project-asset="{index}"><div><span class="section-number">WORKSHOP MEDIA / {n:02d}</span><h1>Workshop <em>image.</em></h1><p>This image comes from the current workshop media library. It is not represented as a verified customer project or before/after repair record.</p><a class="text-link" href="/work/">BACK TO GALLERY ↗</a></div><img data-project-image alt="Workshop media image {n:02d}"></section></main>
 ''')
 
-reviews_body = chrome('reviews', f'''
-{page_hero('<span>Customer</span>', 'h_contact_red', 'h_contact_red', 'We only publish reviews when their source and wording can be verified.')}
-<main class="inner-experience-page container"><section class="reviews-section"><span class="section-number">REVIEW POLICY</span><h2>Customer feedback</h2><p class="disclaimer-note">Only reviews with a source link are published.</p><div data-reviews></div></section></main>
+reviews_body = chrome('reviews', '''
+<main class="customer-reviews-page">
+  <section class="customer-reviews-heading container"><span class="section-number">CUSTOMER REVIEWS / VERIFIED SOURCES</span><h1>What customers <em>say.</em></h1><p>Reviews are shown with their source so you can check the original. Only customer feedback with a verifiable link is published.</p></section>
+  <section class="customer-reviews-content container" aria-label="Customer reviews"><div data-reviews></div></section>
+</main>
 ''')
 
 book_body = chrome('packages', f'''
@@ -600,8 +602,6 @@ privacy_body = chrome('contact', f'''
 <main class="legal-copy container"><p data-bind-text="privacy_notice">Privacy notice is awaiting business review.</p><p>For a correction or deletion request, contact the workshop using the details on the <a href="/contact/">contact page</a>. This page is a plain-language website notice, not legal advice; verify the final policy with the business before relying on it as a formal legal document.</p></main>
 ''')
 
-legacy_work_body = chrome('work', '<main class="inner-experience-page container"><section class="detail-hero"><span class="section-number">PAGE MOVED</span><h1>See <em>Our Work.</em></h1><p>The former reviews route is no longer used. This site does not publish unverified testimonials.</p><a class="btn btn-blue" href="/work/">OPEN OUR WORK ↗</a></section></main>')
-
 terms_body = chrome('contact', f'''
 {page_hero('<span>Website</span>', 'h_contact_red', 'h_contact_red', 'Terms for using the workshop website and sending service requests.')}
 <main class="legal-copy container"><p data-bind-text="terms_notice">Website terms are awaiting business review.</p><p>This concise site notice should be reviewed by the business for local legal requirements before use as formal terms. Contact the workshop with questions via the <a href="/contact/">contact page</a>.</p></main>
@@ -616,7 +616,7 @@ pages = {
     'services/index.html': page('Vehicle Services | Shehzad Auto Tuning Workshop', 'services', services_body, route='/services/', description='Browse current computerized diagnostics, EFI and tuning services managed by the workshop.'),
     'technology/index.html': page('Diagnostic Technology | Shehzad Auto Tuning Workshop', 'technology', technology_body, route='/technology/', description='Workshop equipment and diagnostic process information.'),
     'work/index.html': page('Our Work | Shehzad Auto Tuning Workshop', 'work', projects_body, route='/work/', description='Browse workshop media, not asserted as verified customer projects.'),
-    'reviews/index.html': page('Our Work | Shehzad Auto Tuning Workshop', 'work', legacy_work_body, route='/work/', description='The former reviews route has moved to Our Work.'),
+    'reviews/index.html': page('Customer Reviews | Shehzad Auto Tuning Workshop', 'reviews', reviews_body, route='/reviews/', description='Read customer reviews and follow verified sources for Shehzad Auto Tuning Workshop.'),
     'pricing/index.html': page('Pricing | Shehzad Auto Tuning Workshop', 'pricing', packages_body, route='/pricing/', description='Request current service pricing directly from the workshop.'),
     'contact/index.html': page('Contact Shehzad Auto Tuning Workshop | Karachi', 'contact', contact_body, route='/contact/', description='Contact the workshop by phone or send a message.'),
     'book-appointment/index.html': page('Book an Appointment | Shehzad Auto Tuning Workshop', 'contact', book_body, route='/book-appointment', description='Request an appointment. The workshop will contact you to confirm availability.'),
@@ -636,7 +636,7 @@ for slug in retired_service_slugs:
     pages[f'services/{slug}/index.html'] = page('Service Directory Updated | Shehzad Auto Tuning', 'services', retired, route=path, description='This legacy service page has been retired. See the current workshop service directory.')
 
 sitemap_routes = sorted(set([
-    '/', '/about/', '/services/', '/technology/', '/pricing/', '/work/', '/contact/', '/book-appointment', '/privacy/', '/terms/',
+    '/', '/about/', '/services/', '/technology/', '/pricing/', '/work/', '/reviews/', '/contact/', '/book-appointment', '/privacy/', '/terms/',
 ]))
 open(f'{ROOT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://shehzad-auto-tuning-workshop.vercel.app{route}</loc></url>\n' for route in sitemap_routes) + '</urlset>\n')
 open(f'{ROOT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://shehzad-auto-tuning-workshop.vercel.app/sitemap.xml\n')

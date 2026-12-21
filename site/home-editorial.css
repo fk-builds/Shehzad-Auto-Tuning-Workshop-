@@ -81,3 +81,28 @@ body:has(.experience-home) .review-carousel .review-meta{margin-top:25px;gap:12p
 .review-arc-avatar[aria-current="true"]{z-index:2;transform:translateY(-8px) scale(1.18);border-color:#e51d2a;background:linear-gradient(145deg,#e51d2a,#76151d);box-shadow:0 0 0 5px #e51d2a20,0 12px 22px #0006}
 .review-arc-avatar:focus-visible{outline:2px solid #e51d2a;outline-offset:4px}
 @media(max-width:600px){body:has(.experience-home) .review-carousel .review-card{min-height:250px;padding:25px 20px}.review-arc-selectors{height:83px;gap:5px}.review-arc-avatar{flex-basis:34px;width:34px;height:34px;font-size:13px}}
+
+/* Dedicated customer reviews route: quote stage with the supplied Framer arc motif. */
+.customer-reviews-page{min-height:65vh;padding-bottom:110px}
+.customer-reviews-heading{max-width:1100px;padding-top:clamp(100px,14vw,170px);padding-bottom:42px}
+.customer-reviews-heading h1{max-width:12ch;margin:17px 0;font-size:clamp(48px,8vw,100px);line-height:.95;letter-spacing:-.075em}
+.customer-reviews-heading h1 em{color:var(--primary);font-style:normal}
+.customer-reviews-heading>p{max-width:620px;color:#9ba3ad;font-size:14px;line-height:1.8}
+.customer-reviews-content{max-width:1100px;padding-bottom:35px}
+.customer-reviews-content .review-carousel{position:relative;max-width:920px;margin:0 auto;padding-bottom:22px}
+.customer-reviews-content .review-viewport{overflow:hidden;border-radius:18px}
+.customer-reviews-content .review-card{min-height:270px;padding:clamp(30px,6vw,74px);border:1px solid #ffffff1c!important;border-radius:18px;background:linear-gradient(140deg,#171c24,#0b0f14)!important}
+.customer-reviews-content .review-mark{color:#e51d2a}
+.customer-reviews-content .review-card blockquote{max-width:760px;font-size:clamp(21px,3.4vw,36px);line-height:1.42;letter-spacing:-.035em}
+.customer-reviews-content .review-meta{display:flex;align-items:center;gap:15px;margin-top:28px}
+.customer-reviews-content .review-meta h3{font-size:14px}
+.customer-reviews-content .review-meta a{color:#d9dee6;font-size:11px;letter-spacing:.04em}
+.customer-reviews-content .review-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.customer-reviews-content .review-arrow{width:42px;height:42px;border:1px solid #ffffff40;border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.customer-reviews-content .review-dots{display:flex;gap:8px}
+.customer-reviews-content .review-arc-selectors{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1.7vw,20px);height:138px;max-width:680px;margin:28px auto 0;padding-top:4px}
+.customer-reviews-content .review-arc-selectors:before{content:"";position:absolute;top:0;left:14%;right:14%;height:125px;border:1px solid #ffffff1a;border-bottom:0;border-radius:50% 50% 0 0;pointer-events:none}
+.customer-reviews-content .review-arc-avatar{position:relative;z-index:1;width:clamp(42px,6vw,62px);height:clamp(42px,6vw,62px);flex:0 0 clamp(42px,6vw,62px);margin-top:var(--arc-y,24px);border:2px solid #ffffff38;border-radius:50%;background:linear-gradient(145deg,#39424e,#151a21);color:#fff;font:600 18px system-ui;cursor:pointer;box-shadow:0 9px 25px #0007;transition:transform .22s,border-color .22s,background .22s}
+.customer-reviews-content .review-arc-avatar[aria-current="true"]{transform:translateY(-10px) scale(1.18);border-color:#e51d2a;background:linear-gradient(145deg,#e51d2a,#791720);box-shadow:0 0 0 5px #e51d2a22,0 12px 24px #0008}
+.customer-reviews-content .review-arc-avatar:focus-visible{outline:2px solid #e51d2a;outline-offset:4px}
+@media(max-width:600px){.customer-reviews-page{padding-bottom:70px}.customer-reviews-heading{padding-top:96px;padding-bottom:28px}.customer-reviews-content .review-card{min-height:280px;padding:28px 21px}.customer-reviews-content .review-arc-selectors{height:104px;gap:4px}.customer-reviews-content .review-arc-selectors:before{height:96px;left:8%;right:8%}.customer-reviews-content .review-arc-avatar{width:35px;height:35px;flex-basis:35px;font-size:14px}}

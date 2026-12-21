@@ -15,8 +15,6 @@
     { "source": "/projects", "destination": "/work/", "permanent": true },
     { "source": "/projects/", "destination": "/work/", "permanent": true },
     { "source": "/projects/:path*", "destination": "/work/", "permanent": true },
-    { "source": "/reviews", "destination": "/work/", "permanent": true },
-    { "source": "/reviews/", "destination": "/work/", "permanent": true },
     { "source": "/book", "destination": "/book-appointment", "permanent": true },
     { "source": "/book/", "destination": "/book-appointment", "permanent": true },
     { "source": "/services/:slug", "destination": "/services/", "permanent": true }

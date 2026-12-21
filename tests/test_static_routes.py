@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -110,13 +111,21 @@ class GeneratedWebsiteTests(unittest.TestCase):
                 self.assertIn('/site/monochrome-redesign.css', page.read_text(encoding="utf-8"))
 
     def test_eight_primary_routes_and_sitemap(self):
-        routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "contact/index.html", "book-appointment/index.html"]
+        routes = ["index.html", "about/index.html", "services/index.html", "technology/index.html", "pricing/index.html", "work/index.html", "reviews/index.html", "contact/index.html", "book-appointment/index.html"]
         for route in routes:
             with self.subTest(route=route): self.assertTrue((ROOT / route).is_file())
         xml = ElementTree.parse(ROOT / "sitemap.xml")
         locs = [x.text for x in xml.iter() if x.tag.endswith("}loc")]
         self.assertTrue(any("/pricing/" in x for x in locs))
         self.assertTrue(any("/book-appointment" in x for x in locs))
+        self.assertTrue(any("/reviews/" in x for x in locs))
+        review_page = (ROOT / "reviews/index.html").read_text()
+        self.assertIn("Customer Reviews", review_page)
+        self.assertIn("data-reviews", review_page)
+        self.assertIn("/site/review-arc.js", review_page)
+        self.assertNotIn("PAGE MOVED", review_page)
+        redirects = json.loads((ROOT / "vercel.json").read_text())["redirects"]
+        self.assertFalse(any(item["source"] in ("/reviews", "/reviews/") for item in redirects))
 
     def test_navigation_and_appointment_fields(self):
         html = (ROOT / "index.html").read_text()
