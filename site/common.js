@@ -203,6 +203,12 @@ function renderReviews(){
       var empty=document.createElement('article'); empty.className='review-honesty';
       var mark=document.createElement('span'); mark.className='review-mark'; mark.setAttribute('aria-hidden','true'); mark.textContent='“';
       var body=document.createElement('div'), title=document.createElement('h3'), copy=document.createElement('p'), link=document.createElement('a');
+      if (host.hasAttribute('data-arc-testimonials')) {
+        empty.className='arc-review-empty';
+        title.textContent='Customer reviews will appear here.';
+        copy.textContent='Verified reviews with a source link will be shown in this space.';
+        body.append(title,copy); empty.append(mark,body); host.appendChild(empty); return;
+      }
       title.textContent='Verified reviews are not yet connected to this website.';
       copy.textContent='Only review wording with an identifiable source is published here. Contact the workshop directly for service information.';
       link.href='/contact/'; link.className='text-link'; link.textContent='CONTACT US ↗'; body.append(title,copy,link); empty.append(mark,body); host.appendChild(empty); return;

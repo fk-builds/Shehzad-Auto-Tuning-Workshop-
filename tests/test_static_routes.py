@@ -49,8 +49,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("function initUiverseReceipts()", common)
         self.assertIn("card.classList.add('is-printing')", common)
         worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn("shehzad-shell-v21", worker)
+        self.assertIn("shehzad-shell-v22", worker)
         self.assertIn("/site/uiverse-print-receipt.css", worker)
+        self.assertIn("/site/review-arc.js", worker)
 
     def test_uiverse_checkbox_menu_replaces_hamburger_accessibly(self):
         for route in ["index.html", "about/index.html", "contact/index.html"]:
@@ -227,7 +228,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
     def test_homepage_copy_and_section_sequence_are_refined(self):
         html = (ROOT / "index.html").read_text()
         common = (ROOT / "site/common.js").read_text()
-        for phrase in ["A CAREFUL LOOK AT", "WORKSHOP SERVICES", "CUSTOMER</span>", "READY TO BOOK?"]:
+        for phrase in ["A CAREFUL LOOK AT", "WORKSHOP SERVICES", "REVIEWS FROM", "OUR CUSTOMERS.", "READY TO BOOK?"]:
             self.assertIn(phrase, html)
         self.assertNotIn("NO MADE-UP REVIEWS", html)
         for number in ["01 — THE WORKSHOP", "02 — WHAT WE DO", "03 — DIAGNOSTIC TECHNOLOGY", "04 — HOW WE WORK", "05 — WORKSHOP GALLERY", "06 — CUSTOMER REVIEWS", "07 — VISIT US", "08 — YOUR NEXT STEP"]:
@@ -235,7 +236,9 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn('reviews_emphasis: "REVIEWS."', common)
         self.assertIn('data-reviews', html)
         self.assertIn('site/review-arc.js', html)
+        self.assertIn('data-arc-testimonials', html)
         self.assertIn('CUSTOMER REVIEWS', html)
+        self.assertNotIn('class="reviews-section reveal-section"', html)
 
     def test_homepage_removes_redundant_promo_sections(self):
         html = (ROOT / "index.html").read_text()
@@ -256,7 +259,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text()
         self.assertIn("request.method !== 'GET'", worker)
         self.assertIn("offline.html", worker)
-        self.assertIn("shehzad-shell-v21", worker)
+        self.assertIn("shehzad-shell-v22", worker)
         self.assertIn("/site/icons/app-icon-192.png", worker)
         self.assertIn("/site/icons/app-icon-512.png", worker)
         self.assertIn("/site/landing-refinement.css", worker)
@@ -278,6 +281,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         common = (ROOT / "site/common.js").read_text()
         self.assertIn("loadContent();\n  applyContent();\n  initUiverseReceipts();\n  renderHomeBanners();", common)
         self.assertIn("/site/uiverse-print-receipt.css", worker)
+        self.assertIn("/site/review-arc.js", worker)
         css = (ROOT / "site/style.css").read_text()
         self.assertIn("@media(max-width:760px)", css)
         self.assertIn("grid-template-columns:minmax(0,1fr)!important", css)

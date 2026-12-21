@@ -106,3 +106,34 @@ body:has(.experience-home) .review-carousel .review-meta{margin-top:25px;gap:12p
 .customer-reviews-content .review-arc-avatar[aria-current="true"]{transform:translateY(-10px) scale(1.18);border-color:#e51d2a;background:linear-gradient(145deg,#e51d2a,#791720);box-shadow:0 0 0 5px #e51d2a22,0 12px 24px #0008}
 .customer-reviews-content .review-arc-avatar:focus-visible{outline:2px solid #e51d2a;outline-offset:4px}
 @media(max-width:600px){.customer-reviews-page{padding-bottom:70px}.customer-reviews-heading{padding-top:96px;padding-bottom:28px}.customer-reviews-content .review-card{min-height:280px;padding:28px 21px}.customer-reviews-content .review-arc-selectors{height:104px;gap:4px}.customer-reviews-content .review-arc-selectors:before{height:96px;left:8%;right:8%}.customer-reviews-content .review-arc-avatar{width:35px;height:35px;flex-basis:35px;font-size:14px}}
+
+/* Homepage customer reviews replaced by a dedicated Arc Testimonials-style stage. */
+body:has(.experience-home) .arc-testimonials-section{width:min(100% - 96px,1280px);margin:0 auto;padding:clamp(76px,10vw,140px) 0;overflow:hidden}
+.arc-testimonials-heading{position:relative;z-index:2;margin-bottom:34px}
+.arc-testimonials-heading h2{margin-top:16px;font-size:clamp(42px,6vw,78px);line-height:.98;letter-spacing:-.07em}
+.arc-testimonials-heading h2 em{color:#718d77;font-style:normal}
+.arc-testimonials-stage{position:relative;max-width:1060px;min-height:400px;margin-inline:auto;padding:10px 24px 0}
+.arc-testimonials-stage .review-carousel{position:relative;max-width:920px;margin:0 auto;padding-bottom:8px}
+.arc-testimonials-stage .review-viewport{overflow:hidden;border-radius:20px}
+.arc-testimonials-stage .review-card{min-height:250px;padding:clamp(28px,5vw,62px);border:1px solid #dce3df!important;border-radius:20px;background:linear-gradient(145deg,#fff,#f5f7f5)!important;box-shadow:0 18px 60px #16251e0d!important}
+.arc-testimonials-stage .review-mark{color:#df5260}
+.arc-testimonials-stage .review-card blockquote{max-width:720px;color:#161c19;font-size:clamp(21px,3.5vw,36px);line-height:1.4;letter-spacing:-.035em}
+.arc-testimonials-stage .review-meta{display:flex;align-items:center;gap:14px;margin-top:24px}
+.arc-testimonials-stage .review-meta h3{color:#23332a;font-size:14px}
+.arc-testimonials-stage .review-meta a{color:#586f60;font-size:11px}
+.arc-testimonials-stage .review-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:15px}
+.arc-testimonials-stage .review-arrow{width:42px;height:42px;border:1px solid #b9c4bd;border-radius:50%;background:#fff;color:#24352a;font-size:20px;cursor:pointer}
+.arc-testimonials-stage .review-dots{display:flex;gap:8px}
+.arc-testimonials-stage .review-arc-selectors{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1.7vw,20px);height:124px;max-width:680px;margin:20px auto 0;padding-top:0}
+.arc-testimonials-stage .review-arc-selectors:before{content:"";position:absolute;top:0;left:14%;right:14%;height:115px;border:1px solid #d8dfda;border-bottom:0;border-radius:50% 50% 0 0;pointer-events:none}
+.arc-testimonials-stage .review-arc-avatar{position:relative;z-index:1;flex:0 0 clamp(42px,6vw,62px);width:clamp(42px,6vw,62px);height:clamp(42px,6vw,62px);margin-top:24px;border:2px solid #d2dbd4;border-radius:50%;background:linear-gradient(145deg,#dce5dd,#aab9ad);color:#26362b;font:600 18px system-ui;cursor:pointer;box-shadow:0 9px 25px #18291c19;transition:transform .22s,border-color .22s,background .22s}
+.arc-testimonials-stage .review-arc-avatar[aria-current="true"]{transform:translateY(-10px) scale(1.18);border-color:#e64d5b;background:linear-gradient(145deg,#f16b76,#c73946);color:white;box-shadow:0 0 0 5px #e51d2a18,0 12px 24px #18291c26}
+.arc-review-empty{position:relative;display:flex;min-height:350px;align-items:center;justify-content:center;overflow:hidden;padding:clamp(26px,5vw,56px);border:1px solid #dce3df;border-radius:22px;background:linear-gradient(145deg,#fff,#f6f8f6);box-shadow:0 18px 60px #16251e0b;text-align:center}
+.arc-review-empty:before{content:"";position:absolute;left:50%;top:42%;width:min(74vw,610px);height:min(74vw,610px);transform:translate(-50%,-2%);border:1px solid #dfe6e0;border-radius:50%;box-shadow:0 0 0 42px #ffffff6b,0 0 0 84px #f2f5f266;pointer-events:none}
+.arc-review-empty:after{content:"";position:absolute;left:50%;top:42%;width:min(54vw,440px);height:min(54vw,440px);transform:translate(-50%,-2%);border:1px dashed #d9e1da;border-radius:50%;pointer-events:none}
+.arc-review-empty .review-mark{position:relative;z-index:1;align-self:flex-start;margin:0 20px 0 0;color:#e35b68;font-size:84px;line-height:.8}
+.arc-review-empty>div{position:relative;z-index:1;max-width:580px;text-align:left}
+.arc-review-empty h3{color:#18211b;font-size:clamp(24px,4vw,40px);line-height:1.08;letter-spacing:-.05em}
+.arc-review-empty p{max-width:45ch;margin-top:14px;color:#647168;font-size:14px;line-height:1.8}
+@media(max-width:850px){body:has(.experience-home) .arc-testimonials-section{width:calc(100% - 48px)}}
+@media(max-width:600px){body:has(.experience-home) .arc-testimonials-section{width:calc(100% - 40px);padding-block:65px}.arc-testimonials-heading h2{font-size:clamp(40px,10vw,58px)}.arc-testimonials-stage{min-height:310px;padding:0}.arc-testimonials-stage .review-card{min-height:260px;padding:28px 21px}.arc-testimonials-stage .review-arc-selectors{height:100px;gap:4px}.arc-testimonials-stage .review-arc-selectors:before{height:92px;left:8%;right:8%}.arc-testimonials-stage .review-arc-avatar{flex-basis:35px;width:35px;height:35px;margin-top:22px;font-size:14px}.arc-review-empty{min-height:320px;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px 24px}.arc-review-empty .review-mark{margin:0 0 14px;font-size:62px}.arc-review-empty:before{width:300px;height:300px;top:52%}.arc-review-empty:after{width:220px;height:220px;top:52%}}
