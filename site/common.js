@@ -206,8 +206,17 @@ function renderReviews(){
       if (host.hasAttribute('data-arc-testimonials')) {
         empty.className='arc-review-empty';
         title.textContent='Customer reviews will appear here.';
-        copy.textContent='Verified reviews with a source link will be shown in this space.';
-        body.append(title,copy); empty.append(mark,body); host.appendChild(empty); return;
+        copy.textContent='These six cards are layout previews only, not customer reviews. Verified customer feedback will replace them when available.';
+        body.append(title,copy); empty.append(mark,body);
+        var previewGrid=document.createElement('div'); previewGrid.className='review-preview-grid'; previewGrid.setAttribute('aria-label','Review layout previews — not real reviews');
+        for(var previewIndex=1;previewIndex<=6;previewIndex++){
+          var previewCard=document.createElement('article'); previewCard.className='review-preview-card';
+          var previewLabel=document.createElement('span'); previewLabel.textContent='PREVIEW '+String(previewIndex).padStart(2,'0');
+          var previewTitle=document.createElement('h4'); previewTitle.textContent='Customer review slot';
+          var previewCopy=document.createElement('p'); previewCopy.textContent='Placeholder only — no customer review yet.';
+          previewCard.append(previewLabel,previewTitle,previewCopy); previewGrid.appendChild(previewCard);
+        }
+        host.append(empty,previewGrid); return;
       }
       title.textContent='Verified reviews are not yet connected to this website.';
       copy.textContent='Only review wording with an identifiable source is published here. Contact the workshop directly for service information.';

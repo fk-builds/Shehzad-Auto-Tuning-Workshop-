@@ -403,5 +403,7 @@ class GeneratedWebsiteTests(unittest.TestCase):
         self.assertIn("GOOGLE_PLACES_API_KEY", endpoint)
         self.assertIn("GOOGLE_PLACE_ID", endpoint)
         self.assertIn("Google Maps review", endpoint)
+        self.assertIn("for(var previewIndex=1;previewIndex<=6;previewIndex++)", common)
+        self.assertIn("not customer reviews", common)
 
 if __name__ == "__main__": unittest.main()
