@@ -20,7 +20,7 @@
    min-height + flex:1 + auto top margin distributed spare viewport height above the
    carousel, creating a conspicuous empty band before the cards. Desktop is untouched. */
 @media(max-width:639px){
- .momentum-slider{min-height:0!important;height:auto!important}
+ .momentum-slider{min-height:0!important;height:auto!important;padding-bottom:57px!important}
  .momentum-carousel-area{flex:0 0 auto!important;min-height:max(380px,106vw);margin-top:24px!important}
  .momentum-carousel{min-height:max(380px,106vw)}
 }
