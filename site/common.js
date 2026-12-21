@@ -204,6 +204,7 @@ function renderRouteContent(){
 }
 function renderReviews(){
   document.querySelectorAll('[data-reviews]').forEach(function(host){
+    if(typeof host._reviewCleanup==='function')host._reviewCleanup();
     host.replaceChildren();
     var entries=Array.isArray(C.reviews)?C.reviews.filter(function(item){if(!item||!item.quote)return false;if(item.source_type==='workshop-provided')return true;if(!item.source_url)return false;try{var u=new URL(item.source_url);return u.protocol==='https:'||u.protocol==='http:';}catch(e){return false;}}):[];
     if(!entries.length){
@@ -247,11 +248,20 @@ function renderReviews(){
       var controls=document.createElement('div'); controls.className='review-controls';
       var prev=document.createElement('button'); prev.type='button'; prev.className='review-arrow'; prev.setAttribute('aria-label','Previous review'); prev.textContent='←';
       var next=document.createElement('button'); next.type='button'; next.className='review-arrow'; next.setAttribute('aria-label','Next review'); next.textContent='→';
-      var status=document.createElement('span'); status.className='review-count'; status.setAttribute('aria-live','polite'); var dots=document.createElement('div'); dots.className='review-dots'; var current=0;
+      var status=document.createElement('span'); status.className='review-count'; status.setAttribute('aria-live','off'); var dots=document.createElement('div'); dots.className='review-dots'; var current=0;
+      var pause=document.createElement('button'); pause.type='button'; pause.className='review-autoplay-toggle'; var timer=null,hovering=false,focused=false,userPaused=false;
+      var reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       function go(index){current=(index+entries.length)%entries.length;track.style.transform='translateX('+(-100*current)+'%)';status.textContent=String(current+1).padStart(2,'0')+' / '+String(entries.length).padStart(2,'0');Array.prototype.forEach.call(dots.children,function(dot,i){dot.classList.toggle('is-active',i===current);if(i===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')})}
+      function syncAutoplay(){if(timer){clearInterval(timer);timer=null}pause.textContent=userPaused?'Play':'Pause';pause.setAttribute('aria-label',userPaused?'Play review autoplay':'Pause review autoplay');pause.setAttribute('aria-pressed',userPaused?'true':'false');if(!userPaused&&!hovering&&!focused&&!document.hidden&&!reduceMotion)timer=setInterval(function(){go(current+1)},6500)}
       entries.forEach(function(_,i){var dot=document.createElement('button');dot.type='button';dot.className='review-dot';dot.setAttribute('aria-label','Show review '+(i+1));dot.addEventListener('click',function(){go(i)});dots.appendChild(dot)});
-      prev.addEventListener('click',function(){go(current-1)});next.addEventListener('click',function(){go(current+1)});controls.append(prev,dots,status,next);carousel.appendChild(controls);go(0);
+      prev.addEventListener('click',function(){go(current-1)});next.addEventListener('click',function(){go(current+1)});
+      pause.addEventListener('click',function(){userPaused=!userPaused;if(!userPaused){focused=false;hovering=false}syncAutoplay()});
+      controls.append(prev,dots,status,next,pause);carousel.appendChild(controls);go(0);syncAutoplay();
+      carousel.addEventListener('mouseenter',function(){hovering=true;syncAutoplay()});carousel.addEventListener('mouseleave',function(){hovering=false;syncAutoplay()});
+      carousel.addEventListener('focusin',function(){focused=true;syncAutoplay()});carousel.addEventListener('focusout',function(event){if(!carousel.contains(event.relatedTarget)){focused=false;syncAutoplay()}});
       carousel.addEventListener('keydown',function(event){if(event.key==='ArrowLeft'){event.preventDefault();go(current-1)}if(event.key==='ArrowRight'){event.preventDefault();go(current+1)}});
+      var pointerStart=null;viewport.addEventListener('pointerdown',function(event){pointerStart=event.clientX},{passive:true});viewport.addEventListener('pointerup',function(event){if(pointerStart===null)return;var delta=event.clientX-pointerStart;pointerStart=null;if(Math.abs(delta)>45)go(current+(delta<0?1:-1))},{passive:true});
+      var onVisibilityChange=function(){syncAutoplay()};document.addEventListener('visibilitychange',onVisibilityChange);host._reviewCleanup=function(){if(timer)clearInterval(timer);document.removeEventListener('visibilitychange',onVisibilityChange)};
     }else{track.style.transform='translateX(0)'}
     host.appendChild(carousel);
   });

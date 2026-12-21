@@ -40,11 +40,84 @@
   transform: scale(1.08);
 }
 
+/* Arc positioning and the Framer-style carousel motion. */
+.arc-testimonials-stage .review-arc-avatar:nth-child(1) { --arc-y: 55px; }
+.arc-testimonials-stage .review-arc-avatar:nth-child(2) { --arc-y: 34px; }
+.arc-testimonials-stage .review-arc-avatar:nth-child(3) { --arc-y: 19px; }
+.arc-testimonials-stage .review-arc-avatar:nth-child(4) { --arc-y: 19px; }
+.arc-testimonials-stage .review-arc-avatar:nth-child(5) { --arc-y: 34px; }
+.arc-testimonials-stage .review-arc-avatar:nth-child(6) { --arc-y: 55px; }
+
+.arc-testimonials-stage .review-track {
+  transition: transform .72s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.arc-testimonials-stage .review-card {
+  animation: reviewCardEnter .62s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes reviewCardEnter {
+  from { opacity: .62; transform: translateY(9px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.arc-testimonials-stage .review-arc-avatar {
+  transition: transform .38s cubic-bezier(.2, .85, .25, 1), box-shadow .3s ease, border-color .3s ease;
+}
+
+.arc-testimonials-stage .review-arc-avatar:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.arc-testimonials-stage .review-arc-avatar[aria-current="true"] {
+  transform: translateY(-9px) scale(1.18);
+}
+
+.arc-testimonials-stage .review-autoplay-toggle {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid #b9c4bd;
+  border-radius: 999px;
+  background: #fff;
+  color: #26362b;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.arc-testimonials-stage .review-autoplay-toggle:hover {
+  transform: translateY(-2px);
+  border-color: #e64d5b;
+  background: #e64d5b;
+  color: #fff;
+}
+
+.arc-testimonials-stage .review-autoplay-toggle:focus-visible {
+  outline: 3px solid #e64d5b;
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
+  .arc-testimonials-stage .review-arc-avatar:nth-child(1) { --arc-y: 42px; }
+  .arc-testimonials-stage .review-arc-avatar:nth-child(2) { --arc-y: 26px; }
+  .arc-testimonials-stage .review-arc-avatar:nth-child(3) { --arc-y: 14px; }
+  .arc-testimonials-stage .review-arc-avatar:nth-child(4) { --arc-y: 14px; }
+  .arc-testimonials-stage .review-arc-avatar:nth-child(5) { --arc-y: 26px; }
+  .arc-testimonials-stage .review-arc-avatar:nth-child(6) { --arc-y: 42px; }
   .arc-testimonials-stage .review-avatar-image {
     width: 42px;
     height: 42px;
     flex-basis: 42px;
   }
   .arc-testimonials-stage .review-source-note { margin-left: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-testimonials-stage .review-track { transition: none; will-change: auto; }
+  .arc-testimonials-stage .review-card { animation: none; }
+  .arc-testimonials-stage .review-arc-avatar,
+  .arc-testimonials-stage .review-autoplay-toggle { transition: none; }
 }

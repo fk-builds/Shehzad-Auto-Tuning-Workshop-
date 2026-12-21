@@ -409,5 +409,11 @@ class GeneratedWebsiteTests(unittest.TestCase):
             self.assertIn(name, common)
         self.assertIn("Illustrative avatar", common)
         self.assertIn("review-avatars.css", (ROOT / "index.html").read_text())
+        self.assertIn("setInterval(function(){go(current+1)}", common)
+        self.assertIn("Pause review autoplay", common)
+        avatar_css = (ROOT / "site/review-avatars.css").read_text()
+        self.assertIn("reviewCardEnter", avatar_css)
+        self.assertIn("prefers-reduced-motion", avatar_css)
+        self.assertIn("nth-child(6)", avatar_css)
 
 if __name__ == "__main__": unittest.main()
