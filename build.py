@@ -203,6 +203,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     schema = json.dumps({'@context':'https://schema.org','@type':'AutoRepair','name':'Shehzad Auto Tuning Workshop','url':'https://shehzad-auto-tuning-workshop.vercel.app/'})
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
     scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if 'data-workshop-gallery' in body else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/visionaries.js"></script>' if 'data-visionaries' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
+    if 'data-trailmark-carousel' in body: scripts += '\n<script src="/site/trailmark-carousel.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -282,15 +283,17 @@ def chrome(active, main, admin=False):
 
 home_body = chrome('home', f'''
 <main class="experience-home">
-<section class="momentum-slider workshop-selector" id="top" data-momentum-slider aria-label="Workshop services">
-  <div class="momentum-hero">
-    <div class="momentum-marker" data-reveal><span class="marker-rule"></span><span class="marker-no">nº 01</span><i></i><span class="marker-label">SHEHZAD AUTO · KARACHI</span><span class="marker-rule"></span></div>
-    <h1 data-reveal>Built for the <em>long drive.</em></h1>
-    <p class="momentum-intro" data-reveal>Computerized diagnostics, engine tuning and workshop services—so you can understand what your car needs before choosing the next step.</p>
-    <a class="momentum-pill" href="/book-appointment" data-reveal><span class="pill-mail" aria-hidden="true">✉</span><span class="pill-copy">Tell us what your vehicle needs</span><span class="pill-button">Book a visit <b aria-hidden="true">↗</b></span></a>
-    <p class="momentum-caption" data-reveal><strong>COMPUTERIZED DIAGNOSTICS</strong> · ENGINE TUNING · EFI SERVICES</p>
-  </div>
-  <div class="momentum-carousel-area"><div class="momentum-carousel" data-momentum-track aria-label="Browse workshop services"><div class="momentum-track-inner" data-momentum-cards></div><span hidden data-stage-icon></span></div><div class="momentum-carousel-hint"><span>DRAG TO EXPLORE</span><i></i><span data-momentum-count>01 — 05</span></div></div>
+<section class="trailmark-hero" id="top" data-trailmark-carousel aria-label="Featured workshop services" tabindex="0" style="--trailmark-bg:#242729;--trailmark-accent:#e51d2a">
+  <div class="trailmark-top" aria-hidden="true"><span class="trailmark-brand">SHEHZAD AUTO · KARACHI</span><span class="trailmark-count"><span data-trailmark-current>01</span><i></i><span data-trailmark-total>04</span></span></div>
+  <div class="trailmark-marquee" aria-hidden="true"><div class="trailmark-marquee-track"><span data-trailmark-marquee>COMPUTERIZED DIAGNOSTICS</span><span data-trailmark-marquee>COMPUTERIZED DIAGNOSTICS</span></div></div>
+  <button class="trailmark-image" type="button" data-trailmark-expand aria-label="Expand workshop image"><img src="/imgs/car.jpg" alt="Vehicle at the workshop" data-trailmark-image><span class="trailmark-image-hint"><b aria-hidden="true">↗</b> View image</span><span class="trailmark-close-hint" aria-hidden="true">× &nbsp; Close image</span></button>
+  <div class="trailmark-copy" aria-live="polite"><p class="trailmark-eyebrow" data-trailmark-eyebrow>WORKSHOP SERVICE · 01</p><h1 class="trailmark-title" data-trailmark-title>Computerized vehicle diagnostics.</h1><p class="trailmark-description" data-trailmark-description>Discuss the reported concern and available scan checks with the workshop team.</p><a class="trailmark-cta" href="/book-appointment"><span>Ask about your vehicle</span><b aria-hidden="true">↗</b></a></div>
+  <div class="trailmark-nav" aria-label="Carousel controls"><div class="trailmark-arrows"><button type="button" data-trailmark-prev aria-label="Previous slide">←</button><button type="button" data-trailmark-next aria-label="Next slide">→</button></div><div class="trailmark-thumbs" role="group" aria-label="Choose a workshop service">
+    <button type="button" class="trailmark-thumb is-active" data-trailmark-thumb="0" aria-label="Show slide 1: Computerized diagnostics" aria-pressed="true"><img src="/imgs/car.jpg" alt="" loading="eager"><span>01</span></button>
+    <button type="button" class="trailmark-thumb" data-trailmark-thumb="1" aria-label="Show slide 2: Engine tuning" aria-pressed="false"><img src="/imgs/hero.jpg" alt="" loading="lazy"><span>02</span></button>
+    <button type="button" class="trailmark-thumb" data-trailmark-thumb="2" aria-label="Show slide 3: EFI and injector service" aria-pressed="false"><img src="/imgs/tech1.jpg" alt="" loading="lazy"><span>03</span></button>
+    <button type="button" class="trailmark-thumb" data-trailmark-thumb="3" aria-label="Show slide 4: Throttle body cleaning" aria-pressed="false"><img src="/imgs/tech2.jpg" alt="" loading="lazy"><span>04</span></button>
+  </div></div><p class="trailmark-bottom-note" aria-hidden="true">WORKSHOP SERVICES · <span data-trailmark-note>01</span> / 04</p><span class="trailmark-grain" aria-hidden="true"></span>
 </section>
 <section class="home-proof-strip" aria-label="Workshop services"><article><strong>Advanced Diagnostics</strong><span>Computerized engine checks</span></article><article><strong>Engine Performance</strong><span>Computerized tuning</span></article><article><strong>Injector Cleaning</strong><span>EFI service</span></article><article><strong>Throttle Body</strong><span>Cleaning service</span></article><article><strong>Precision Tuning</strong><span>Ask about your vehicle</span></article></section>
 {home_banner()}
