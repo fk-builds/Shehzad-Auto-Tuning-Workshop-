@@ -144,3 +144,7 @@
 .paper-plane-sent { display:flex; height:44px; align-items:center; gap:8px; margin:0; font-size:14px; font-weight:600; }
 .paper-plane-caption { max-width:230px; margin:0; text-align:center; color:#68766d; font-size:11px; }
 .review-heading-accessible { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+
+.workshop-spotlight-wrap { width:min(100%, 720px); margin:28px auto 12px; padding:18px 16px; border:1px solid rgba(255,255,255,.11); border-radius:18px; background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); }
+.workshop-spotlight-wrap > .section-number { display:block; text-align:center; }
+@media(max-width:600px) { .workshop-spotlight-wrap { margin:20px auto 8px; padding:12px 6px; } }

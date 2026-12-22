@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import WorkshopGallery, { type WorkshopImage } from '../components/ui/workshop-gallery';
 import { OrigamiFold } from '../components/shadcn-space/animated-text/animated-text-12';
 import Button37 from '../components/shadcn-space/button/button-37';
+import OrbitingCirclesSpotlight from '../components/shadcn-space/orbiting-circles/orbiting-circles-03';
 
 declare global {
   interface Window {
@@ -44,6 +45,13 @@ async function mountWorkshopGallery() {
   host.dataset.mounted = 'true';
 }
 
+function mountWorkshopOrbit() {
+  const host = document.querySelector<HTMLElement>('[data-workshop-orbit]');
+  if (!host || host.dataset.mounted === 'true') return;
+  createRoot(host).render(<OrbitingCirclesSpotlight />);
+  host.dataset.mounted = 'true';
+}
+
 function mountPaperPlaneButton() {
   const host = document.querySelector<HTMLElement>('[data-paper-plane]');
   if (!host || host.dataset.mounted === 'true') return;
@@ -67,9 +75,10 @@ function mountOrigamiFold() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => { void mountWorkshopGallery(); mountOrigamiFold(); mountPaperPlaneButton(); }, { once: true });
+  document.addEventListener('DOMContentLoaded', () => { void mountWorkshopGallery(); mountOrigamiFold(); mountPaperPlaneButton(); mountWorkshopOrbit(); }, { once: true });
 } else {
   void mountWorkshopGallery();
   mountOrigamiFold();
   mountPaperPlaneButton();
+  mountWorkshopOrbit();
 }
