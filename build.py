@@ -204,7 +204,6 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
     scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if ('data-workshop-gallery' in body or 'data-origami-fold' in body or 'data-paper-plane' in body or 'data-workshop-orbit' in body) else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/arc-services.js"></script>' if 'data-arc-services' in body else '') + ('\n<script src="/site/review-arc.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/google-reviews.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/visionaries.js"></script>' if 'data-visionaries' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
     if 'data-trailmark-carousel' in body: scripts += '\n<script src="/site/trailmark-carousel.js"></script>'
-    if 'data-workshop-orbit-hero' in body: scripts += '\n<script src="/site/agenciex-hero.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -225,7 +224,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
 <link rel="stylesheet" href="/site/plasma-reference.css">
 <link rel="stylesheet" href="/site/uiverse-play-button.css">
 <link rel="stylesheet" href="/site/landing-refinement.css">
-<link rel="stylesheet" href="/site/monochrome-redesign.css">{'<link rel="stylesheet" href="/site/workshop-selector.css">' if 'data-workshop-selector' in body else ''}{'<link rel="stylesheet" href="/site/momentum-slider.css">' if 'data-momentum-slider' in body else ''}{'<link rel="stylesheet" href="/site/drag-gallery.css">' if 'data-drag-gallery' in body else ''}{'<link rel="stylesheet" href="/site/visionaries.css">' if 'data-visionaries' in body else ''}{'<link rel="stylesheet" href="/site/agenciex-hero.css">' if 'data-workshop-orbit-hero' in body else ''}
+<link rel="stylesheet" href="/site/monochrome-redesign.css">{'<link rel="stylesheet" href="/site/workshop-selector.css">' if 'data-workshop-selector' in body else ''}{'<link rel="stylesheet" href="/site/momentum-slider.css">' if 'data-momentum-slider' in body else ''}{'<link rel="stylesheet" href="/site/drag-gallery.css">' if 'data-drag-gallery' in body else ''}{'<link rel="stylesheet" href="/site/visionaries.css">' if 'data-visionaries' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">' if 'data-open-drawer' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-send-button.css">' if 'uiverse-send-button' in body else ''}
 {'<link rel="stylesheet" href="/site/uiverse-pricing-cards.css">' if 'data-uiverse-pricing' in body else ''}
@@ -286,32 +285,17 @@ def chrome(active, main, admin=False):
 
 home_body = chrome('home', f'''
 <main class="experience-home">
-<section class="agency-orbit-hero" id="top" data-workshop-orbit-hero aria-label="Shehzad Auto Tuning Workshop, interactive workshop gallery">
-  <div class="agency-hero-top"><span class="agency-hero-index">01 / 04</span><span class="agency-hero-coord">PRECISION · PERFORMANCE · CARE</span><span class="agency-hero-percent" data-load-percent>00<span>%</span></span></div>
-  <div class="agency-hero-title"><p class="agency-kicker">A WORKSHOP FOR THE WAY YOUR CAR SHOULD FEEL</p><h1><span>SHEHZAD</span><span class="agency-title-second">AUTO <i>TUNING</i></span></h1><div class="agency-title-foot"><span>DIAGNOSTICS &amp; EFI · RAWALPINDI / PAKISTAN</span><a href="/contact/">LET’S TALK <b aria-hidden="true">↗</b></a></div></div>
-  <div class="orbit-showcase" data-orbit-stage tabindex="0" role="region" aria-label="Drag to spin through workshop services">
-    <div class="orbit-track" data-orbit-track>
-      <article class="orbit-card orbit-card--01"><img src="/imgs/car.jpg" alt="Vehicle at the workshop"><div class="orbit-card-caption"><span>01 / DIAGNOSTICS</span><h2>Read the data.</h2></div><span class="orbit-card-mark">SA—01</span></article>
-      <article class="orbit-card orbit-card--02"><img src="/imgs/hero.jpg" alt="Workshop vehicle and performance tuning"><div class="orbit-card-caption"><span>02 / PERFORMANCE</span><h2>Find the balance.</h2></div><span class="orbit-card-mark">SA—02</span></article>
-      <article class="orbit-card orbit-card--03"><img src="/imgs/tech1.jpg" alt="Automotive diagnostic equipment"><div class="orbit-card-caption"><span>03 / EFI SERVICE</span><h2>Precision, in every check.</h2></div><span class="orbit-card-mark">SA—03</span></article>
-      <article class="orbit-card orbit-card--04"><img src="/imgs/tech2.jpg" alt="Workshop service equipment"><div class="orbit-card-caption"><span>04 / WORKSHOP</span><h2>Built around your car.</h2></div><span class="orbit-card-mark">SA—04</span></article>
-      <article class="orbit-card orbit-card--05"><img src="/imgs/hero-sports-coupe.jpg" alt="Sports coupe representing vehicle care"><div class="orbit-card-caption"><span>05 / ENGINE CARE</span><h2>Power with purpose.</h2></div><span class="orbit-card-mark">SA—05</span></article>
-      <article class="orbit-card orbit-card--06"><img src="/imgs/hero-sports-coupe-transparent.png" alt="Sports coupe at the centre of a tuning showcase"><div class="orbit-card-caption"><span>06 / TUNING</span><h2>Make every drive count.</h2></div><span class="orbit-card-mark">SA—06</span></article>
-    </div>
-    <span class="orbit-drag-hint"><i aria-hidden="true">↔</i> Drag to spin</span>
-    <span class="orbit-stage-side orbit-stage-side--left" aria-hidden="true">WORKSHOP / SERVICES</span><span class="orbit-stage-side orbit-stage-side--right" aria-hidden="true">EST. RAWALPINDI</span>
-  </div>
-  <div class="agency-hero-bottom"><a href="/services/">EXPLORE SERVICES <span aria-hidden="true">↓</span></a><span>SCROLL TO DISCOVER</span><span>WE’LL HELP YOU FIND THE NEXT STEP.</span></div>
-</section>
-<section class="agency-stats" data-agency-stats aria-label="Workshop at a glance">
-  <div class="agency-stats-head"><span>THE WORKSHOP, AT A GLANCE</span><span>FACTS &amp; EQUIPMENT</span></div>
-  <div class="agency-stats-grid">
-    <div class="agency-stat"><strong data-count="15" data-suffix="+">0+</strong><span>YEARS’ EXPERIENCE*</span></div>
-    <div class="agency-stat"><strong data-count="2" data-pad="2">00</strong><span>WORKSHOP SPECIALISTS</span></div>
-    <div class="agency-stat"><strong data-count="4" data-pad="2">00</strong><span>FEATURED SERVICE AREAS</span></div>
-    <div class="agency-stat"><strong data-static="X431">X431</strong><span>LAUNCH DIAGNOSTICS</span></div>
-  </div>
-  <p class="agency-stats-note">*Experience figure follows existing workshop information. Service availability varies by vehicle; contact us to confirm.</p>
+<section class="trailmark-hero" id="top" data-trailmark-carousel aria-label="Featured workshop services" tabindex="0" style="--trailmark-bg:#242729;--trailmark-accent:#e51d2a">
+  <div class="trailmark-top" aria-hidden="true"><span class="trailmark-brand">SHEHZAD AUTO · KARACHI</span><span class="trailmark-count"><span data-trailmark-current>01</span><i></i><span data-trailmark-total>04</span></span></div>
+  <div class="trailmark-marquee" aria-hidden="true"><div class="trailmark-marquee-track"><span data-trailmark-marquee>COMPUTERIZED DIAGNOSTICS</span><span data-trailmark-marquee>COMPUTERIZED DIAGNOSTICS</span></div></div>
+  <button class="trailmark-image" type="button" data-trailmark-expand aria-label="Expand workshop image"><img src="/imgs/car.jpg" alt="Vehicle at the workshop" data-trailmark-image><span class="trailmark-image-hint"><b aria-hidden="true">↗</b> View image</span><span class="trailmark-close-hint" aria-hidden="true">× &nbsp; Close image</span></button>
+  <div class="trailmark-copy" aria-live="polite"><p class="trailmark-eyebrow" data-trailmark-eyebrow>WORKSHOP SERVICE · 01</p><h1 class="trailmark-title" data-trailmark-title>Computerized vehicle diagnostics.</h1><p class="trailmark-description" data-trailmark-description>Discuss the reported concern and available scan checks with the workshop team.</p><a class="trailmark-cta" href="/book-appointment"><span>Ask about your vehicle</span><b aria-hidden="true">↗</b></a></div>
+  <div class="trailmark-nav" aria-label="Carousel controls"><div class="trailmark-arrows"><button type="button" data-trailmark-prev aria-label="Previous slide">←</button><button type="button" data-trailmark-next aria-label="Next slide">→</button></div><div class="trailmark-thumbs" role="group" aria-label="Choose a workshop service">
+    <button type="button" class="trailmark-thumb is-active" data-trailmark-thumb="0" aria-label="Show slide 1: Computerized diagnostics" aria-pressed="true"><img src="/imgs/car.jpg" alt="" loading="eager"><span>01</span></button>
+    <button type="button" class="trailmark-thumb" data-trailmark-thumb="1" aria-label="Show slide 2: Engine tuning" aria-pressed="false"><img src="/imgs/hero.jpg" alt="" loading="lazy"><span>02</span></button>
+    <button type="button" class="trailmark-thumb" data-trailmark-thumb="2" aria-label="Show slide 3: EFI and injector service" aria-pressed="false"><img src="/imgs/tech1.jpg" alt="" loading="lazy"><span>03</span></button>
+    <button type="button" class="trailmark-thumb" data-trailmark-thumb="3" aria-label="Show slide 4: Throttle body cleaning" aria-pressed="false"><img src="/imgs/tech2.jpg" alt="" loading="lazy"><span>04</span></button>
+  </div></div><p class="trailmark-bottom-note" aria-hidden="true">WORKSHOP SERVICES · <span data-trailmark-note>01</span> / 04</p><span class="trailmark-grain" aria-hidden="true"></span>
 </section>
 <section class="loop-strip-band" aria-label="Workshop services"><div class="loop-strip loop-strip-dark" aria-hidden="true"><div class="loop-strip-track"><span data-bind-text="marquee_text">COMPUTERIZED DIAGNOSTICS&nbsp; · &nbsp;ENGINE TUNING&nbsp; · &nbsp;EFI SERVICE&nbsp; · &nbsp;INJECTOR CLEANING&nbsp; · &nbsp;</span><span data-bind-text="marquee_text">COMPUTERIZED DIAGNOSTICS&nbsp; · &nbsp;ENGINE TUNING&nbsp; · &nbsp;EFI SERVICE&nbsp; · &nbsp;INJECTOR CLEANING&nbsp; · &nbsp;</span></div></div><div class="loop-strip loop-strip-light" aria-hidden="true"><div class="loop-strip-track"><span data-bind-text="marquee_text">COMPUTERIZED DIAGNOSTICS&nbsp; · &nbsp;ENGINE TUNING&nbsp; · &nbsp;EFI SERVICE&nbsp; · &nbsp;INJECTOR CLEANING&nbsp; · &nbsp;</span><span data-bind-text="marquee_text">COMPUTERIZED DIAGNOSTICS&nbsp; · &nbsp;ENGINE TUNING&nbsp; · &nbsp;EFI SERVICE&nbsp; · &nbsp;INJECTOR CLEANING&nbsp; · &nbsp;</span></div></div></section>
 <section class="editorial-intro reveal-section" id="about-intro"><div class="section-number">01 — THE WORKSHOP</div><div class="editorial-copy"><h2><span data-bind-text="intro_title">A CAREFUL LOOK AT</span><br><em data-bind-text="intro_emphasis">WHAT YOUR CAR NEEDS.</em></h2><p data-bind="sub_about">Review the findings, ask questions and discuss the next step before authorizing work.</p><a class="text-link" href="/about/"><span data-bind-text="intro_link">OUR APPROACH</span> <span>↗</span></a></div><div class="editorial-photo"><img data-bind-img="hero_image" alt="Workshop vehicle and diagnostic environment"><span>VISUALIZATION · WORKSHOP MEDIA</span></div></section>
