@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build && vite build --config vite.admin-theme.config.ts && python3 build.py && python3 scripts/assemble_dist.py",
+    "build": "tsc --noEmit && vite build && vite build --config vite.admin-theme.config.ts && vite build --config vite.hero.config.ts && python3 build.py && python3 scripts/assemble_dist.py",
     "build:gallery": "tsc --noEmit && vite build",
     "test": "npm run build && python3 -m unittest discover -s tests -v"
   },

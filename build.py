@@ -204,7 +204,7 @@ def page(title, active, body, admin=False, route='/', description='Automotive di
     robots = '<meta name="robots" content="noindex,nofollow">' if admin else ''
     scripts = '<script src="/site/vendor/supabase.umd.js"></script>\n<script src="/site/common.js"></script>' + ('\n<script src="/site/admin.js"></script>' if admin else '') + ('\n<script type="module" src="/site/generated/workshop-gallery.js"></script>' if ('data-workshop-gallery' in body or 'data-origami-fold' in body or 'data-paper-plane' in body or 'data-workshop-orbit' in body) else '') + ('\n<script src="/site/drag-gallery.js"></script>' if 'data-drag-gallery' in body else '') + ('\n<script src="/site/arc-services.js"></script>' if 'data-arc-services' in body else '') + ('\n<script src="/site/review-arc.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/google-reviews.js"></script>' if 'data-reviews' in body else '') + ('\n<script src="/site/visionaries.js"></script>' if 'data-visionaries' in body else '') + ('\n<script src="/site/momentum-slider.js"></script>' if 'data-momentum-slider' in body else ('\n<script src="/site/workshop-selector.js"></script>' if 'data-workshop-selector' in body else '')) + '\n<script src="/site/generated/admin-theme.js"></script>\n<script type="module" src="/site/experience.js"></script>'
     if 'data-trailmark-carousel' in body: scripts += '\n<script src="/site/trailmark-carousel.js"></script>'
-    if 'data-showroom-hero' in body: scripts += '\n<script src="/site/showroom-hero.js"></script>'
+    if 'data-showroom-hero' in body: scripts += '\n<script src="/site/showroom-hero.js"></script>\n<script src="/site/generated/hero-gradient.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -288,7 +288,7 @@ def chrome(active, main, admin=False):
 home_body = chrome('home', f'''
 <main class="experience-home">
 <section class="showroom-hero" data-showroom-hero aria-label="Workshop services carousel">
- <div class="showroom-dots" aria-hidden="true"></div><h1 class="showroom-word">TUNE <span>RIGHT</span></h1>
+ <div class="showroom-dots" aria-hidden="true"></div><h1 class="showroom-word">TUNE <span data-gradient-text="RIGHT">RIGHT</span></h1>
  <div class="showroom-stage" data-showroom-stage aria-live="off">
   <div class="showroom-slot showroom-slot--left" data-slot="-1"><img class="showroom-car" src="/imgs/hero-sports-coupe-transparent.png" alt="Workshop vehicle cutout" draggable="false"></div>
   <div class="showroom-slot showroom-slot--main" data-slot="0"><img class="showroom-car" src="/imgs/hero-sports-coupe-transparent.png" alt="Workshop vehicle cutout" draggable="false"></div>
