@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Secure workshop administration.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://shehzad-auto-tuning-workshop.vercel.app/admin.html">
+<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/site/design-system.css">
+<link rel="stylesheet" href="/site/page-compositions.css">
+<link rel="stylesheet" href="/site/home-editorial.css">
+<link rel="stylesheet" href="/site/review-responsive.css">
+<link rel="stylesheet" href="/site/review-avatars.css">
+
+<link rel="stylesheet" href="/site/plasma-workshop.css">
+<link rel="stylesheet" href="/site/plasma-page-details.css">
+<link rel="stylesheet" href="/site/plasma-reference.css">
+<link rel="stylesheet" href="/site/uiverse-play-button.css">
+<link rel="stylesheet" href="/site/landing-refinement.css">
+<link rel="stylesheet" href="/site/monochrome-redesign.css">
+
+
+
+
+
+<meta property="og:type" content="website"><meta property="og:title" content="Admin Panel — Shehzad Auto Tuning Workshop"><meta property="og:description" content="Secure workshop administration."><meta property="og:url" content="https://shehzad-auto-tuning-workshop.vercel.app/admin.html">
+<meta name="theme-color" content="#07090C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shehzad Auto">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="/site/icons/app-icon-192.png">
+<title>Admin Panel — Shehzad Auto Tuning Workshop</title>
+<link rel="icon" type="image/png" href="/logo2.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Shehzad Auto Tuning Workshop", "url": "https://shehzad-auto-tuning-workshop.vercel.app/"}</script>
+</head>
+<body>
+<div id="login-view" style="display:none">
+  <div class="admin-login"><div class="login-card">
+    <div class="lg"><img src="/logo2.png" alt="logo"></div>
+    <h1>Admin Access</h1>
+    <p class="ls">Restricted area — authorized staff only.</p>
+    <div class="err" id="lg-err">Invalid username or password.</div>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <div class="field"><label>Email</label><input id="lg-user" type="email" autocomplete="username" placeholder="your admin email"></div>
+      <div class="field"><label>Password</label><input id="lg-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <div class="full"><button class="btn btn-red" id="lg-go" style="width:100%">Sign In</button></div>
+    </div>
+    <p class="hint">Admin accounts are securely managed through Supabase Authentication.</p>
+  </div></div>
+</div>
+<div id="app-view" class="admin-app" style="display:none">
+  <div class="a-top">
+    <img src="/logo2.png" alt="logo">
+    <div><div class="at">Admin Panel</div><div class="as">Shehzad Auto Tuning Workshop — store control</div></div>
+    <div class="right">
+      <span class="who">Signed in as <b id="a-who"></b></span>
+      <div class="admin-theme-wrap"><span>Appearance</span><div id="admin-theme-control" data-pull-theme="admin" aria-label="Pull to switch admin theme"></div></div>
+      <a class="btn btn-ghost" style="padding:9px 16px" href="index.html" id="open-site">Open Website</a>
+      <button class="btn btn-red" style="padding:9px 16px" id="logout-btn">Sign Out</button>
+    </div>
+  </div>
+  <div class="a-body">
+    <div class="a-side">
+      <div class="st">Store Control</div>
+      <button class="a-tab" data-tab="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+      <button class="a-tab" data-tab="content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>Content &amp; Text</button>
+      <button class="a-tab" data-tab="images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Images &amp; Gallery</button>
+      <div class="st">Inbox</div>
+      <button class="a-tab" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Bookings</button>
+      <button class="a-tab" data-tab="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages</button>
+      <div class="st">System</div>
+      <button class="a-tab" data-tab="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>Access &amp; Settings</button>
+    </div>
+    <div class="a-main">
+      <div class="a-pane" id="pane-dash" style="display:none">
+        <div class="admin-page-head"><div><span class="admin-eyebrow">WORKSHOP OVERVIEW</span><h2>Dashboard</h2><p class="desc">A live snapshot of appointment requests, enquiries, and website content.</p></div><button class="btn btn-ghost" type="button" data-refresh-dashboard>Refresh data</button></div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Total Bookings</div><div class="v" id="kpi-book">0</div><div class="s">all appointment requests</div></div>
+          <div class="kpi"><div class="k">Needs Follow-up</div><div class="v" id="kpi-msg">0</div><div class="s">new bookings and enquiries</div></div>
+          <div class="kpi"><div class="k">Bookings · 7 Days</div><div class="v" id="kpi-week">0</div><div class="s">recent activity</div></div>
+          <div class="kpi"><div class="k">New Enquiries</div><div class="v" id="kpi-users">0</div><div class="s">waiting for a response</div></div>
+        </div>
+        <div class="admin-shortcuts"><button type="button" data-go-tab="book">Review bookings <span>→</span></button><button type="button" data-go-tab="msg">Open customer messages <span>→</span></button><button type="button" data-go-tab="content">Edit site content <span>→</span></button><button type="button" data-go-tab="images">Manage workshop photos <span>→</span></button></div>
+        <div class="a-card table-card"><h3>Recent Bookings</h3><div class="cd">Latest appointment requests from the website.</div>
+          <table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Received</th></tr></thead><tbody id="recent-table"></tbody></table>
+        </div>
+      </div>
+      <div class="a-pane" id="pane-content" style="display:none">
+        <h2>Content &amp; Text</h2><p class="desc">Edit any text on the website — save on change, applies across all pages instantly.</p>
+        <div id="content-editor"></div>
+        <div id="banner-mgr"></div>
+        <div id="svc-mgr"></div>
+        <div id="step-mgr"></div>
+        <div id="review-mgr"></div>
+      </div>
+      <div class="a-pane" id="pane-images" style="display:none">
+        <h2>Images &amp; Gallery</h2><p class="desc">Replace the hero car photo and technician photos, or add/remove gallery photos. Paste a link or upload a file (keep under 1.4 MB).</p>
+        <div class="a-card"><h3>Sitewide Images</h3><div class="cd">Changes save to browser storage and apply to every page.</div><div id="image-editor"></div></div>
+        <div id="gal-mgr"></div>
+      </div>
+      <div class="a-pane" id="pane-book" style="display:none">
+        <div class="admin-page-head"><div><span class="admin-eyebrow">CUSTOMER REQUESTS</span><h2>Bookings</h2><p class="desc">Review requests, update appointment status, or export a CSV copy.</p></div><button class="btn btn-ghost" type="button" data-export="bookings">Export CSV</button></div>
+        <div class="admin-toolbar"><input id="book-search" type="search" placeholder="Search name, phone, service, notes…" aria-label="Search bookings"><button class="btn btn-ghost" type="button" data-refresh="bookings">Refresh</button></div>
+        <div class="a-card table-card"><table class="tbl"><thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>Preferred time</th><th>Notes</th><th>Status</th><th>Received</th><th></th></tr></thead><tbody id="book-table"></tbody></table></div>
+      </div>
+      <div class="a-pane" id="pane-msg" style="display:none">
+        <div class="admin-page-head"><div><span class="admin-eyebrow">CUSTOMER ENQUIRIES</span><h2>Messages</h2><p class="desc">Track follow-ups and keep incoming enquiries organised.</p></div><button class="btn btn-ghost" type="button" data-export="messages">Export CSV</button></div>
+        <div class="admin-toolbar"><input id="msg-search" type="search" placeholder="Search name, phone, email, message…" aria-label="Search messages"><button class="btn btn-ghost" type="button" data-refresh="messages">Refresh</button></div>
+        <div class="a-card table-card"><table class="tbl"><thead><tr><th>From</th><th>Phone</th><th>Email</th><th>Subject / message</th><th>Status</th><th>Received</th><th></th></tr></thead><tbody id="msg-table"></tbody></table></div>
+      </div>
+      <div class="a-pane" id="pane-users" style="display:none">
+        <h2>Access &amp; Settings</h2><p class="desc">Admin access is verified by Supabase Auth and database roles. Passwords are never stored in this website.</p>
+        <div class="a-card"><h3>Secure Admin Account</h3><div id="user-list"></div>
+          <div class="form-grid" style="margin-top:18px">
+            <div class="field"><label>New password</label><input id="ch-new" type="password" autocomplete="new-password" placeholder="At least 10 characters"></div>
+            <div class="field"><label>Confirm new password</label><input id="ch-confirm" type="password" autocomplete="new-password"></div>
+            <div class="full"><button class="btn btn-ghost" id="ch-pass-btn">Update my password</button></div>
+          </div>
+          <div class="cd" style="margin-top:12px">Create staff accounts in Supabase Authentication, then grant access by adding their user ID to <code>site_admin_roles</code>. Never share or store passwords in the site editor.</div>
+        </div>
+        <div class="a-card" style="border-color:var(--red-line)"><h3 style="color:var(--red2)">Danger Zone</h3><div class="cd">Reset the entire website — all text, images, services, bookings and messages — back to factory defaults.</div>
+          <button class="a-del" id="reset-btn" style="padding:12px 20px">Reset Website to Defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/site/vendor/supabase.umd.js"></script>
+<script src="/site/common.js"></script>
+<script src="/site/admin.js"></script>
+<script src="/site/generated/admin-theme.js"></script>
+<script type="module" src="/site/experience.js"></script>
+</body>
+</html>

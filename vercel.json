@@ -1,0 +1,22 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/packages", "destination": "/pricing/", "permanent": true },
+    { "source": "/packages/", "destination": "/pricing/", "permanent": true },
+    { "source": "/packages.html", "destination": "/pricing/", "permanent": true },
+    { "source": "/machinery.html", "destination": "/technology/", "permanent": true },
+    { "source": "/gallery.html", "destination": "/work/", "permanent": true },
+    { "source": "/projects.html", "destination": "/work/", "permanent": true },
+    { "source": "/machinery", "destination": "/technology/", "permanent": true },
+    { "source": "/machinery/", "destination": "/technology/", "permanent": true },
+    { "source": "/gallery", "destination": "/work/", "permanent": true },
+    { "source": "/gallery/", "destination": "/work/", "permanent": true },
+    { "source": "/projects", "destination": "/work/", "permanent": true },
+    { "source": "/projects/", "destination": "/work/", "permanent": true },
+    { "source": "/projects/:path*", "destination": "/work/", "permanent": true },
+    { "source": "/book", "destination": "/book-appointment", "permanent": true },
+    { "source": "/book/", "destination": "/book-appointment", "permanent": true },
+    { "source": "/services/:slug", "destination": "/services/", "permanent": true }
+  ]
+}

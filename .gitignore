@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+
+# Local agent skills installed with the skills CLI (kept out of application builds)
+.agents/
+.claude/skills/
+agent/skills/
+skills-lock.json
+dist/
+
+.DS_Store
+
+# Separate pinned reference checkout; do not include it in the workshop deployment.
+veyra-interactive-car/
