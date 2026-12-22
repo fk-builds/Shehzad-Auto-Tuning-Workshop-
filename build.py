@@ -288,7 +288,7 @@ def chrome(active, main, admin=False):
 home_body = chrome('home', f'''
 <main class="experience-home">
 <section class="showroom-hero" data-showroom-hero aria-label="Workshop services carousel">
- <div class="showroom-dots" aria-hidden="true"></div><h1 class="showroom-word"><span data-gradient-text="TUNE">TUNE</span> <span data-gradient-text="RIGHT">RIGHT</span></h1>
+ <div class="showroom-dots" aria-hidden="true"></div><h1 class="showroom-word"><span data-liquid-text="TUNE RIGHT">TUNE RIGHT</span></h1>
  <div class="showroom-stage" data-showroom-stage aria-live="off">
   <div class="showroom-slot showroom-slot--left" data-slot="-1"><img class="showroom-car" src="/imgs/hero-sports-coupe-transparent.png" alt="Workshop vehicle cutout" draggable="false"></div>
   <div class="showroom-slot showroom-slot--main" data-slot="0"><img class="showroom-car" src="/imgs/hero-sports-coupe-transparent.png" alt="Workshop vehicle cutout" draggable="false"></div>
