@@ -121,3 +121,26 @@
   .arc-testimonials-stage .review-arc-avatar,
   .arc-testimonials-stage .review-autoplay-toggle { transition: none; }
 }
+
+/* Animated Origami Fold headline */
+.review-origami-word { display:inline-flex; vertical-align:baseline; }
+.review-origami-fold { color:inherit; font:inherit; line-height:inherit; letter-spacing:inherit; }
+.review-origami-fold span { color:inherit; }
+
+/* Paper-plane button component on the contact form */
+.paper-plane-widget { margin-top:18px; }
+.paper-plane-demo { display:flex; flex-direction:column; align-items:center; gap:7px; color:#263238; }
+.paper-plane-stage { position:relative; display:flex; width:160px; height:112px; align-items:flex-end; justify-content:center; padding-bottom:8px; }
+.paper-plane-smoke { position:absolute; bottom:30px; left:50px; width:0; height:0; pointer-events:none; }
+.paper-plane-puff { position:absolute; border-radius:50%; background:#778078; }
+.paper-plane-button { position:relative; display:flex; width:128px; height:44px; align-items:center; gap:10px; padding-left:24px; border:0; border-radius:999px; color:#fff; background:transparent; font:600 14px inherit; cursor:pointer; isolation:isolate; }
+.paper-plane-button:focus-visible { outline:3px solid #e51d2a80; outline-offset:4px; }
+.paper-plane-button:disabled { cursor:default; }
+.paper-plane-button-bg { position:absolute; z-index:-1; inset:0; border-radius:inherit; background:#e51d2a; }
+.paper-plane-glyph { position:relative; z-index:1; display:flex; color:#fff; transition:color .3s; }
+.paper-plane-glyph.is-flying { color:#e51d2a; }
+.paper-plane-icon { width:20px; height:20px; transform:rotate(23deg); }
+.paper-plane-label { position:relative; color:#fff; }
+.paper-plane-sent { display:flex; height:44px; align-items:center; gap:8px; margin:0; font-size:14px; font-weight:600; }
+.paper-plane-caption { max-width:230px; margin:0; text-align:center; color:#68766d; font-size:11px; }
+.review-heading-accessible { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }

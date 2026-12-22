@@ -2,6 +2,8 @@ import React from 'react';
 import './widget.css';
 import { createRoot } from 'react-dom/client';
 import WorkshopGallery, { type WorkshopImage } from '../components/ui/workshop-gallery';
+import { OrigamiFold } from '../components/shadcn-space/animated-text/animated-text-12';
+import Button37 from '../components/shadcn-space/button/button-37';
 
 declare global {
   interface Window {
@@ -42,5 +44,32 @@ async function mountWorkshopGallery() {
   host.dataset.mounted = 'true';
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { void mountWorkshopGallery(); }, { once: true });
-else void mountWorkshopGallery();
+function mountPaperPlaneButton() {
+  const host = document.querySelector<HTMLElement>('[data-paper-plane]');
+  if (!host || host.dataset.mounted === 'true') return;
+  createRoot(host).render(<Button37 />);
+  host.dataset.mounted = 'true';
+}
+
+function mountOrigamiFold() {
+  const host = document.querySelector<HTMLElement>('[data-origami-fold]');
+  if (!host || host.dataset.mounted === 'true') return;
+  const text = host.dataset.origamiFold || host.textContent?.trim() || 'REVIEWS';
+  const root = createRoot(host);
+  root.render(<OrigamiFold
+    text={text}
+    className="review-origami-fold"
+    inkColor="currentColor"
+    accentColor="#e51d2a"
+    secondaryColor="#ee795e"
+  />);
+  host.dataset.mounted = 'true';
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => { void mountWorkshopGallery(); mountOrigamiFold(); mountPaperPlaneButton(); }, { once: true });
+} else {
+  void mountWorkshopGallery();
+  mountOrigamiFold();
+  mountPaperPlaneButton();
+}

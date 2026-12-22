@@ -39,13 +39,25 @@ The root Python build has no third-party dependency. `requirements.txt` remains 
 - `/contact/`, `/book/`, `/faq/`, `/privacy/`, `/terms/`
 - Existing paths (`about.html`, `machinery.html`, `packages.html`, `gallery.html`, `contact.html`, `admin.html`) remain for compatibility.
 
-The review and project pages are deliberately transparent: there are no verified customer reviews or individual job records currently wired into the repository. Workshop images are not labeled as actual customer case studies.
+The homepage Reviews section contains six customer-provided review entries in the existing Supabase content JSON. Their portraits are clearly labeled as illustrative avatars, not customer photos. They are attributed as workshop-shared feedback rather than Google reviews unless a public Google source is available. Workshop images are not labeled as actual customer case studies.
 
 ## Google Maps location and review sync
 
-The public location links point to the workshop pin supplied by the owner. Homepage and reviews-page Google review cards are fetched automatically through `/api/google-reviews`; the endpoint uses Google Places API (New) and caches results for 15 minutes. Reviews retain their Google Maps author/source attribution. No customer reviews are fabricated.
+The public location links point to the workshop pin supplied by the owner. The site can fetch Google reviews through `/api/google-reviews`; the endpoint uses Google Places API (New) and caches results for 15 minutes. The six currently displayed customer entries were supplied by the workshop and are labeled that way; they are not attributed to Google without a public Google source link.
 
-To enable the live feed, enable **Places API (New)** in the Google Cloud project and add a server-side Vercel Production environment variable named `GOOGLE_PLACES_API_KEY`. Restrict the key to Places API (New); do not expose it in browser code or commit it. `GOOGLE_PLACE_ID` is optional; if omitted, the API resolves the exact workshop listing using its name and supplied Peshawar address. Redeploy after adding the variable. Without the key, existing verified reviews remain in use and the page shows its no-reviews-yet fallback.
+To enable the live Google feed, enable **Places API (New)** in the Google Cloud project and add a server-side Vercel Production environment variable named `GOOGLE_PLACES_API_KEY`. Restrict the key to Places API (New); do not expose it in browser code or commit it. `GOOGLE_PLACE_ID` is optional; if omitted, the API resolves the exact workshop listing using its name and supplied Peshawar address. Redeploy after adding the variable.
+
+## Shadcn animated text component and toolchain
+
+`components/shadcn-space/animated-text/animated-text-12.tsx` adds the Origami Fold text animation. It uses the existing shadcn aliases from `components.json` (`@/lib/utils`), and is mounted on the homepage Customer Reviews heading as the animated word “REVIEWS”. `components/shadcn-space/button/button-37.tsx` adds the paper-plane Send animation, mounted below the working contact-form submit control as a separate interactive visual demo (the demo does not submit the form). Both adapt to the workshop visual style and respect reduced-motion settings. Their runtime dependencies, `motion` and `lucide-react`, are installed.
+
+Current toolchain check: React 19 and TypeScript 5 are already installed; the shadcn directory, `components.json`, path alias and `cn` utility are present. **Tailwind is currently v3.4, not v4.** The component's animation CSS works with the current build, so the site does not need a framework migration to use it. To migrate the existing Vite widget tooling to Tailwind v4 later:
+
+1. Run `npx shadcn@latest init` if shadcn has not already been initialized (this repository already has `components.json`).
+2. Install the v4 Vite integration: `npm install -D tailwindcss@^4 @tailwindcss/vite@^4`.
+3. In both `vite.config.ts` and `vite.admin-theme.config.ts`, import `tailwindcss` from `@tailwindcss/vite` and add `tailwindcss()` to the Vite `plugins` array.
+4. Replace the v3 `@tailwind base/components/utilities` directives in `src/widget.css` with `@import "tailwindcss";`, then migrate any v3-only config (including `corePlugins`) to v4 CSS-first configuration before running `npm test`.
+5. The current project already satisfies the React and TypeScript versions; for a fresh setup use `npm install react@^19 react-dom@^19` and `npm install -D typescript@^5 @types/react@^19 @types/react-dom@^19`.
 
 ## Supabase
 
