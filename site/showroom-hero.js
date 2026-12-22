@@ -36,9 +36,8 @@
       el.style.transform = `translate(calc(-50% + ${shift}vw), -50%) scale(${scale})`;
       el.style.opacity = String(1 - .25 * Math.min(1, Math.abs(distance)));
       el.style.filter = `blur(${4.5 * Math.min(1, Math.abs(distance))}px)`;
-      el.querySelector('.showroom-placeholder').style.background = `linear-gradient(135deg, ${color}bb, rgba(15,18,22,.22) 72%), linear-gradient(0deg, rgba(0,0,0,.45), transparent)`;
-      el.querySelector('b').textContent = `${name.toUpperCase()} IMAGE SLOT`;
-      el.querySelector('small').textContent = `Replace with your ${name.toLowerCase()} photo`;
+      el.querySelector('.showroom-car').alt = `${name} workshop vehicle`;
+      el.querySelector('.showroom-car').style.filter = `drop-shadow(0 22px 16px rgba(0,0,0,.38)) blur(${4.5 * Math.min(1, Math.abs(distance))}px)`;
     });
     const whole = Math.floor(pos), fraction = pos - whole;
     const a = slides[mod(whole)][1], b = slides[mod(whole + 1)][1];
