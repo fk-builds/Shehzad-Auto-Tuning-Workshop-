@@ -417,6 +417,13 @@
         }
 
         .logo:hover { transform: translateY(-1px); }
+        .logo img { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }
+        .logo-copy { display: flex; flex-direction: column; line-height: 1.05; }
+        .logo-copy small { font: 600 0.66rem/1.1 var(--font-body); letter-spacing: 0.01em; opacity: 0.72; }
+        .workshop-site-nav { display: flex; align-items: center; gap: 0.08rem; background: rgba(255,255,255,.54); padding: .34rem .42rem; border-radius: 100px; border: 1px solid rgba(255,255,255,.94); box-shadow: 0 12px 34px -12px rgba(23,20,18,.12); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); }
+        .workshop-site-link { color: var(--ink-muted); text-decoration: none; font: 600 .76rem var(--font-body); padding: .46rem .68rem; border-radius: 100px; white-space: nowrap; transition: color .2s, background .2s; }
+        .workshop-site-link:hover, .workshop-site-link.active { color: var(--ink); background: rgba(255,255,255,.82); }
+        .workshop-header-cta { flex-shrink: 0; }
 
         .nav {
             display: flex;
@@ -1082,6 +1089,19 @@
             .refract-orb, .marquee-track, .tech-halo { animation: none; }
             .word-inner, .reveal { opacity: 1; transform: none; transition: none; }
         }
+
+        .workshop-footer { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap; }
+        .workshop-footer-brand { display:flex; align-items:center; gap:.75rem; }
+        .workshop-footer-brand img { display:block; width:44px; height:44px; object-fit:contain; border-radius:50%; }
+        .workshop-footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem .9rem; }
+        .workshop-footer-links a { color:var(--ink-muted); text-decoration:none; font-size:.78rem; font-weight:600; }
+        .workshop-footer-links a:hover { color:var(--ink); }
+        @media (max-width:600px) {
+            .workshop-site-nav { max-width:43vw; }
+            .workshop-site-link { padding:.38rem .48rem; }
+            .workshop-footer { justify-content:center; text-align:center; }
+            .workshop-footer-brand { justify-content:center; }
+        }
     </style>
 </head>
 <body>
@@ -1097,23 +1117,20 @@
 
     <!-- Crystal Glass Header -->
     <header class="header" id="site-header">
-        <a href="#top" class="logo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
-                <path d="M12 2.5V6M12 18V21.5M2.5 12H6M18 12H21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-            <span>Shehzad</span>
+        <a href="/" class="logo" aria-label="Shehzad Auto Tuning Workshop home">
+            <img src="/logo2.png" alt="Shehzad Auto Tuning Workshop logo">
+            <span class="logo-copy"><span>Shehzad</span><small>Auto Tuning Workshop</small></span>
         </a>
-        <nav class="nav" aria-label="Primary navigation">
-            <a href="#top" class="nav-item active" data-nav="top">3D Stage</a>
-            <a href="#injector-details" class="nav-item" data-nav="injector">Injector Machine</a>
-            <a href="#scanner-details" class="nav-item" data-nav="scanner">Diagnostic Scanner</a>
-            <a href="#compare" class="nav-item" data-nav="compare">Compare</a>
+        <nav class="workshop-site-nav" aria-label="Primary navigation">
+            <a href="/" class="workshop-site-link">Home</a>
+            <a href="/services/" class="workshop-site-link">Services</a>
+            <a href="/pricing/" class="workshop-site-link">Pricing</a>
+            <a href="/technology/" class="workshop-site-link active" aria-current="page">Technology</a>
+            <a href="/work/" class="workshop-site-link">Gallery</a>
+            <a href="/about/" class="workshop-site-link">About</a>
+            <a href="/contact/" class="workshop-site-link">Contact</a>
         </nav>
-        <button class="g-btn contact-btn magnetic" id="open-workshop-btn" type="button">
-            <span>Workshop Info</span>
-        </button>
+        <button class="g-btn contact-btn magnetic workshop-header-cta" id="open-workshop-btn" type="button"><span>Workshop Info</span></button>
     </header>
 
     <!-- HERO 3D STAGE (Pure, frameless, unobstructed!) -->
@@ -1389,17 +1406,15 @@
         </section>
 
         <!-- Glass Footer -->
-        <footer class="footer-glass glass-panel">
-            <div>
-                <div class="footer-brand">Shehzad Auto Tuning</div>
-                <div class="footer-note">Injector &amp; Spark Plug Cleaning Machine · Automotive Diagnostic Scanner</div>
+        <footer class="footer-glass glass-panel workshop-footer">
+            <div class="workshop-footer-brand">
+                <a href="/" aria-label="Shehzad Auto Tuning Workshop home"><img src="/logo2.png" alt="Shehzad Auto Tuning Workshop logo"></a>
+                <div><div class="footer-brand">Shehzad Auto Tuning Workshop</div><div class="footer-note">Tuning Today — Better Tomorrow</div></div>
             </div>
-            <a href="#top" class="g-btn back-top magnetic">
-                <span>Back to 3D Stage</span>
-                <svg class="btn-arrow-up" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 19V5M5 12l7-7 7 7"/>
-                </svg>
-            </a>
+            <nav class="workshop-footer-links" aria-label="Footer navigation">
+                <a href="/">Home</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/technology/" aria-current="page">Technology</a><a href="/work/">Gallery</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+            </nav>
+            <a href="/book-appointment" class="g-btn back-top magnetic"><span>Book an Appointment ↗</span></a>
         </footer>
     </main>
 
