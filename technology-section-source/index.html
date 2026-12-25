@@ -1102,6 +1102,29 @@
             .workshop-footer { justify-content:center; text-align:center; }
             .workshop-footer-brand { justify-content:center; }
         }
+        /* Supaste-inspired floating capsule navigation, aligned with the workshop site's global header. */
+        .header { left:50%; top:12px; width:min(calc(100% - 36px),1180px); min-height:66px; padding:0 14px 0 20px; transform:translateX(-50%); border:1px solid rgba(255,255,255,.14); border-radius:999px; background:rgba(13,15,20,.94); box-shadow:0 12px 40px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(22px) saturate(145%); -webkit-backdrop-filter:blur(22px) saturate(145%); }
+        .header.scrolled { padding:0 14px 0 20px; }
+        .logo { padding:.35rem .5rem; border:0; outline:0; background:transparent; box-shadow:none; color:#f7f8fb; }
+        .logo-copy small { color:#9ba7b8; }
+        .workshop-site-nav { background:transparent; border:0; outline:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+        .workshop-site-link { color:#a9b0bd; }
+        .workshop-site-link:hover,.workshop-site-link.active { color:#fff; background:rgba(255,255,255,.09); }
+        .workshop-header-cta { border-color:#fff!important; background:#fff!important; color:#101217!important; border-radius:999px!important; }
+        @media (max-width:900px) {
+            .header { top:10px; width:calc(100% - 24px); min-height:60px; padding:0 8px 0 10px; gap:.4rem; }
+            .header.scrolled { padding:0 8px 0 10px; }
+            .workshop-site-nav { max-width:45vw; }
+        }
+        @media (max-width:600px) {
+            .header { top:8px; width:calc(100% - 20px); min-height:56px; padding:0 6px 0 8px; }
+            .header.scrolled { padding:0 6px 0 8px; }
+            .logo { gap:.3rem; font-size:.82rem; }
+            .logo img { width:28px; height:28px; }
+            .logo-copy small { font-size:.52rem; }
+            .workshop-site-nav { max-width:42vw; padding:0; }
+            .workshop-site-link { padding:.34rem .42rem; font-size:.64rem; }
+        }
     </style>
 </head>
 <body>
