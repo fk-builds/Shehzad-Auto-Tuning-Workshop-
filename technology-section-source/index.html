@@ -1125,6 +1125,22 @@
             .workshop-site-nav { max-width:42vw; padding:0; }
             .workshop-site-link { padding:.34rem .42rem; font-size:.64rem; }
         }
+        .workshop-menu-toggle { display:none; width:42px; height:42px; padding:9px; border:0; border-radius:50%; background:transparent; cursor:pointer; }
+        .workshop-menu-toggle span { display:block; width:24px; height:2px; margin:5px 0; border-radius:3px; background:#f5f5f5; }
+        .workshop-menu-backdrop { position:fixed; z-index:190; inset:0; background:rgba(0,0,0,.24); opacity:0; pointer-events:none; transition:opacity .2s; }
+        .workshop-menu-backdrop.is-open { opacity:1; pointer-events:auto; }
+        .workshop-menu-panel { position:fixed; z-index:205; top:8px; left:50%; display:flex; flex-direction:column; width:min(calc(100% - 24px),560px); height:min(84dvh,880px); min-height:min(600px,calc(100dvh - 16px)); padding:10px 18px 14px; transform:translate(-50%,-10px) scale(.985); opacity:0; visibility:hidden; overflow:hidden; border:1px solid rgba(255,255,255,.08); border-radius:30px; background:#050505; box-shadow:0 24px 70px rgba(0,0,0,.42); transition:transform .24s,opacity .2s,visibility .2s; }
+        .workshop-menu-panel.is-open { transform:translate(-50%,0) scale(1); opacity:1; visibility:visible; }
+        .workshop-menu-top { display:flex; align-items:center; justify-content:space-between; min-height:66px; }
+        .workshop-menu-brand { display:flex; align-items:center; gap:12px; color:#fff; font:650 20px var(--font-display); text-decoration:none; }
+        .workshop-menu-brand img { width:42px; height:42px; object-fit:contain; border-radius:12px; }
+        .workshop-menu-top button { width:42px; height:42px; border:0; background:transparent; color:#888; font-size:34px; cursor:pointer; }
+        .workshop-menu-panel nav { display:flex; flex:1; flex-direction:column; justify-content:center; overflow:auto; padding:20px 22px; }
+        .workshop-menu-panel nav a { min-height:clamp(48px,7vh,66px); display:flex; align-items:center; color:#929292; font:450 clamp(23px,5.4vw,31px)/1.1 var(--font-body); letter-spacing:-.04em; text-decoration:none; }
+        .workshop-menu-panel nav a:hover,.workshop-menu-panel nav a[aria-current="page"] { color:#fff; }
+        .workshop-menu-book { display:flex; align-items:center; justify-content:center; flex:0 0 54px; border-radius:999px; background:#fff; color:#080808; font:650 16px var(--font-body); text-decoration:none; }
+        @media (max-width:900px) { .workshop-menu-toggle { display:block; } .header .workshop-site-nav,.header .workshop-header-cta { display:none!important; } .header { justify-content:space-between; } }
+        @media (max-width:600px) { .workshop-menu-panel { top:8px; width:calc(100% - 20px); min-height:min(580px,calc(100dvh - 16px)); } }
     </style>
 </head>
 <body>
@@ -1154,7 +1170,14 @@
             <a href="/contact/" class="workshop-site-link">Contact</a>
         </nav>
         <button class="g-btn contact-btn magnetic workshop-header-cta" id="open-workshop-btn" type="button"><span>Workshop Info</span></button>
+        <button class="workshop-menu-toggle" id="technology-menu-toggle" type="button" aria-label="Open site menu" aria-expanded="false" aria-controls="technology-menu"><span></span><span></span><span></span></button>
     </header>
+    <div class="workshop-menu-backdrop" id="technology-menu-backdrop"></div>
+    <aside class="workshop-menu-panel" id="technology-menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+        <div class="workshop-menu-top"><a href="/" class="workshop-menu-brand"><img src="/logo2.png" alt=""><span>Shehzad</span></a><button type="button" id="technology-menu-close" aria-label="Close site menu">×</button></div>
+        <nav aria-label="Mobile site navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/technology/" aria-current="page">Technology</a><a href="/work/">Gallery</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+        <a class="workshop-menu-book" href="/book-appointment">Book an Appointment</a>
+    </aside>
 
     <!-- HERO 3D STAGE (Pure, frameless, unobstructed!) -->
     <section class="hero-section" id="top" aria-label="Interactive 3D Technology Showcase">
@@ -2077,6 +2100,27 @@
             setTimeout(() => b.remove(), duration * 1000);
         }
         setInterval(createBubble, 450);
+
+        // Mobile site-wide navigation panel.
+        const siteMenu = document.getElementById('technology-menu');
+        const siteMenuToggle = document.getElementById('technology-menu-toggle');
+        const siteMenuBackdrop = document.getElementById('technology-menu-backdrop');
+        const siteMenuClose = document.getElementById('technology-menu-close');
+        function setSiteMenu(open) {
+            if (!siteMenu || !siteMenuToggle || !siteMenuBackdrop) return;
+            siteMenu.classList.toggle('is-open', open);
+            siteMenuBackdrop.classList.toggle('is-open', open);
+            siteMenu.setAttribute('aria-hidden', String(!open));
+            siteMenuToggle.setAttribute('aria-expanded', String(open));
+            siteMenuToggle.setAttribute('aria-label', open ? 'Close site menu' : 'Open site menu');
+            document.body.style.overflow = open ? 'hidden' : '';
+            if (open) siteMenu.querySelector('nav a')?.focus();
+        }
+        siteMenuToggle?.addEventListener('click', () => setSiteMenu(!siteMenu.classList.contains('is-open')));
+        siteMenuClose?.addEventListener('click', () => setSiteMenu(false));
+        siteMenuBackdrop?.addEventListener('click', () => setSiteMenu(false));
+        siteMenu?.querySelectorAll('nav a, .workshop-menu-book').forEach(link => link.addEventListener('click', () => setSiteMenu(false)));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') setSiteMenu(false); });
     </script>
 </body>
 </html>
