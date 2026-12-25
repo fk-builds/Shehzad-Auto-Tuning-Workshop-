@@ -1392,3 +1392,57 @@ body:has(.home-banner-carousel) .home-banner-slide{height:100%;min-height:0}
 @media(max-width:650px){.trailmark-hero{height:760px;min-height:720px}.trailmark-top{top:26px;left:6%;right:6%}.trailmark-brand,.trailmark-count{font-size:8px;letter-spacing:.13em}.trailmark-count i{width:34px}.trailmark-marquee{top:29%;height:24%}.trailmark-marquee-track span{font-size:clamp(61px,16vw,104px)}.trailmark-image{left:20%;top:13%;width:60%;height:37%;border-radius:17px}.trailmark-copy{left:6%;right:6%;bottom:168px;width:auto}.trailmark-eyebrow{margin-bottom:8px;font-size:8px}.trailmark-title{max-width:460px;font-size:clamp(33px,8vw,46px)}.trailmark-description{max-width:400px;margin:10px 0 13px;font-size:12px}.trailmark-cta{min-height:42px;padding:0 16px;font-size:10px}.trailmark-nav{left:6%;right:6%;bottom:46px;width:auto;gap:8px}.trailmark-arrows{flex-basis:42px;gap:5px}.trailmark-arrows button{border-radius:9px}.trailmark-thumbs{gap:6px;padding:5px;border-radius:11px}.trailmark-thumb{min-width:48px;height:54px;border-radius:7px}.trailmark-thumb span{left:4px;top:4px;width:17px;height:17px;font-size:7px}.trailmark-bottom-note{display:none}}
 @media(max-width:390px){.trailmark-hero{height:740px;min-height:700px}.trailmark-image{left:15%;width:70%;height:35%}.trailmark-copy{bottom:162px}.trailmark-title{font-size:31px}.trailmark-description{font-size:11px}.trailmark-nav{left:4%;right:4%;gap:6px}.trailmark-arrows{flex-basis:37px}.trailmark-thumb{min-width:44px;height:50px}}
 @media(prefers-reduced-motion:reduce){.trailmark-marquee-track{animation:none!important}.trailmark-image-in,.trailmark-copy{animation:none!important}.trailmark-hero,.trailmark-image,.trailmark-image img,.trailmark-nav,.trailmark-cta,.trailmark-thumb{transition-duration:.01ms!important}}
+
+/* User-supplied Supaste header pattern, adapted for every workshop route. */
+body nav.nav{position:fixed;top:0;left:0;right:0;z-index:80;width:100%;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body nav.nav .container{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(180px,1fr) auto auto;align-items:center;gap:26px;width:min(96%,1100px);max-width:1100px;min-height:72px;margin:0 auto;padding:0 22px;overflow:visible;border:0;border-radius:0 0 28px 28px;background:#000;color:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body nav.nav .container::before,body nav.nav .container::after{content:"";position:absolute;top:0;width:28px;height:28px;z-index:-1;pointer-events:none}
+body nav.nav .container::before{left:-28px;background:radial-gradient(circle at 0 100%,transparent 28px,#000 28.5px)}
+body nav.nav .container::after{right:-28px;background:radial-gradient(circle at 100% 100%,transparent 28px,#000 28.5px)}
+body nav.nav .brand{display:flex;align-items:center;justify-self:start;gap:10px;min-width:0;color:#fff}
+body nav.nav .brand img{flex:0 0 42px;width:42px;height:42px;border-radius:11px;object-fit:contain}
+body nav.nav .brand .bt{color:#fff;font-size:22px;font-weight:600;letter-spacing:-.5px}
+body nav.nav .brand .bs{color:#aaa;font-size:8px;letter-spacing:.1em}
+body nav.nav .navlinks{display:none;align-items:center;justify-content:flex-end;gap:clamp(15px,2vw,26px);margin:0;white-space:nowrap}
+body nav.nav .navlinks a{min-height:0;padding:0;color:#aaa;font-size:15px;font-weight:500}
+body nav.nav .navlinks a:hover,body nav.nav .navlinks a[aria-current="page"]{color:#fff}
+body nav.nav .navlinks a::after{display:none}
+body nav.nav .cta{display:flex;align-items:center;justify-self:end;gap:0;margin:0}
+body nav.nav .nav-theme{display:none!important}
+body nav.nav .cta>.nav-appointment{display:none!important}
+body nav.nav .burger{display:block;width:32px;height:32px;padding:0;border:0;border-radius:0;background:transparent;color:#888}
+body nav.nav .burger .top,body nav.nav .burger .mid,body nav.nav .burger .bot{display:block;width:26px;height:2px;margin:6px auto;border-radius:2px;background:#888;transform:none;opacity:1}
+body nav.nav .burger:hover .top,body nav.nav .burger:hover .mid,body nav.nav .burger:hover .bot{background:#fff}
+body nav.nav .burger input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+@media(min-width:1024px){
+ body nav.nav .container{grid-template-columns:minmax(160px,1fr) auto auto;gap:22px}
+ body nav.nav .navlinks{display:flex}
+ body nav.nav .cta>.nav-appointment{display:inline-flex!important;min-height:42px;padding:10px 18px;border:0!important;border-radius:10px!important;background:#fff!important;color:#000!important;font-size:14px;font-weight:600;box-shadow:none!important;animation:none!important}
+ body nav.nav .burger{display:none}
+ body #overlay,body #drawer{display:none!important}
+}
+@media(max-width:1023px){
+ body nav.nav .container{grid-template-columns:minmax(0,1fr) auto;width:min(96%,1100px);min-height:72px;padding:0 22px}
+ body nav.nav .brand .bs{display:none}
+ body #overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.3);backdrop-filter:none}
+ body #drawer{position:fixed;z-index:100;top:0;left:50%;right:auto;display:flex;flex-direction:column;gap:0;width:min(96%,1100px);height:auto;max-height:0;min-height:0;padding:0 22px;overflow:hidden;transform:translate(-50%,0);visibility:hidden;opacity:0;border:0;border-radius:0 0 28px 28px;background:#000;color:#fff;box-shadow:none;transition:max-height .45s cubic-bezier(.77,0,.18,1),opacity .3s,padding .3s,visibility .3s}
+ body #drawer.show{max-height:min(86dvh,900px);min-height:0;padding:0 22px 18px;transform:translate(-50%,0);visibility:visible;opacity:1}
+ body:has(#drawer.show) nav.nav{visibility:hidden}
+ body #drawer .d-top{display:flex;align-items:center;justify-content:space-between;flex:0 0 72px;min-height:72px;padding:0;border:0}
+ body #drawer .d-brand{display:flex;align-items:center;gap:10px}
+ body #drawer .d-brand img{width:42px;height:42px;border-radius:11px;object-fit:contain}
+ body #drawer .d-brand span{color:#fff;font-size:22px;font-weight:600;letter-spacing:-.5px}
+ body #drawer .d-close{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:0;background:transparent;color:#888;font-size:30px}
+ body #drawer .d-close:hover{color:#fff}
+ body #drawer .d-close svg{width:26px;height:26px}
+ body #drawer nav{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;overflow-y:auto;padding:12px 0 8px;scrollbar-width:none}
+ body #drawer nav::-webkit-scrollbar{display:none}
+ body #drawer .d-sec{display:none}
+ body #drawer .dlink{display:block;min-height:0;margin:0;padding:14px 6px;border:0;border-radius:0;background:transparent!important;color:#9a9a9a;box-shadow:none!important}
+ body #drawer .dlink .t{color:inherit;font-size:clamp(25px,4vw,34px);font-weight:500;letter-spacing:-1px;line-height:1.15}
+ body #drawer .dlink:hover,body #drawer .dlink.on{color:#fff;background:transparent!important;border:0;box-shadow:none!important}
+ body #drawer nav a[href^="tel:"],body #drawer nav a[href^="mailto:"],body #drawer nav a[href^="https://wa.me"]{display:none}
+ body #drawer .drawer-theme,body #drawer .d-admin,body #drawer .d-foot{display:none!important}
+ body #drawer .drawer-booking{display:flex;flex:0 0 56px;align-items:center;justify-content:center;width:100%;margin:18px 0 0;padding:0;border:0!important;border-radius:14px!important;background:#fff!important;color:#000!important;font-size:17px;font-weight:600;box-shadow:none!important;animation:none!important}
+}
+@media(max-width:560px){body nav.nav .container{min-height:68px;padding:0 22px}body nav.nav .brand img{flex-basis:42px;width:42px;height:42px}body nav.nav .brand .bt{font-size:22px}body nav.nav .burger{width:32px;height:32px}}
