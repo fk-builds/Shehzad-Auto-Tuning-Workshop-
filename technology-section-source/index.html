@@ -1140,7 +1140,17 @@
         .workshop-menu-panel nav a:hover,.workshop-menu-panel nav a[aria-current="page"] { color:#fff; }
         .workshop-menu-book { display:flex; align-items:center; justify-content:center; flex:0 0 54px; border-radius:999px; background:#fff; color:#080808; font:650 16px var(--font-body); text-decoration:none; }
         @media (max-width:900px) { .workshop-menu-toggle { display:block; } .header .workshop-site-nav,.header .workshop-header-cta { display:none!important; } .header { justify-content:space-between; } }
-        @media (max-width:600px) { .workshop-menu-panel { top:8px; width:calc(100% - 20px); min-height:min(580px,calc(100dvh - 16px)); } }
+        @media (max-width:600px) {
+            .header { top:0; width:85vw; max-width:600px; min-height:68px; padding:0 12px 0 15px; border:0; border-radius:0 0 28px 28px; box-shadow:none; }
+            .header.scrolled { padding:0 12px 0 15px; }
+            .logo { gap:11px; padding:.3rem .2rem; }
+            .logo img { width:42px; height:42px; border-radius:12px; }
+            .logo-copy { font-size:19px; }
+            .logo-copy small { display:none; }
+            .workshop-menu-toggle { width:44px; height:44px; padding:8px; }
+            .workshop-menu-toggle span { width:25px; margin:5px 0; background:#858585; }
+            .workshop-menu-panel { top:8px; width:85vw; max-width:600px; min-height:min(580px,calc(100dvh - 16px)); }
+        }
     </style>
 </head>
 <body>

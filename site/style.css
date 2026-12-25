@@ -1131,6 +1131,22 @@ body nav.nav :is(.brand,.navlinks a,.cta a,.burger):focus-visible{outline-color:
 @media(max-width:560px){body nav.nav{top:8px;margin-top:8px}body nav.nav .container{width:calc(100% - 20px);min-height:58px;padding:0 8px 0 12px;gap:8px}body nav.nav .brand img{width:30px;height:30px}body nav.nav .cta>.nav-appointment{min-height:36px;padding:0 11px;font-size:10px}body nav.nav .burger{width:36px;height:36px;padding:7px}}
 @media(prefers-reduced-motion:reduce){body nav.nav .container::before{animation:none}}
 
+/* Match Supaste's compact app-style mobile header: centered black pill, brand, and three-line menu. */
+@media(max-width:600px){
+  body nav.nav{top:0;margin:0 auto;width:85vw;max-width:600px;}
+  body nav.nav .container{width:100%;max-width:600px;min-height:68px;padding:0 14px 0 16px;gap:10px;border:0;border-radius:0 0 28px 28px;background:#050505;box-shadow:none;}
+  body nav.nav .container::before{display:none}
+  body nav.nav .brand{gap:11px}
+  body nav.nav .brand img{flex:0 0 42px;width:42px;height:42px;border-radius:12px}
+  body nav.nav .brand .bt{font-size:19px;letter-spacing:-.035em;color:#f7f7f7}
+  body nav.nav .brand .bs{display:none}
+  body nav.nav .cta{gap:0}
+  body nav.nav .burger{width:44px;height:44px;padding:10px;border:0;border-radius:8px;background:transparent}
+  body nav.nav .burger .top,body nav.nav .burger .mid,body nav.nav .burger .bot{display:block;width:25px;height:2px;margin:3px auto;border-radius:3px;background:#858585;transform:none;opacity:1}
+  body nav.nav .burger:hover .top,body nav.nav .burger:hover .mid,body nav.nav .burger:hover .bot{background:#fff}
+  body nav.nav .burger input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+}
+
 /* One reusable, compact service banner under the header on every public route. */
 
 /* Liquid-metal treatment for primary actions, matching the supplied control's pill/chrome styling. */
