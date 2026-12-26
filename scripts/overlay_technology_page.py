@@ -1,28 +1,19 @@
+"""Overlay the built Technology React app at /technology/ in the workshop site."""
 from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "technology-section-source"
+SOURCE = ROOT / "technology-section-source" / "dist"
 DIST = ROOT / "dist" / "technology"
 
 
 def main() -> None:
-    source_html = SOURCE / "index.html"
-    output_html = DIST / "index.html"
-    if not source_html.is_file():
-        raise SystemExit(f"Technology section source missing: {source_html}")
+    if not (SOURCE / "index.html").is_file():
+        raise SystemExit(f"Built Technology app missing: {SOURCE / 'index.html'}")
 
     DIST.mkdir(parents=True, exist_ok=True)
-    html = source_html.read_text(encoding="utf-8")
-    html = html.replace("/src/assets/images/", "/technology/assets/images/")
-    output_html.write_text(html, encoding="utf-8")
-
-    source_images = SOURCE / "src" / "assets" / "images"
-    output_images = DIST / "assets" / "images"
-    if not source_images.is_dir():
-        raise SystemExit(f"Technology section image assets missing: {source_images}")
-    shutil.copytree(source_images, output_images, dirs_exist_ok=True)
-    print(f"Technology page assembled at {output_html.relative_to(ROOT)}")
+    shutil.copytree(SOURCE, DIST, dirs_exist_ok=True)
+    print(f"Technology app assembled at {DIST.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

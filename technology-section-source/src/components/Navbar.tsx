@@ -38,13 +38,12 @@ export function Navbar({ onNavigate }: NavbarProps) {
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('hero')}
+        <a
+          href="/"
           className="font-display text-base md:text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm"
         >
           Shehzad Auto Tuning
-        </button>
+        </a>
 
         {/* Zone 2: Clean single-line text nav links */}
         <nav
@@ -65,13 +64,12 @@ export function Navbar({ onNavigate }: NavbarProps) {
 
         {/* Zone 3: Single primary action */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('explorer')}
+          <a
+            href="/book-appointment"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-wide bg-white text-[#08080A] hover:bg-zinc-200 transition-colors duration-150 rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            Explore Machines
-          </button>
+            Book Appointment
+          </a>
 
           <button
             type="button"
@@ -97,13 +95,12 @@ export function Navbar({ onNavigate }: NavbarProps) {
               {link.label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => handleLinkClick('explorer')}
-            className="mt-2 w-full py-3 text-sm font-medium bg-white text-[#08080A] rounded-sm cursor-pointer"
+          <a
+            href="/book-appointment"
+            className="mt-2 w-full py-3 text-sm font-medium bg-white text-[#08080A] rounded-sm cursor-pointer text-center"
           >
-            Explore Machines
-          </button>
+            Book Appointment
+          </a>
         </div>
       )}
     </header>
