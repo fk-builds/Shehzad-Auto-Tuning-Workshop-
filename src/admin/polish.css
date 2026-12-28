@@ -1,0 +1,112 @@
+/* Calm, clearer Admin workspace overrides */
+:root {
+  --adm-bg: #f4f3ef;
+  --adm-bg-alt: #eeece6;
+  --adm-surface: #ffffff;
+  --adm-surface-strong: rgba(255, 255, 255, 0.96);
+  --adm-surface-solid: #ffffff;
+  --adm-ink: #17191d;
+  --adm-ink-soft: #3b4048;
+  --adm-ink-muted: #737983;
+  --adm-line: #e3e2dd;
+  --adm-border-subtle: rgba(23, 25, 29, 0.08);
+  --adm-sidebar: #15181e;
+  --adm-sidebar-soft: rgba(255, 255, 255, 0.06);
+}
+
+[data-admin-mode="dark"] {
+  --adm-bg: #0d1015;
+  --adm-bg-alt: #151922;
+  --adm-surface: #171c24;
+  --adm-surface-strong: rgba(20, 25, 33, 0.97);
+  --adm-surface-solid: #171c24;
+  --adm-ink: #f0f2f5;
+  --adm-ink-soft: #cbd0d9;
+  --adm-ink-muted: #929aa8;
+  --adm-line: #2a303a;
+  --adm-border-subtle: rgba(255, 255, 255, 0.09);
+  --adm-sidebar: #101319;
+}
+
+.adm-scene,
+[data-admin-mode="dark"] .adm-scene {
+  background: var(--adm-bg);
+  background-attachment: initial;
+}
+
+.adm-glass-sidebar {
+  background: #15181e;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.adm-glass-topbar {
+  background: var(--adm-surface-strong);
+  border-bottom: 1px solid var(--adm-line);
+  box-shadow: 0 1px 3px rgba(20, 24, 30, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.adm-card,
+[data-admin-mode="dark"] .adm-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  outline: none;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(22, 26, 32, 0.045);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.adm-card-3d {
+  transform: none;
+  perspective: none;
+  will-change: auto;
+}
+
+.adm-card-3d:hover {
+  transform: translateY(-2px);
+  border-color: rgba(217, 56, 30, 0.32);
+  box-shadow: 0 8px 20px rgba(22, 26, 32, 0.08);
+}
+
+.adm-card-3d:hover .adm-icon-3d,
+button:hover .adm-icon-3d {
+  transform: none;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.18));
+}
+
+.adm-nav-btn:hover {
+  transform: none;
+}
+
+.adm-nav-btn-active {
+  background: var(--adm-accent);
+  box-shadow: 0 3px 10px rgba(217, 56, 30, 0.24);
+}
+
+.adm-input {
+  background: var(--adm-surface-solid);
+  border-color: var(--adm-line);
+  backdrop-filter: none;
+}
+
+.adm-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+@media (max-width: 639px) {
+  .adm-glass-topbar {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-card-3d:hover {
+    transform: none;
+  }
+}

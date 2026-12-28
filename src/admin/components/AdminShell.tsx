@@ -129,7 +129,13 @@ export function AdminShell({
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterQuery, setFilterQuery] = useState('');
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({
+    website: true,
+    business: true,
+    design: true,
+    system: true,
+    owner: true,
+  });
 
   const groups: NavGroup[] = [
     {
@@ -280,6 +286,7 @@ export function AdminShell({
                   onClick={() =>
                     setCollapsedGroups((prev) => ({ ...prev, [group.id]: !prev[group.id] }))
                   }
+                  aria-expanded={!isCollapsed}
                   className="mb-1 flex w-full cursor-pointer items-center justify-between px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-neutral-400 uppercase hover:text-white"
                 >
                   <span>{group.label}</span>
@@ -304,6 +311,7 @@ export function AdminShell({
                               onLogout();
                             } else {
                               onSelectView(item.id);
+                              setCollapsedGroups((prev) => ({ ...prev, [group.id]: false }));
                             }
                             setDrawerOpen(false);
                           }}
