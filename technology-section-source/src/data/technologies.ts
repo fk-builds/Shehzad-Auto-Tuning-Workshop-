@@ -21,9 +21,9 @@ export interface MachineInfo {
 }
 
 export const WORKSHOP_IMAGES = {
-  injector: '/technology/src/assets/images/injector_machine_studio_1797998671592.jpg',
-  scanner: '/technology/src/assets/images/diagnostic_scanner_studio_1797998670873.jpg',
-  bay: '/technology/src/assets/images/workshop_tuning_bay_1797998671030.jpg',
+  injector: '/src/assets/images/injector_machine_studio_1797998671592.jpg',
+  scanner: '/src/assets/images/diagnostic_scanner_studio_1797998670873.jpg',
+  bay: '/src/assets/images/workshop_tuning_bay_1797998671030.jpg',
 } as const;
 
 export const MACHINES: Record<MachineId, MachineInfo> = {
