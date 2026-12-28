@@ -583,12 +583,28 @@ function initHomeBanners(){
   if(motionQuery.addEventListener)motionQuery.addEventListener('change',function(e){reduceMotion=e.matches;start();},{signal:controller.signal});
   show(0);start();
 }
+function initHaloRingButtons(){
+  if(!document.querySelector('link[data-halo-ring-style]')){
+    var style=document.createElement('link');style.rel='stylesheet';style.href='/site/halo-ring-button.css';style.dataset.haloRingStyle='true';document.head.appendChild(style);
+  }
+  var selector='a.btn-red,button.btn-red,.nav-appointment,.drawer-booking,.hero-cta a.btn,.final-cta a.btn,.srv-card-book,.services-depth-actions a:first-child,.btn-primary,.hero-button';
+  function enhance(scope){
+    (scope.matches&&scope.matches(selector)?[scope]:[]).concat(Array.from(scope.querySelectorAll?scope.querySelectorAll(selector):[])).forEach(function(button){
+      if(button.classList.contains('halo-ring-button'))return;
+      button.classList.add('halo-ring-button');
+      button.addEventListener('pointermove',function(event){var rect=button.getBoundingClientRect();button.style.setProperty('--halo-pointer-x',((event.clientX-rect.left)/Math.max(rect.width,1)*100)+'%');button.style.setProperty('--halo-pointer-y',((event.clientY-rect.top)/Math.max(rect.height,1)*100)+'%');},{passive:true});
+    });
+  }
+  enhance(document);
+  if(window.MutationObserver){var observer=new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(function(node){if(node.nodeType===1)enhance(node);});});});observer.observe(document.body,{childList:true,subtree:true});}
+}
 document.addEventListener('DOMContentLoaded', function(){
   initHomeBanners();
   initPremiumPointer();
   loadContent();
   applyContent();
   initUiverseReceipts();
+  initHaloRingButtons();
   renderHomeBanners();
   window.SA_READY = (async function(){
     initSupabaseClient();
