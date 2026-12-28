@@ -1,66 +1,221 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import type { LucideIcon } from "lucide-react";
-import { Activity, Cpu, Gauge, ShieldCheck, Wrench } from "lucide-react";
+import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const orbitStyles = `
-@keyframes workshop-spotlight-orbit {
-  0% { transform: rotate(var(--angle, 0deg)) translateY(var(--radius, 120px)) rotate(calc(var(--angle, 0deg) * -1)); }
-  100% { transform: rotate(calc(var(--angle, 0deg) + 360deg)) translateY(var(--radius, 120px)) rotate(calc(var(--angle, 0deg) * -1 - 360deg)); }
-}
-.workshop-orbit { --orbit-accent:#e51d2a; position:relative; display:flex; width:100%; min-height:340px; align-items:center; justify-content:center; overflow:hidden; color:#f5f5f5; }
-.workshop-orbit__ring { position:absolute; width:240px; height:240px; border:1px solid rgba(255,255,255,.16); border-radius:50%; }
-.workshop-orbit__center { position:relative; z-index:2; display:flex; width:150px; flex-direction:column; align-items:center; gap:8px; text-align:center; }
-.workshop-orbit__feature { position:absolute; display:flex; width:176px; flex-direction:column; align-items:center; gap:8px; transition:opacity .55s ease,transform .55s ease; }
-.workshop-orbit__badge { display:flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:50%; background:var(--orbit-accent); color:#fff; }
-.workshop-orbit__feature-title { margin:0; color:inherit; font-size:14px; font-weight:700; }
-.workshop-orbit__feature-copy { margin:0; color:rgba(255,255,255,.68); font-size:11px; line-height:1.45; }
-.workshop-orbit__node { position:absolute; top:calc(50% - 20px); left:calc(50% - 20px); width:40px; height:40px; }
-.workshop-orbit__node-icon { display:flex; width:40px; height:40px; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.22); border-radius:50%; background:#161719; color:#a8a8a8; transition:all .3s ease; }
-.workshop-orbit__node-icon.is-active { transform:scale(1.12); border-color:var(--orbit-accent); color:#ff5862; box-shadow:0 0 0 4px rgba(229,29,42,.15); }
-.workshop-orbit__invisible { visibility:hidden; }
-@media(max-width:600px) { .workshop-orbit { min-height:300px; } .workshop-orbit__ring { width:208px; height:208px; } .workshop-orbit__center { width:138px; } .workshop-orbit__feature { width:156px; } }
-@media(prefers-reduced-motion:reduce) { .workshop-orbit__feature,.workshop-orbit__node-icon { transition:none; } .workshop-orbit__node { animation:none!important; } }
-`;
+const spotlightOrbitKeyframes = `@keyframes spotlight-orbit {
+  0% {
+    transform: rotate(var(--angle, 0deg)) translateY(var(--radius, 185px))
+      rotate(calc(var(--angle, 0deg) * -1));
+  }
+  100% {
+    transform: rotate(calc(var(--angle, 0deg) + 360deg))
+      translateY(var(--radius, 185px))
+      rotate(calc(var(--angle, 0deg) * -1 - 360deg));
+  }
+}`;
 
-type Feature = { IconComponent: LucideIcon; title: string; description: string };
-const FEATURES: Feature[] = [
-  { IconComponent: Cpu, title: "Computer diagnostics", description: "Scan-based checks to help investigate reported vehicle concerns." },
-  { IconComponent: Gauge, title: "EFI services", description: "Electronic fuel-injection checks and service options." },
-  { IconComponent: Activity, title: "Engine performance", description: "Tuning and troubleshooting, based on the vehicle's needs." },
-  { IconComponent: Wrench, title: "Workshop repairs", description: "Discuss findings and available repair steps with the team." },
-  { IconComponent: ShieldCheck, title: "Clear next steps", description: "Ask the workshop to explain checks and quote before work begins." },
+export type TestimonialItem = {
+  id?: string;
+  name: string;
+  quote: string;
+  source?: string;
+  rating?: number;
+  avatar?: string;
+};
+
+const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
+  {
+    name: "Ahmad Khan",
+    quote:
+      "Excellent service! They diagnosed my car's issue accurately and provided the right solution. Highly recommended.",
+    source: "Workshop customer",
+    rating: 5,
+    avatar: "/site/assets/reviews/webp/avatar-ahmad.webp",
+  },
+  {
+    name: "Usman Ali",
+    quote:
+      "Very professional and friendly staff. Great computerized car diagnostics service. Will definitely visit again.",
+    source: "Workshop customer",
+    rating: 5,
+    avatar: "/site/assets/reviews/webp/avatar-usman.webp",
+  },
+  {
+    name: "Bilal Ahmad",
+    quote:
+      "Great experience! My car is running much better after injector cleaning. Good service and reasonable prices.",
+    source: "Workshop customer",
+    rating: 5,
+    avatar: "/site/assets/reviews/webp/avatar-bilal.webp",
+  },
+  {
+    name: "Hamza Shah",
+    quote:
+      "Highly satisfied with their work. They explain problems clearly and provide professional service.",
+    source: "Workshop customer",
+    rating: 5,
+    avatar: "/site/assets/reviews/webp/avatar-hamza.webp",
+  },
+  {
+    name: "Faisal Khan",
+    quote:
+      "One of the best places for computerized car diagnostics in Peshawar. Professional service and good customer care.",
+    source: "Workshop customer",
+    rating: 5,
+    avatar: "/site/assets/reviews/webp/avatar-faisal.webp",
+  },
+  {
+    name: "Zeeshan Ahmad",
+    quote:
+      "Excellent workshop! Got my throttle body and spark plugs cleaned. Very happy with the service.",
+    source: "Workshop customer",
+    rating: 5,
+    avatar: "/site/assets/reviews/webp/avatar-zeeshan.webp",
+  },
 ];
-const RADIUS = 120;
-const DURATION = 26;
-const CYCLE_MS = 2600;
 
-export default function OrbitingCirclesSpotlight({ className }: { className?: string }) {
+const RADIUS = 185;
+const DURATION = 28;
+const CYCLE_MS = 3800;
+
+export default function OrbitingCirclesSpotlightDemo({
+  testimonials = DEFAULT_TESTIMONIALS,
+}: {
+  testimonials?: TestimonialItem[];
+}) {
+  const items = testimonials.length ? testimonials : DEFAULT_TESTIMONIALS;
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setActive(prev => (prev + 1) % FEATURES.length), CYCLE_MS);
-    return () => window.clearInterval(timer);
-  }, []);
-  const activeFeature = FEATURES[active];
-  return <div className={cn("workshop-orbit", className)} aria-label="Workshop services and customer care">
-    <style>{orbitStyles}</style>
-    <div className="workshop-orbit__ring" aria-hidden="true" />
-    <div className="workshop-orbit__center" aria-live="polite">
-      {FEATURES.map((feature, index) => <div key={feature.title} className="workshop-orbit__feature" style={{ opacity: index === active ? 1 : 0, transform: `scale(${index === active ? 1 : .95})`, pointerEvents: index === active ? "auto" : "none" }}>
-        <span className="workshop-orbit__badge"><feature.IconComponent size={20} aria-hidden="true" /></span>
-        <p className="workshop-orbit__feature-title">{feature.title}</p>
-        <p className="workshop-orbit__feature-copy">{feature.description}</p>
-      </div>)}
-      <div className="workshop-orbit__invisible" aria-hidden="true"><activeFeature.IconComponent size={20}/><p>{activeFeature.title}</p><p>{activeFeature.description}</p></div>
+    if (paused || items.length <= 1) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % items.length);
+    }, CYCLE_MS);
+    return () => clearInterval(timer);
+  }, [paused, items.length]);
+
+  const activeItem = items[active % items.length];
+
+  return (
+    <div
+      className="relative flex min-h-[460px] w-full items-center justify-center overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <style>{spotlightOrbitKeyframes}</style>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="pointer-events-none absolute inset-0 size-full"
+        aria-hidden="true"
+      >
+        <circle
+          className="stroke-black/10 stroke-1 dark:stroke-white/10"
+          cx="50%"
+          cy="50%"
+          r={RADIUS}
+          fill="none"
+        />
+      </svg>
+
+      {/* Center spotlight testimonial */}
+      <div className="relative z-10 flex w-64 max-w-[78vw] flex-col items-center gap-2 text-center">
+        {items.map((item, index) => (
+          <div
+            key={`${item.name}-${index}`}
+            className={cn(
+              "absolute inset-0 flex flex-col items-center justify-center gap-2 transition-all duration-700 ease-in-out",
+              index === active
+                ? "scale-100 opacity-100 delay-150"
+                : "pointer-events-none scale-95 opacity-0",
+            )}
+          >
+            <span className="flex size-14 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-primary/10 shadow-lg ring-4 ring-primary/15">
+              {item.avatar ? (
+                <img
+                  src={item.avatar}
+                  alt={item.name}
+                  className="size-full object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <span className="text-sm font-bold text-primary">
+                  {item.name.slice(0, 2).toUpperCase()}
+                </span>
+              )}
+            </span>
+            <div className="flex items-center gap-0.5 text-amber-500" aria-label={`${item.rating ?? 5} out of 5 stars`}>
+              {Array.from({ length: Math.min(5, Math.max(1, item.rating ?? 5)) }).map((_, i) => (
+                <Star key={i} className="size-3.5 fill-current" />
+              ))}
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              &ldquo;{item.quote}&rdquo;
+            </p>
+            <p className="text-sm font-semibold text-foreground">{item.name}</p>
+            <p className="text-[11px] text-muted-foreground">
+              {item.source || "Workshop customer"}
+            </p>
+          </div>
+        ))}
+
+        {/* Invisible spacer keeps center height stable */}
+        <div className="invisible flex flex-col items-center gap-2" aria-hidden="true">
+          <span className="size-14 rounded-full" />
+          <span className="h-3.5 w-20" />
+          <p className="text-xs leading-relaxed">&ldquo;{activeItem.quote}&rdquo;</p>
+          <p className="text-sm font-semibold">{activeItem.name}</p>
+          <p className="text-[11px]">{activeItem.source || "Workshop customer"}</p>
+        </div>
+      </div>
+
+      {/* Orbiting customer avatars */}
+      {items.map((item, index) => {
+        const angle = (360 / items.length) * index;
+        const isActive = index === active;
+        return (
+          <div
+            key={`${item.name}-orbit-${index}`}
+            style={
+              {
+                "--angle": `${angle}deg`,
+                "--radius": `${RADIUS}px`,
+                position: "absolute",
+                animation: `spotlight-orbit ${DURATION}s linear 0s infinite normal`,
+                animationPlayState: paused ? "paused" : "running",
+              } as CSSProperties
+            }
+          >
+            <button
+              type="button"
+              onClick={() => setActive(index)}
+              aria-label={`View testimonial from ${item.name}`}
+              className={cn(
+                "flex size-12 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 bg-background transition-all duration-500",
+                isActive
+                  ? "scale-115 border-primary ring-4 ring-primary/20 shadow-lg"
+                  : "border-border opacity-85 hover:scale-105 hover:opacity-100",
+              )}
+            >
+              {item.avatar ? (
+                <img
+                  src={item.avatar}
+                  alt={item.name}
+                  className="size-full object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <span className="text-xs font-bold text-foreground">
+                  {item.name.slice(0, 2).toUpperCase()}
+                </span>
+              )}
+            </button>
+          </div>
+        );
+      })}
     </div>
-    {FEATURES.map((feature,index) => {
-      const angle = 360 / FEATURES.length * index;
-      return <div key={feature.title} className="workshop-orbit__node" aria-hidden="true" style={{ "--angle":`${angle}deg`, "--radius":`${RADIUS}px`, animation:`workshop-spotlight-orbit ${DURATION}s linear infinite` } as CSSProperties}>
-        <div className={cn("workshop-orbit__node-icon", index === active && "is-active")}><feature.IconComponent size={19}/></div>
-      </div>;
-    })}
-  </div>;
+  );
 }
