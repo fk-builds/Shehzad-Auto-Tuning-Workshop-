@@ -17,6 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">
 <link rel="stylesheet" href="/site/showroom-theme.css?v=6">
+<link rel="stylesheet" href="/site/drag-gallery.css">
+<style>.gallery-details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 50px}.gallery-details-grid article{padding:22px;border:1px solid rgba(20,20,20,.12);border-radius:16px;background:rgba(255,255,255,.56)}.gallery-details-grid article>span{color:#a51f27;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em}.gallery-details-grid h3{margin:13px 0 8px;font:700 1.2rem 'Bricolage Grotesque',sans-serif}.gallery-details-grid p{margin:0;color:#6b6b6b;line-height:1.7}@media(max-width:700px){.gallery-details-grid{grid-template-columns:1fr;gap:10px}}</style>
   <link rel="stylesheet" href="/site/notch-shell.css?v=8">
     <script src="/site/site-cms-bridge.js?v=2"></script>
     <link rel="manifest" href="/manifest.webmanifest">
@@ -41,7 +43,7 @@
   <h1><span>Workshop</span> <span class="red" data-bind="h_gallery_red"></span></h1>
   <p class="lead">Images currently managed in the workshop media library. No individual customer-job claims are made.</p>
 </div></div>
-<main class="inner-experience-page container"><section class="section-heading"><div><span class="section-number">MEDIA LIBRARY</span><h2>Workshop <em>gallery.</em></h2></div></section><p class="disclaimer-note">Images are presented as workshop media, not verified customer case studies. Select an image to enlarge it.</p><div class="experience-gallery" data-grid="gallery"></div></main>
+<main class="inner-experience-page container"><section class="section-heading"><div><span class="section-number">MEDIA LIBRARY · DRAG TO EXPLORE</span><h2>Inside our <em>workshop.</em></h2></div></section><p class="disclaimer-note">Drag the image carousel or use the arrows to explore our diagnostic bay, specialist equipment and vehicles. Select a photo to enlarge it. Images are workshop media, not verified customer case studies.</p><div class="drag-gallery" data-drag-gallery></div><section class="gallery-details-grid" aria-label="Gallery details"><article><span>01 / DIAGNOSTICS</span><h3>Careful checks</h3><p>Diagnostic tools help us investigate vehicle issues before recommending repair or tuning work.</p></article><article><span>02 / EQUIPMENT</span><h3>Specialist workshop tools</h3><p>Explore the service bay and equipment supporting inspection, cleaning and tuning jobs.</p></article><article><span>03 / VEHICLES</span><h3>Workshop media</h3><p>Browse illustrative vehicle imagery from the current workshop media library.</p></article></section></main>
 <footer><div class="container">
   <div class="foot-grid">
     <div class="f-brand">
@@ -83,6 +85,7 @@
 </aside>
 <script src="/site/vendor/supabase.umd.js"></script>
 <script src="/site/common.js"></script>
+<script src="/site/drag-gallery.js" defer></script>
 <script type="module" src="/site/experience.js"></script>
   <script src="/site/notch-shell.js?v=8" defer></script>
 </body>

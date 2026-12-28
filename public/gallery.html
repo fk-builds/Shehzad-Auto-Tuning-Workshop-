@@ -17,6 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site/uiverse-menu-checkbox.css">
 <link rel="stylesheet" href="/site/showroom-theme.css?v=6">
+<link rel="stylesheet" href="/site/drag-gallery.css">
+<style>
+.gallery-feature{overflow:hidden}.gallery-intro{max-width:760px;margin:0 auto 10px;text-align:center}.gallery-kicker{color:#a51f27;font:700 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em}.gallery-intro h2{margin:12px 0;font:700 clamp(2rem,5vw,4rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em}.gallery-intro p{max-width:64ch;margin:0 auto;color:#696969;font-size:clamp(.92rem,1.3vw,1.05rem);line-height:1.8}.gallery-details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0}.gallery-details-grid article{padding:24px;border:1px solid rgba(20,20,20,.12);border-radius:16px;background:rgba(255,255,255,.56)}.gallery-details-grid article>span{color:#a51f27;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em}.gallery-details-grid h3{margin:14px 0 8px;font:700 1.22rem 'Bricolage Grotesque',sans-serif}.gallery-details-grid p{margin:0;color:#6b6b6b;font-size:.9rem;line-height:1.7}@media(max-width:700px){.gallery-details-grid{grid-template-columns:1fr;gap:10px}.gallery-details-grid article{padding:20px}}
+</style>
   <link rel="stylesheet" href="/site/notch-shell.css?v=8">
     <script src="/site/site-cms-bridge.js?v=2"></script>
     <link rel="manifest" href="/manifest.webmanifest">
@@ -41,8 +45,18 @@
   <h1><span data-bind="h_gallery">Workshop</span> <span class="red" data-bind="h_gallery_red"></span></h1>
   <p class="lead">Inside our workshop — bays, bench, machinery and the cars that come through the door.</p>
 </div></div>
-<section class="sec" style="padding-top:0"><div class="container">
-  <div class="gallery" data-grid="gallery"></div>
+<section class="sec gallery-feature" style="padding-top:0"><div class="container">
+  <div class="gallery-intro">
+    <span class="gallery-kicker">WORKSHOP · FIELD NOTES</span>
+    <h2>Inside the <span class="red">workshop.</span></h2>
+    <p>Explore the diagnostic bay, specialist equipment and vehicles that visit our workshop. Drag the photo carousel, use the arrows, or select a frame to view it larger. Each image reflects the current workshop media library.</p>
+  </div>
+  <div class="drag-gallery" data-drag-gallery></div>
+  <div class="gallery-details-grid" aria-label="What you will see in the gallery">
+    <article><span>01 / DIAGNOSTICS</span><h3>Find the fault, not the guess.</h3><p>Diagnostic equipment supports careful checks before repair or tuning work begins.</p></article>
+    <article><span>02 / WORKSHOP</span><h3>Tools for precise work.</h3><p>See the service bay and specialist tools used for inspection and workshop jobs.</p></article>
+    <article><span>03 / VEHICLES</span><h3>Every visit is different.</h3><p>Browse vehicle imagery from the workshop. Photos are illustrative and are not customer testimonials.</p></article>
+  </div>
 </div></section>
 <footer><div class="container">
   <div class="foot-grid">
@@ -85,6 +99,7 @@
 </aside>
 <script src="/site/vendor/supabase.umd.js"></script>
 <script src="/site/common.js"></script>
+<script src="/site/drag-gallery.js" defer></script>
 <script type="module" src="/site/experience.js"></script>
   <script src="/site/notch-shell.js?v=8" defer></script>
 </body>
