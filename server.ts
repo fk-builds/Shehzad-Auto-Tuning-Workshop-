@@ -63,9 +63,21 @@ app.use(express.json({ limit: '6mb' }));
 // pathname to the function. Restore the prefix so this shared Express app's
 // /api/* routes match in both Vercel and the local Node server.
 app.use((req, _res, next) => {
-  const requestPath = req.url || '/';
-  if (process.env.VERCEL && !/^\/api(?:\/|$)/.test(requestPath)) {
-    req.url = `/api${requestPath.startsWith('/') ? '' : '/'}${requestPath}`;
+  const requestUrl = req.url || '/';
+  const pathname = requestUrl.split('?')[0];
+  if (process.env.VERCEL && !/^\/api(?:\/|$)/.test(pathname)) {
+    const suffix = requestUrl.startsWith('/') ? requestUrl : `/${requestUrl}`;
+    if (/^\/admin(?:\/|$)/.test(pathname)) {
+      req.url = `/api${suffix}`;
+    } else if (/^\/analytics\/event(?:\/|$)/.test(pathname)) {
+      req.url = `/api${suffix}`;
+    } else if (/^\/(?:auth|bootstrap|analytics|config|media|bookings|messages|notifications|sessions|password|backup|restore|reset|logs|rls-sql)(?:\/|$)/.test(pathname)) {
+      // Some Vercel function adapters strip both `/api` and `/admin` for
+      // nested catch-all handlers; restore the mounted admin-router prefix.
+      req.url = `/api/admin${suffix}`;
+    } else {
+      req.url = `/api${suffix}`;
+    }
   }
   next();
 });
