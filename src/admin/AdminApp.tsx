@@ -107,8 +107,8 @@ export function AdminApp() {
         if (me.authenticated && me.session) {
           setSession(me.session);
         } else {
-          // Temporary owner-requested demo mode: open the panel directly without a login screen.
-          const demo = await adminApi.demoLogin('@admin', 'Admin123');
+          // Temporary owner-requested passwordless demo mode: open the panel directly.
+          const demo = await adminApi.demoLogin();
           if (active) setSession(demo.session);
         }
       } catch (err) {
@@ -173,7 +173,7 @@ export function AdminApp() {
       // The panel intentionally remains open in temporary demo mode.
     }
     try {
-      const demo = await adminApi.demoLogin('@admin', 'Admin123');
+      const demo = await adminApi.demoLogin();
       setSession(demo.session);
       notify('info', 'Demo mode is open without sign-in.');
     } catch (err) {

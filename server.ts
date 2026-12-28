@@ -34,8 +34,7 @@ const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 
 const OWNER_EMAIL = String(process.env.OWNER_EMAIL || 'h8426479@gmail.com').trim().toLowerCase();
-const DEMO_ADMIN_USER = String(process.env.DEMO_ADMIN_USER || '@admin').trim().toLowerCase();
-const DEMO_ADMIN_PASSWORD = String(process.env.DEMO_ADMIN_PASSWORD || 'Admin123');
+const DEMO_ADMIN_USER = '@admin';
 const SUPABASE_URL = String(process.env.SUPABASE_URL || 'https://ofbqnflccqqaskryytct.supabase.co').trim().replace(/\/+$/, '');
 const SUPABASE_ANON_KEY = String(process.env.SUPABASE_ANON_KEY || 'sb_publishable_sYdTIMI4X7j9alI6PDxWOg_rSl_chMA').trim();
 const SESSION_COOKIE = 'satw_owner_sid';
@@ -44,16 +43,6 @@ const ACCESS_DENIED_MESSAGE = 'Access Denied. This administration panel is restr
 function isAuthorizedAdminEmail(email: string): boolean {
   const e = String(email || '').trim().toLowerCase();
   return e === OWNER_EMAIL || e === DEMO_ADMIN_USER;
-}
-
-function timingSafeEqualsStr(a: string, b: string): boolean {
-  const bufA = Buffer.from(a, 'utf8');
-  const bufB = Buffer.from(b, 'utf8');
-  if (bufA.length !== bufB.length) {
-    crypto.timingSafeEqual(bufA, bufA);
-    return false;
-  }
-  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 // Ensure session secret helper is initialized once at boot
@@ -818,33 +807,11 @@ app.post('/api/admin/auth/demo', verifyCsrf, (req, res) => {
     res.status(429).json({ error: 'Too many sign-in attempts. Please wait a few minutes.' });
     return;
   }
-  const body = (req.body || {}) as { username?: string; password?: string };
-  const username = String(body.username || '').trim().toLowerCase();
-  const password = String(body.password || '');
+  // Owner-requested temporary passwordless demo mode. Anyone can obtain an admin
+  // session while this is enabled; retain rate limiting and short-lived sessions.
   const store = loadStore();
   const userAgent = String(req.headers['user-agent'] || '').slice(0, 180);
   const now = new Date().toISOString();
-
-  const userOk = timingSafeEqualsStr(username, DEMO_ADMIN_USER);
-  const passOk = timingSafeEqualsStr(password, DEMO_ADMIN_PASSWORD);
-
-  if (!userOk || !passOk) {
-    if (store.config.securitySettings.logFailedLogins) {
-      store.logins.unshift({
-        id: `log-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
-        email: username || 'unknown',
-        success: false,
-        reason: 'Invalid demo admin credentials',
-        ip,
-        userAgent,
-        createdAt: now,
-      });
-      if (store.logins.length > 200) store.logins.length = 200;
-      saveStore(store);
-    }
-    res.status(401).json({ error: 'Invalid username or password. Use @admin and Admin123.' });
-    return;
-  }
 
   pruneExpiredSessions(store);
   const timeoutHours = Math.max(1, Math.min(72, Number(store.config.securitySettings.sessionTimeoutHours) || 12));
@@ -867,7 +834,7 @@ app.post('/api/admin/auth/demo', verifyCsrf, (req, res) => {
     id: `log-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
     email: DEMO_ADMIN_USER,
     success: true,
-    reason: 'Demo admin session verified',
+    reason: 'Temporary passwordless demo session issued',
     ip,
     userAgent,
     createdAt: now,

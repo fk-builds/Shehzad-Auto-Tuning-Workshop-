@@ -132,10 +132,9 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify({ accessToken }),
     }),
-  demoLogin: (username: string, password: string) =>
+  demoLogin: () =>
     request<{ ok: boolean; session: AuthSessionSummary; ownerProfile: SiteCmsConfig['ownerProfile'] }>('/api/admin/auth/demo', {
       method: 'POST',
-      body: JSON.stringify({ username, password }),
     }),
   logout: () => request<{ ok: boolean }>('/api/admin/auth/logout', { method: 'POST' }),
   bootstrap: () => request<BootstrapResponse>('/api/admin/bootstrap'),
