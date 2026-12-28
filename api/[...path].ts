@@ -1,4 +1,4 @@
 import app from '../server.ts';
 
-// Vercel's Node function forwards /api/* requests through the existing Express API.
+// Catch-all fallback for public API routes and platform path variations.
 export default app;
