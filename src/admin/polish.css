@@ -2,13 +2,13 @@
 :root {
   --adm-bg: #f4f3ef;
   --adm-bg-alt: #eeece6;
-  --adm-surface: rgba(255, 255, 255, 0.72);
-  --adm-surface-strong: rgba(255, 255, 255, 0.82);
-  --adm-surface-solid: rgba(255, 255, 255, 0.86);
+  --adm-surface: rgba(255, 255, 255, 0.58);
+  --adm-surface-strong: rgba(255, 255, 255, 0.70);
+  --adm-surface-solid: rgba(255, 255, 255, 0.76);
   --adm-ink: #17191d;
   --adm-ink-soft: #3b4048;
   --adm-ink-muted: #737983;
-  --adm-line: rgba(255, 255, 255, 0.76);
+  --adm-line: rgba(255, 255, 255, 0.72);
   --adm-border-subtle: rgba(23, 25, 29, 0.08);
   --adm-sidebar: #15181e;
   --adm-sidebar-soft: rgba(255, 255, 255, 0.06);
@@ -17,9 +17,9 @@
 [data-admin-mode="dark"] {
   --adm-bg: #0d1015;
   --adm-bg-alt: #151922;
-  --adm-surface: rgba(23, 28, 36, 0.74);
-  --adm-surface-strong: rgba(17, 21, 28, 0.84);
-  --adm-surface-solid: rgba(23, 28, 36, 0.86);
+  --adm-surface: rgba(23, 28, 36, 0.58);
+  --adm-surface-strong: rgba(17, 21, 28, 0.70);
+  --adm-surface-solid: rgba(23, 28, 36, 0.76);
   --adm-ink: #f0f2f5;
   --adm-ink-soft: #cbd0d9;
   --adm-ink-muted: #929aa8;
@@ -30,34 +30,36 @@
 
 .adm-scene {
   background:
-    radial-gradient(700px circle at 8% 6%, rgba(217, 56, 30, 0.10), transparent 60%),
-    radial-gradient(760px circle at 94% 10%, rgba(59, 130, 246, 0.08), transparent 64%),
-    linear-gradient(145deg, var(--adm-bg) 0%, var(--adm-bg-alt) 100%);
+    radial-gradient(620px circle at 8% 8%, rgba(255, 92, 57, 0.20), transparent 58%),
+    radial-gradient(780px circle at 91% 10%, rgba(74, 126, 230, 0.18), transparent 62%),
+    radial-gradient(660px circle at 52% 96%, rgba(226, 171, 96, 0.13), transparent 62%),
+    linear-gradient(145deg, #f0efeb 0%, #e5e7e9 48%, #efebe4 100%);
   background-attachment: fixed;
 }
 
 [data-admin-mode="dark"] .adm-scene {
   background:
-    radial-gradient(700px circle at 8% 6%, rgba(255, 90, 54, 0.12), transparent 60%),
-    radial-gradient(760px circle at 94% 10%, rgba(59, 130, 246, 0.10), transparent 64%),
-    linear-gradient(145deg, var(--adm-bg) 0%, var(--adm-bg-alt) 100%);
+    radial-gradient(620px circle at 8% 8%, rgba(255, 90, 54, 0.20), transparent 58%),
+    radial-gradient(780px circle at 91% 10%, rgba(59, 130, 246, 0.17), transparent 62%),
+    radial-gradient(660px circle at 52% 96%, rgba(148, 92, 255, 0.10), transparent 62%),
+    linear-gradient(145deg, #0b0e13 0%, #141923 52%, #11141b 100%);
   background-attachment: fixed;
 }
 
 .adm-glass-sidebar {
-  background: linear-gradient(180deg, rgba(24, 28, 37, 0.88), rgba(11, 13, 18, 0.92));
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 12px 0 34px -22px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  background: linear-gradient(180deg, rgba(24, 28, 37, 0.78), rgba(11, 13, 18, 0.84));
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 12px 0 40px -18px rgba(0, 0, 0, 0.52), inset -1px 0 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
 }
 
 .adm-glass-topbar {
   background: var(--adm-surface-strong);
   border-bottom: 1px solid var(--adm-line);
-  box-shadow: 0 8px 24px -18px rgba(20, 24, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(20px) saturate(155%);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  box-shadow: 0 14px 34px -20px rgba(20, 24, 30, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
 }
 
 .adm-card,
@@ -66,9 +68,12 @@
   border: 1px solid var(--adm-line);
   outline: 1px solid var(--adm-border-subtle);
   border-radius: 16px;
-  box-shadow: 0 12px 28px -20px rgba(22, 26, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.40);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 20px 44px -28px rgba(22, 26, 32, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
 }
 
 .adm-card-3d {
@@ -80,7 +85,7 @@
 .adm-card-3d:hover {
   transform: translateY(-2px);
   border-color: rgba(217, 56, 30, 0.32);
-  box-shadow: 0 8px 20px rgba(22, 26, 32, 0.08);
+  box-shadow: 0 20px 40px -24px rgba(22, 26, 32, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .adm-card-3d:hover .adm-icon-3d,
