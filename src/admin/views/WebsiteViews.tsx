@@ -141,10 +141,45 @@ export function GeneralSettingsView({ config, saving, onSaveFull }: ConfigViewPr
   );
 }
 
-export function HomepageManagementView({ config, saving, onSaveFull }: ConfigViewProps) {
+export function HomepageManagementView({ config, saving, onSaveFull, onNotify }: ConfigViewProps) {
   const [slides, setSlides] = useState(config.heroSlides);
   const [specialists, setSpecialists] = useState(config.specialists);
   const [gallery, setGallery] = useState(config.gallery);
+  const galleryFileRef = useRef<HTMLInputElement>(null);
+  const [uploadingGalleryPhoto, setUploadingGalleryPhoto] = useState(false);
+
+  async function addGalleryPhotoFromDevice(file?: File) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) {
+      onNotify('error', 'Choose a PNG, JPG, WEBP, or GIF image.');
+      return;
+    }
+    if (file.size > 3.5 * 1024 * 1024) {
+      onNotify('error', 'Image must be 3.5 MB or smaller.');
+      return;
+    }
+    setUploadingGalleryPhoto(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Could not read the selected image.'));
+        reader.readAsDataURL(file);
+      });
+      const { asset } = await adminApi.uploadMedia(file.name, dataUrl, 'image');
+      const title = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Workshop photo';
+      setGallery((current) => [
+        ...current,
+        { id: `gal-${Date.now()}`, title, caption: '', src: asset.url, href: '/work/', category: 'Workshop', published: true },
+      ]);
+      onNotify('success', 'Image added to the gallery draft. Press Save Changes to publish it.');
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Could not upload this image.');
+    } finally {
+      setUploadingGalleryPhoto(false);
+      if (galleryFileRef.current) galleryFileRef.current.value = '';
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -276,20 +311,33 @@ export function HomepageManagementView({ config, saving, onSaveFull }: ConfigVie
         title="Landing Gallery Photos"
         subtitle="Manage workshop photography shown on Home & Gallery"
         action={
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() =>
-              setGallery([
-                ...gallery,
-                { id: `gal-${Date.now()}`, title: 'New Photo', caption: '', src: '/imgs/hero.jpg', href: '/work/', category: 'Workshop', published: true },
-              ])
-            }
-          >
-            <Plus className="h-3.5 w-3.5" /> Add Photo
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={galleryFileRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              className="hidden"
+              onChange={(e) => void addGalleryPhotoFromDevice(e.target.files?.[0])}
+            />
+            <Button size="sm" variant="primary" loading={uploadingGalleryPhoto} onClick={() => galleryFileRef.current?.click()}>
+              <Upload className="h-3.5 w-3.5" /> Add from device
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() =>
+                setGallery([
+                  ...gallery,
+                  { id: `gal-${Date.now()}`, title: 'New Photo', caption: '', src: '', href: '/work/', category: 'Workshop', published: true },
+                ])
+              }
+            >
+              <Plus className="h-3.5 w-3.5" /> Add URL
+            </Button>
+          </div>
         }
       >
+        <p className="mb-4 text-xs text-[var(--adm-ink-muted)]">Upload directly from your phone or computer (PNG, JPG, WEBP, GIF · up to 3.5 MB). Remove only removes the photo from this gallery; the original stays in Media Library.</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {gallery.map((g, idx) => (
             <div key={g.id} className="space-y-2.5 rounded-xl border border-[var(--adm-line)] bg-[var(--adm-surface-solid)] p-3">
@@ -315,7 +363,7 @@ export function HomepageManagementView({ config, saving, onSaveFull }: ConfigVie
                   />
                   Published
                 </label>
-                <Button variant="danger" size="sm" onClick={() => setGallery(gallery.filter((_, i) => i !== idx))}>
+                <Button variant="danger" size="sm" aria-label="Remove photo from gallery" title="Remove from gallery" onClick={() => setGallery(gallery.filter((_, i) => i !== idx))}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </div>
