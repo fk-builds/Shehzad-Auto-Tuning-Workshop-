@@ -50,7 +50,7 @@ export interface AdminStoreData {
   sessions: StoredSession[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/satw-admin-data' : path.resolve(process.cwd(), '.data'));
 const STORE_PATH = path.join(DATA_DIR, 'admin-store.json');
 export const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 

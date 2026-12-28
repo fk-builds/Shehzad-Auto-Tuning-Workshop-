@@ -18,6 +18,8 @@ export function LoginScreen({
   const [checkingOAuth, setCheckingOAuth] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showAdvancedAuth, setShowAdvancedAuth] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
+  const [demoName, setDemoName] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -58,12 +60,20 @@ export function LoginScreen({
   async function handleDemoLogin(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (authMode === 'signup' && !demoName.trim()) {
+      setError('Enter a display name to create your temporary demo profile.');
+      return;
+    }
     setLoading(true);
     try {
-      const res = await adminApi.demoLogin(demoUser.trim(), demoPass);
+      if (authMode === 'signup') {
+        // Demo-only profile stored in this browser; no Supabase user/account is created.
+        window.localStorage.setItem('satw-admin-demo-profile', JSON.stringify({ name: demoName.trim(), email: email.trim(), createdAt: new Date().toISOString() }));
+      }
+      const res = await adminApi.demoLogin(authMode === 'signup' ? '@admin' : demoUser.trim(), authMode === 'signup' ? 'Admin123' : demoPass);
       onAuthenticated(res.session, res.ownerProfile);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not sign in with demo credentials.');
+      setError(err instanceof Error ? err.message : authMode === 'signup' ? 'Could not start the demo profile.' : 'Could not sign in with demo credentials.');
     } finally {
       setLoading(false);
     }
@@ -149,10 +159,14 @@ export function LoginScreen({
           </div>
         </div>
 
-        <h1 className="adm-display text-2xl font-bold tracking-tight text-white">Admin Sign In</h1>
+        <h1 className="adm-display text-2xl font-bold tracking-tight text-white">{authMode === 'signup' ? 'Create a demo profile' : 'Admin Sign In'}</h1>
         <p className="mt-1.5 text-sm text-neutral-400">
-          Use the demo credentials below to manage tuning, services, pricing, and website design.
+          {authMode === 'signup' ? 'Try the control center with a temporary browser-only profile. No real account is created.' : 'Use the demo credentials below to explore the workshop control center.'}
         </p>
+        <div className="mt-5 grid grid-cols-2 rounded-xl border border-white/10 bg-black/20 p-1" role="tablist" aria-label="Admin access mode">
+          <button type="button" role="tab" aria-selected={authMode === 'login'} onClick={() => { setAuthMode('login'); setError(null); }} className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${authMode === 'login' ? 'bg-white/15 text-white' : 'text-neutral-400 hover:text-white'}`}>Sign in</button>
+          <button type="button" role="tab" aria-selected={authMode === 'signup'} onClick={() => { setAuthMode('signup'); setError(null); }} className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${authMode === 'signup' ? 'bg-white/15 text-white' : 'text-neutral-400 hover:text-white'}`}>Sign up demo</button>
+        </div>
 
         {error && (
           <div
@@ -174,12 +188,15 @@ export function LoginScreen({
             <form onSubmit={handleDemoLogin} className="space-y-3.5">
               <div className="flex items-center gap-2 rounded-xl border border-[#ff5a36]/30 bg-[#ff5a36]/10 px-3 py-2 text-xs text-orange-100">
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff7352]" />
-                <span>
-                  Demo Login — <strong className="font-semibold text-white">@admin</strong> / <strong className="font-semibold text-white">Admin123</strong>
-                </span>
+                <span>{authMode === 'signup' ? 'Demo only — profile stays in this browser and uses sample admin data.' : <>Demo Login — <strong className="font-semibold text-white">@admin</strong> / <strong className="font-semibold text-white">Admin123</strong></>}</span>
               </div>
 
-              <Field label="Username">
+              {authMode === 'signup' && <>
+                <Field label="Display name"><input type="text" required autoComplete="name" value={demoName} onChange={(e) => setDemoName(e.target.value)} placeholder="Your name" className="w-full rounded-xl border border-white/15 bg-black/35 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#ff5a36] focus:outline-none" /></Field>
+                <Field label="Email for demo profile"><input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-white/15 bg-black/35 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#ff5a36] focus:outline-none" /></Field>
+              </>}
+
+              {authMode === 'login' && <><Field label="Username">
                 <input
                   type="text"
                   required
@@ -200,9 +217,9 @@ export function LoginScreen({
                   placeholder="Admin123"
                   className="w-full rounded-xl border border-white/15 bg-black/35 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#ff5a36] focus:outline-none"
                 />
-              </Field>
+              </Field></>}
               <Button type="submit" loading={loading} className="w-full py-2.5">
-                Enter Admin Dashboard
+                {authMode === 'signup' ? 'Create demo profile & continue' : 'Enter Admin Dashboard'}
               </Button>
             </form>
 
