@@ -59,6 +59,17 @@ app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(express.json({ limit: '6mb' }));
 
+// Vercel mounts api/[...path].ts beneath /api and passes only the remaining
+// pathname to the function. Restore the prefix so this shared Express app's
+// /api/* routes match in both Vercel and the local Node server.
+app.use((req, _res, next) => {
+  const requestPath = req.url || '/';
+  if (process.env.VERCEL && !/^\/api(?:\/|$)/.test(requestPath)) {
+    req.url = `/api${requestPath.startsWith('/') ? '' : '/'}${requestPath}`;
+  }
+  next();
+});
+
 // Security response headers (avoid X-Frame-Options so preview iframe works cleanly)
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
