@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { adminApi, getSupabaseClient, type AuthSessionSummary, type BootstrapResponse } from './api.ts';
+import { adminApi, type AuthSessionSummary, type BootstrapResponse } from './api.ts';
 import type { AnalyticsSummary, SiteCmsConfig } from './types.ts';
 import { AdminShell, type AdminViewId } from './components/AdminShell.tsx';
-import { LoginScreen } from './components/LoginScreen.tsx';
 import { ToastBar } from './components/ui.tsx';
 import { ActivityView, AnalyticsView, DashboardView, NotificationsView } from './views/DashboardView.tsx';
 import {
@@ -52,6 +51,7 @@ import {
 
 export function AdminApp() {
   const [booting, setBooting] = useState(true);
+  const [bootError, setBootError] = useState<string | null>(null);
   const [session, setSession] = useState<AuthSessionSummary | null>(null);
   const [data, setData] = useState<BootstrapResponse | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
@@ -106,9 +106,13 @@ export function AdminApp() {
         if (!active) return;
         if (me.authenticated && me.session) {
           setSession(me.session);
+        } else {
+          // Temporary owner-requested demo mode: open the panel directly without a login screen.
+          const demo = await adminApi.demoLogin('@admin', 'Admin123');
+          if (active) setSession(demo.session);
         }
-      } catch {
-        // show login screen
+      } catch (err) {
+        if (active) setBootError(err instanceof Error ? err.message : 'Could not open the admin demo.');
       } finally {
         if (active) setBooting(false);
       }
@@ -165,17 +169,17 @@ export function AdminApp() {
   const handleLogout = useCallback(async () => {
     try {
       await adminApi.logout();
-      const cfg = await adminApi.getAuthConfig().catch(() => null);
-      if (cfg) {
-        const sb = getSupabaseClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-        await sb?.auth.signOut().catch(() => {});
-      }
-    } finally {
-      setSession(null);
-      setData(null);
-      setAnalytics(null);
+    } catch {
+      // The panel intentionally remains open in temporary demo mode.
     }
-  }, []);
+    try {
+      const demo = await adminApi.demoLogin('@admin', 'Admin123');
+      setSession(demo.session);
+      notify('info', 'Demo mode is open without sign-in.');
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Could not refresh the demo session.');
+    }
+  }, [notify]);
 
   if (booting) {
     return (
@@ -190,14 +194,11 @@ export function AdminApp() {
 
   if (!session) {
     return (
-      <>
-        <LoginScreen
-          onAuthenticated={(sess) => {
-            setSession(sess);
-          }}
-        />
-        <ToastBar toast={toast} onDismiss={() => setToast(null)} />
-      </>
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0b0d11] p-6 text-center text-white">
+        <h1 className="text-xl font-semibold">Admin panel is connecting</h1>
+        <p className="max-w-lg text-sm text-neutral-400">{bootError || 'Opening the temporary demo workspace…'}</p>
+        <button type="button" onClick={() => window.location.reload()} className="rounded-xl bg-[#d9381e] px-5 py-3 text-sm font-semibold text-white">Retry admin panel</button>
+      </main>
     );
   }
 
