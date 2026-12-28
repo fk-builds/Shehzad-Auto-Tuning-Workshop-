@@ -3,6 +3,13 @@ import {
   BarChart3,
   Bell,
   CheckCheck,
+  ChevronRight,
+  CalendarClock,
+  ImagePlus,
+  MessageCircle,
+  Phone,
+  ReceiptText,
+  Wrench,
   Database,
   Eye,
   Globe,
@@ -146,10 +153,37 @@ export function DashboardView({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Owner Control Center"
-        description="Real-time workshop overview combining live first-party visitor tracking, bookings, inquiries, and website health."
+        title="Workshop Dashboard"
+        description="Aam kaam yahan se shuru karein — neeche apna kaam chun kar button dabayein."
         actions={<DateRangePicker range={range} from={from} to={to} onChange={onRangeChange} />}
       />
+
+      <Card title="Seedha kaam shuru karein" subtitle="Jo cheez badalni ho us par tap karein. Badlav ke baad Save Changes dabana na bhoolein.">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {[
+            { id: 'homepage' as const, title: 'Tasveerain aur Gallery', detail: 'Photo add, hatao ya badlo', Icon: ImagePlus },
+            { id: 'services' as const, title: 'Services / Kaam', detail: 'Apne kaam ki list badlein', Icon: Wrench },
+            { id: 'pricing' as const, title: 'Qeemat / Prices', detail: 'Service ki qeemat update karein', Icon: ReceiptText },
+            { id: 'bookings' as const, title: 'Appointments', detail: 'Nayi bookings dekhein', Icon: CalendarClock },
+            { id: 'leads' as const, title: 'Customer Messages', detail: 'Customer ke paigham dekhein', Icon: MessageCircle },
+            { id: 'contact' as const, title: 'Phone aur Address', detail: 'Call, WhatsApp aur location badlein', Icon: Phone },
+          ].map(({ id, title, detail, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onNavigate(id)}
+              className="group flex min-h-20 cursor-pointer items-center gap-3 rounded-xl border border-[var(--adm-line)] bg-[var(--adm-surface-solid)] p-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--adm-accent)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--adm-accent)]"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--adm-accent-soft)] text-[var(--adm-accent)]"><Icon className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-[var(--adm-ink)]">{title}</span>
+                <span className="mt-0.5 block text-xs text-[var(--adm-ink-muted)]">{detail}</span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-[var(--adm-ink-muted)] transition group-hover:translate-x-0.5" />
+            </button>
+          ))}
+        </div>
+      </Card>
 
       {!hasRealTraffic && (
         <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 backdrop-blur-md dark:text-amber-200">
