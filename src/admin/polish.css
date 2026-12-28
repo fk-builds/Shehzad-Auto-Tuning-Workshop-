@@ -2,13 +2,13 @@
 :root {
   --adm-bg: #f4f3ef;
   --adm-bg-alt: #eeece6;
-  --adm-surface: #ffffff;
-  --adm-surface-strong: rgba(255, 255, 255, 0.96);
-  --adm-surface-solid: #ffffff;
+  --adm-surface: rgba(255, 255, 255, 0.72);
+  --adm-surface-strong: rgba(255, 255, 255, 0.82);
+  --adm-surface-solid: rgba(255, 255, 255, 0.86);
   --adm-ink: #17191d;
   --adm-ink-soft: #3b4048;
   --adm-ink-muted: #737983;
-  --adm-line: #e3e2dd;
+  --adm-line: rgba(255, 255, 255, 0.76);
   --adm-border-subtle: rgba(23, 25, 29, 0.08);
   --adm-sidebar: #15181e;
   --adm-sidebar-soft: rgba(255, 255, 255, 0.06);
@@ -17,48 +17,58 @@
 [data-admin-mode="dark"] {
   --adm-bg: #0d1015;
   --adm-bg-alt: #151922;
-  --adm-surface: #171c24;
-  --adm-surface-strong: rgba(20, 25, 33, 0.97);
-  --adm-surface-solid: #171c24;
+  --adm-surface: rgba(23, 28, 36, 0.74);
+  --adm-surface-strong: rgba(17, 21, 28, 0.84);
+  --adm-surface-solid: rgba(23, 28, 36, 0.86);
   --adm-ink: #f0f2f5;
   --adm-ink-soft: #cbd0d9;
   --adm-ink-muted: #929aa8;
-  --adm-line: #2a303a;
+  --adm-line: rgba(255, 255, 255, 0.12);
   --adm-border-subtle: rgba(255, 255, 255, 0.09);
   --adm-sidebar: #101319;
 }
 
-.adm-scene,
+.adm-scene {
+  background:
+    radial-gradient(700px circle at 8% 6%, rgba(217, 56, 30, 0.10), transparent 60%),
+    radial-gradient(760px circle at 94% 10%, rgba(59, 130, 246, 0.08), transparent 64%),
+    linear-gradient(145deg, var(--adm-bg) 0%, var(--adm-bg-alt) 100%);
+  background-attachment: fixed;
+}
+
 [data-admin-mode="dark"] .adm-scene {
-  background: var(--adm-bg);
-  background-attachment: initial;
+  background:
+    radial-gradient(700px circle at 8% 6%, rgba(255, 90, 54, 0.12), transparent 60%),
+    radial-gradient(760px circle at 94% 10%, rgba(59, 130, 246, 0.10), transparent 64%),
+    linear-gradient(145deg, var(--adm-bg) 0%, var(--adm-bg-alt) 100%);
+  background-attachment: fixed;
 }
 
 .adm-glass-sidebar {
-  background: #15181e;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(24, 28, 37, 0.88), rgba(11, 13, 18, 0.92));
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 12px 0 34px -22px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
 }
 
 .adm-glass-topbar {
   background: var(--adm-surface-strong);
   border-bottom: 1px solid var(--adm-line);
-  box-shadow: 0 1px 3px rgba(20, 24, 30, 0.04);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px -18px rgba(20, 24, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
 }
 
 .adm-card,
 [data-admin-mode="dark"] .adm-card {
   background: var(--adm-surface);
   border: 1px solid var(--adm-line);
-  outline: none;
+  outline: 1px solid var(--adm-border-subtle);
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(22, 26, 32, 0.045);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  box-shadow: 0 12px 28px -20px rgba(22, 26, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 .adm-card-3d {
@@ -91,7 +101,8 @@ button:hover .adm-icon-3d {
 .adm-input {
   background: var(--adm-surface-solid);
   border-color: var(--adm-line);
-  backdrop-filter: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .adm-scroll::-webkit-scrollbar {
