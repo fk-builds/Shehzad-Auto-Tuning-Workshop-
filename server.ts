@@ -35,6 +35,7 @@ const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 
 const OWNER_EMAIL = String(process.env.OWNER_EMAIL || 'h8426479@gmail.com').trim().toLowerCase();
 const DEMO_ADMIN_USER = '@admin';
+const PASSWORDLESS_DEMO_MODE = process.env.ADMIN_PASSWORDLESS_DEMO === 'true';
 const SUPABASE_URL = String(process.env.SUPABASE_URL || 'https://ofbqnflccqqaskryytct.supabase.co').trim().replace(/\/+$/, '');
 const SUPABASE_ANON_KEY = String(process.env.SUPABASE_ANON_KEY || 'sb_publishable_sYdTIMI4X7j9alI6PDxWOg_rSl_chMA').trim();
 const SESSION_COOKIE = 'satw_owner_sid';
@@ -238,6 +239,22 @@ function verifyCsrf(req: Request, res: Response, next: NextFunction): void {
 }
 
 function requireOwnerAuth(req: AuthRequest, res: Response, next: NextFunction): void {
+  if (PASSWORDLESS_DEMO_MODE) {
+    const now = new Date().toISOString();
+    req.ownerSession = {
+      tokenHash: 'passwordless-demo',
+      id: 'passwordless-demo',
+      email: DEMO_ADMIN_USER,
+      ip: getClientIp(req),
+      userAgent: String(req.headers['user-agent'] || '').slice(0, 180),
+      createdAt: now,
+      lastActiveAt: now,
+      expiresAt: new Date(Date.now() + 12 * 3600_000).toISOString(),
+    };
+    next();
+    return;
+  }
+
   const token = extractSessionToken(req);
   if (!token || token.length < 24) {
     res.status(401).json({ error: 'Authentication required. Please sign in as the authorized owner.' });
@@ -667,6 +684,24 @@ app.get('/api/admin/auth/config', (_req, res) => {
 });
 
 app.get('/api/admin/auth/me', (req: AuthRequest, res) => {
+  if (PASSWORDLESS_DEMO_MODE) {
+    const now = new Date();
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      authenticated: true,
+      session: {
+        id: 'passwordless-demo',
+        email: DEMO_ADMIN_USER,
+        ip: getClientIp(req),
+        createdAt: now.toISOString(),
+        expiresAt: new Date(now.getTime() + 12 * 3600_000).toISOString(),
+        hasSupabaseSync: false,
+      },
+      ownerProfile: loadStore().config.ownerProfile,
+    });
+    return;
+  }
+
   const token = extractSessionToken(req);
   if (!token) {
     res.json({ authenticated: false });
