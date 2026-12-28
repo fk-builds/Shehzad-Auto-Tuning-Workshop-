@@ -585,9 +585,9 @@ function initHomeBanners(){
 }
 function initHaloRingButtons(){
   if(!document.querySelector('link[data-halo-ring-style]')){
-    var style=document.createElement('link');style.rel='stylesheet';style.href='/site/halo-ring-button.css';style.dataset.haloRingStyle='true';document.head.appendChild(style);
+    var style=document.createElement('link');style.rel='stylesheet';style.href='/site/halo-ring-button.css?v=2';style.dataset.haloRingStyle='true';document.head.appendChild(style);
   }
-  var selector='a.btn-red,button.btn-red,.nav-appointment,.drawer-booking,.hero-cta a.btn,.final-cta a.btn,.srv-card-book,.services-depth-actions a:first-child,.btn-primary,.hero-button';
+  var selector='a.btn,button.btn,.nav-appointment,.drawer-booking,.pwa-install,.hero-cta a,.final-cta a,.srv-card-book,.srv-filter-btn,.services-depth-actions a,.dg-arrow,.dg-view,.dg-more,.depth-carousel__arrow,.depth-carousel__dot,.arc-services-controls button,.btn-primary,.hero-button';
   function enhance(scope){
     (scope.matches&&scope.matches(selector)?[scope]:[]).concat(Array.from(scope.querySelectorAll?scope.querySelectorAll(selector):[])).forEach(function(button){
       if(button.classList.contains('halo-ring-button'))return;

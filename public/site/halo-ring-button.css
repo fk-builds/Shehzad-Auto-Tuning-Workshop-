@@ -1,10 +1,12 @@
-/* Subtle animated halo ring for high-intent actions. */
-.halo-ring-button{position:relative!important;isolation:isolate;z-index:0;overflow:visible!important;transform:translateZ(0);--halo-accent:#ff414c;--halo-pointer-x:50%;--halo-pointer-y:50%}
-.halo-ring-button::before,.halo-ring-button::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .24s ease;z-index:-1}
-.halo-ring-button::before{padding:2px;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,transparent 215deg,rgba(255,65,76,.18) 245deg,#ff414c 285deg,#ffb1b5 310deg,rgba(255,65,76,.32) 335deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 5px rgba(255,55,68,.58));animation:halo-ring-rotate 3.6s linear infinite paused}
-.halo-ring-button::after{inset:-8px;background:radial-gradient(110px circle at var(--halo-pointer-x) var(--halo-pointer-y),rgba(255,60,73,.24),transparent 72%);filter:blur(9px)}
+/* Clear Halo Ring treatment for high-intent and interactive actions. */
+.halo-ring-button{position:relative!important;isolation:isolate;z-index:0;overflow:visible!important;--halo-pointer-x:50%;--halo-pointer-y:50%;transition:transform .2s ease,box-shadow .2s ease!important}
+.halo-ring-button::before,.halo-ring-button::after{content:"";position:absolute;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .22s ease,transform .22s ease;z-index:-1}
+/* The ring itself is an outlined luminous halo, so it remains visible around dark and light buttons. */
+.halo-ring-button::before{inset:-4px;border:1px solid rgba(255,74,84,.92);box-shadow:0 0 0 2px rgba(255,74,84,.12),0 0 12px rgba(255,54,68,.52),inset 0 0 8px rgba(255,54,68,.16);transform:scale(.96)}
+.halo-ring-button::after{inset:-10px;background:radial-gradient(90px circle at var(--halo-pointer-x) var(--halo-pointer-y),rgba(255,58,72,.28),transparent 72%);filter:blur(8px)}
 .halo-ring-button:hover::before,.halo-ring-button:focus-visible::before,.halo-ring-button:hover::after,.halo-ring-button:focus-visible::after{opacity:1}
-.halo-ring-button:hover::before,.halo-ring-button:focus-visible::before{animation-play-state:running}
-.halo-ring-button:focus-visible{outline:2px solid rgba(255,65,76,.7)!important;outline-offset:4px}
-@keyframes halo-ring-rotate{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.halo-ring-button::before{animation:none!important;transition:none}.halo-ring-button::after{transition:none}}
+.halo-ring-button:hover::before,.halo-ring-button:focus-visible::before{transform:scale(1);animation:halo-ring-pulse 1.9s ease-in-out infinite alternate}
+.halo-ring-button:hover{outline:2px solid rgba(255,72,82,.88)!important;outline-offset:4px;box-shadow:0 0 18px rgba(255,58,72,.32)!important}
+.halo-ring-button:focus-visible{outline:2px solid rgba(255,65,76,.72)!important;outline-offset:6px}
+@keyframes halo-ring-pulse{from{box-shadow:0 0 0 1px rgba(255,74,84,.42),0 0 8px rgba(255,54,68,.3)}to{box-shadow:0 0 0 3px rgba(255,74,84,.28),0 0 18px rgba(255,54,68,.66)}}
+@media(prefers-reduced-motion:reduce){.halo-ring-button,.halo-ring-button::before,.halo-ring-button::after{animation:none!important;transition:none!important}}

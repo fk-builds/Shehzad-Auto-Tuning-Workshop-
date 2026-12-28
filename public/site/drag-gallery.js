@@ -1,4 +1,4 @@
-/* Shared workshop photo fan-gallery for the landing page and /work/. */
+/* Interactive 3D orbit gallery with pointer drag, wheel, keyboard and inertial motion. */
 (function(){
   var DATA=[
     {title:'Workshop floor',category:'Workshop overview',image:'/imgs/car.jpg',description:'A look inside the tuning and service bay.',alt:'Vehicle inside the workshop with diagnostic display'},
@@ -29,11 +29,30 @@
     function wrapOffset(i){var o=i-pos;while(o>DATA.length/2)o-=DATA.length;while(o<-DATA.length/2)o+=DATA.length;return o;}
     function updateDetail(){var idx=mod(Math.round(pos),DATA.length);if(idx===center)return;center=idx;var item=DATA[idx];meta.textContent=item.category+' · PHOTO '+String(idx+1).padStart(2,'0');title.textContent=item.title;desc.textContent=item.description;counter.textContent=String(idx+1).padStart(2,'0')+' / '+String(DATA.length).padStart(2,'0');view.dataset.index=idx;}
     function updateSlots(){var targets=[mod(Math.floor(pos)-EDGE,DATA.length),mod(Math.ceil(pos)+EDGE,DATA.length)];slots.forEach(function(slot,n){if(slotIndices[n]===targets[n])return;var first=slotIndices[n]<0;slotIndices[n]=targets[n];var version=++slotVersions[n],img=slot.querySelector('img');if(first){img.src=DATA[targets[n]].image;img.alt=DATA[targets[n]].alt;img.style.opacity='.55';return;}img.style.opacity='0';setTimeout(function(){if(version!==slotVersions[n])return;img.src=DATA[targets[n]].image;img.alt=DATA[targets[n]].alt;requestAnimationFrame(function(){if(version===slotVersions[n])img.style.opacity='.55';});},100);});}
-    function layout(now){var w=size(),h=w*1.2,mobileSpread=innerWidth<360 ? .18 : innerWidth<420 ? .22 : .25,spread=w*(innerWidth<640?mobileSpread:SPREAD),edgeScale=Math.max(.5,1-EDGE*SCALE_STEP);stage.style.setProperty('--dg-card-w',w+'px');stage.style.setProperty('--dg-card-h',h+'px');stage.style.setProperty('--dg-edge-w',(w*edgeScale)+'px');stage.style.setProperty('--dg-edge-h',(h*edgeScale)+'px');stage.style.setProperty('--dg-edge-radius',(24*edgeScale)+'px');
-      slots.forEach(function(slot,i){var sign=i===0?-1:1;slot.style.transform='translate3d('+sign*EDGE*spread+'px,0,0) rotate('+sign*EDGE*ROT+'deg)';});
-      var entering=now-enterStart<950;
-      cards.forEach(function(card,i){var off=wrapOffset(i),abs=Math.abs(off),ghost=!entering&&abs>=EDGE,hidden=entering?abs>EDGE:abs>EDGE+GHOST_RANGE,op=ghost?Math.max(0,1-(abs-EDGE)/GHOST_RANGE):1,scale=Math.max(.4,1-abs*SCALE_STEP),x=off*spread,rot=off*ROT,z=ghost?0:Math.round((EDGE+1-abs)*10),ease=reduce?1:Math.max(0,Math.min(1,(now-enterStart-(Math.min(abs,2)*90))/780));scale=.3+(scale-.3)*ease;x*=ease;rot*=ease;card.style.transform='translate3d(calc(-50% + '+x+'px),calc(-50% + '+((1-ease)*22)+'px),0) rotate('+rot+'deg) scale('+scale+')';card.style.opacity=hidden?'0':String(op*ease);card.style.zIndex=String(z);card.style.pointerEvents=hidden?'none':'auto';card.querySelector('[data-image]').style.opacity=ghost?'0':'1';card.querySelector('[data-ghost]').style.opacity=ghost?String(op):'0';card.querySelector('[data-shadow]').style.opacity=ghost?'0':String(Math.min(1,ease));card.querySelector('[data-overlay]').style.opacity=ghost?'0':String(Math.min(.45,(abs/EDGE)*.45));card.querySelector('[data-border]').style.opacity=ghost?'0':String(Math.max(0,1-abs*2.5)*ease);});
-      updateSlots();updateDetail();
+    function layout(now){
+      var w=size(),h=w*1.2;
+      var orbitX=Math.min(Math.max(w*.88,190),420);
+      var orbitY=Math.min(Math.max(h*.17,48),92);
+      var orbitZ=Math.min(Math.max(w*.48,125),230);
+      stage.style.setProperty('--dg-card-w',w+'px');
+      stage.style.setProperty('--dg-card-h',h+'px');
+      cards.forEach(function(card,i){
+        var off=wrapOffset(i),angle=off*(Math.PI*2/DATA.length),cos=Math.cos(angle),sin=Math.sin(angle);
+        var x=sin*orbitX,y=(1-cos)*orbitY,z=cos*orbitZ;
+        var scale=.68+.32*((cos+1)/2),opacity=.38+.62*((cos+1)/2);
+        var yaw=-angle*180/Math.PI;
+        card.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),calc(-50% + '+y.toFixed(1)+'px),'+z.toFixed(1)+'px) rotateY('+yaw.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
+        card.style.opacity=opacity.toFixed(3);
+        card.style.zIndex=String(Math.round(100+cos*100));
+        card.style.pointerEvents=cos>-.72?'auto':'none';
+        card.querySelector('[data-image]').style.opacity='1';
+        card.querySelector('[data-ghost]').style.opacity='0';
+        card.querySelector('[data-shadow]').style.opacity=String(.35+.65*((cos+1)/2));
+        card.querySelector('[data-overlay]').style.opacity=String(Math.max(0,(1-cos)*.18));
+        card.querySelector('[data-border]').style.opacity=String(Math.max(0,cos)*.45);
+        card.setAttribute('aria-current',Math.abs(off)<.5?'true':'false');
+      });
+      updateDetail();
     }
     function requestRender(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(loop);}
     function loop(now){raf=0;if(!visible||document.hidden)return;if(!dragging){pos+=vel;vel*=FRICTION;if(Math.abs(vel)<.15){var diff=Math.round(pos)-pos;vel+=diff*SPRING;vel*=DAMPING;if(Math.abs(vel)<.0005){vel=0;if(Math.abs(diff)<.01)pos=Math.round(pos);}}}layout(now);if(dragging||Math.abs(vel)>.0005||now-enterStart<950)requestRender();}
